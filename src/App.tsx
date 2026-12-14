@@ -4,9 +4,11 @@
  */
 
 import { useEffect, useState } from 'react';
+import { Sparkles } from 'lucide-react';
 import { BUSINESS_DEMOS, BusinessDemo, Language, PricingPlan } from './data/demos';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { Studio3DWorld } from './components/Studio3DWorld';
 import { DemoShowcase } from './components/DemoShowcase';
 import { ServicesAndProcess } from './components/ServicesAndProcess';
 import { AgencySections } from './components/AgencySections';
@@ -32,6 +34,7 @@ export default function App() {
   const [pitchGuideOpen, setPitchGuideOpen] = useState(false);
   const [requestedDemoName, setRequestedDemoName] = useState<string>('');
   const [selectedPlan, setSelectedPlan] = useState<PricingPlan | null>(null);
+  const [is3dFullscreen, setIs3dFullscreen] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -89,6 +92,49 @@ export default function App() {
           onOpenWhatsappBot={() => handleOpenDemoById(1, 'whatsapp')}
           onOpenPitchGuide={() => setPitchGuideOpen(true)}
         />
+
+        {/* 3D WebApp Interactive Studio */}
+        <section id="studio3d" className="relative scroll-mt-20 py-12 md:py-16">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="mb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-amber-700 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-300">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>
+                    {language === 'hi' ? 'इंटरैक्टिव 3D वेबऐप प्लैटफ़ॉर्म' : 'Interactive 3D WebApp Experience'}
+                  </span>
+                </div>
+                <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#211715] dark:text-white sm:text-3xl lg:text-4xl">
+                  {language === 'hi' ? (
+                    <>
+                      3D वेबऐप <span className="text-[#9a2b27] dark:text-amber-400">स्टूडियो हब</span>
+                    </>
+                  ) : (
+                    <>
+                      3D WebApp <span className="text-[#9a2b27] dark:text-amber-400">Studio Campus</span>
+                    </>
+                  )}
+                </h2>
+                <p className="mt-1 text-sm text-[#5d4d42] dark:text-slate-300 max-w-2xl">
+                  {language === 'hi'
+                    ? '3D मॉडल को घुमाएं, ज़ूम करें, 5 बिज़नेस हब्स (Food, Fashion, Education, Automation, Healthcare) एक्सप्लोर करें और सीधा लाइव डेमो खोलें।'
+                    : 'Orbit & inspect the 3D studio world, explore our 5 business hubs with real-time exploded views, camera presets, and instant demo launches.'}
+                </p>
+              </div>
+              <div className="flex items-center gap-2 text-xs text-[#6e5d50] dark:text-slate-400">
+                <span className="inline-block h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>WebGL 3D Accelerated • Real-Time Lighting & Shaders</span>
+              </div>
+            </div>
+
+            <Studio3DWorld
+              onOpenDemo={(demo) => handleOpenDemo(demo, 'web')}
+              isFullScreenMode={is3dFullscreen}
+              onToggleFullScreen={() => setIs3dFullscreen((prev) => !prev)}
+            />
+          </div>
+        </section>
+
         <ServicesAndProcess language={language} />
         <DemoShowcase onSelectDemo={(demo) => handleOpenDemo(demo, 'web')} />
         <AgencySections language={language} onSelectPlan={handleSelectPlan} />

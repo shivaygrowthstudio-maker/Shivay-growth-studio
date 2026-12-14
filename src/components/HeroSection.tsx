@@ -5,13 +5,25 @@ import {
   BookOpen,
   Check,
   Globe,
+  Instagram,
   Languages,
   MessageSquare,
   Moon,
+  Sparkles,
   Sun,
   TrendingUp,
+  Youtube,
 } from 'lucide-react';
-import { buildWhatsAppUrl, BUSINESS_DEMOS, Language, STUDIO_IMAGES } from '../data/demos';
+import {
+  buildWhatsAppUrl,
+  BUSINESS_DEMOS,
+  Language,
+  STUDIO_IMAGES,
+  STUDIO_INSTAGRAM,
+  STUDIO_INSTAGRAM_HANDLE,
+  STUDIO_YOUTUBE,
+  STUDIO_YOUTUBE_HANDLE,
+} from '../data/demos';
 import { ThemeMode } from '../App';
 import { Tilt3D } from './Tilt3D';
 
@@ -167,20 +179,28 @@ export function HeroSection({
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <a
+                href="#studio3d"
+                className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-gradient-to-r from-amber-600 via-amber-500 to-[#c9a45c] px-5 py-3 text-sm font-bold text-white shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+              >
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <span>{language === 'hi' ? '3D वेबऐप एक्सप्लोर करें' : 'Explore 3D WebApp'}</span>
+              </a>
+
+              <a
                 href="#contact"
-                className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-[#35100f] px-6 py-3 text-sm font-semibold text-[#f5dfb1] shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#4d1816] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35100f] dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500 dark:focus-visible:outline-blue-400"
+                className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-[#35100f] px-5 py-3 text-sm font-semibold text-[#f5dfb1] shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#4d1816] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35100f] dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500 dark:focus-visible:outline-blue-400"
               >
                 <span>
-                  {language === 'hi' ? 'फ्री कंसल्टेशन बुक करें' : 'Book Free Consultation'}
+                  {language === 'hi' ? 'फ्री कंसल्टेशन' : 'Book Consultation'}
                 </span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
               <a
                 href="#demos"
-                className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg border border-[#d9c7a3] bg-white px-5 py-3 text-sm font-semibold text-[#35100f] transition-colors duration-150 hover:bg-[#f6efe2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35100f] dark:border-white/15 dark:bg-white/[0.03] dark:text-slate-200 dark:hover:bg-white/[0.08] dark:hover:text-white dark:focus-visible:outline-blue-400"
+                className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg border border-[#d9c7a3] bg-white px-4 py-3 text-sm font-semibold text-[#35100f] transition-colors duration-150 hover:bg-[#f6efe2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35100f] dark:border-white/15 dark:bg-white/[0.03] dark:text-slate-200 dark:hover:bg-white/[0.08] dark:hover:text-white dark:focus-visible:outline-blue-400"
               >
-                <span>{language === 'hi' ? 'लाइव डेमो देखें' : 'Explore Live Demos'}</span>
+                <span>{language === 'hi' ? 'लाइव डेमो' : 'Explore Demos'}</span>
               </a>
 
               <button
@@ -189,15 +209,15 @@ export function HeroSection({
                 className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-[#128c4b] px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-[#0f7540] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128c4b] dark:bg-emerald-600 dark:hover:bg-emerald-500"
               >
                 <MessageSquare className="h-4 w-4" aria-hidden="true" />
-                <span>{language === 'hi' ? 'WhatsApp बॉट टेस्ट करें' : 'Test WhatsApp Bot'}</span>
+                <span>{language === 'hi' ? 'WhatsApp बॉट' : 'WhatsApp Bot'}</span>
               </button>
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center gap-5 text-sm">
+            <div className="mt-5 flex flex-wrap items-center gap-4 text-xs font-semibold">
               <button
                 type="button"
                 onClick={onOpenPitchGuide}
-                className="inline-flex items-center gap-1.5 font-semibold text-[#8a6016] hover:underline dark:text-sky-400"
+                className="inline-flex items-center gap-1.5 text-[#8a6016] hover:underline dark:text-sky-400"
               >
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
                 <span>{language === 'hi' ? 'क्लाइंट पिच गाइड' : 'Client Pitch Guide'}</span>
@@ -207,11 +227,36 @@ export function HeroSection({
                 href={whatsappDirect}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-[#12733e] hover:underline dark:text-emerald-400"
+                className="inline-flex items-center gap-1 text-[#12733e] hover:underline dark:text-emerald-400"
               >
                 <span>Direct WhatsApp</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
+
+              {/* YouTube & Instagram handle chips */}
+              <div className="flex items-center gap-2 ml-auto">
+                <a
+                  href={STUDIO_YOUTUBE}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={`YouTube: ${STUDIO_YOUTUBE_HANDLE}`}
+                  className="inline-flex items-center gap-1 rounded-md bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 px-2.5 py-1 text-red-700 dark:text-red-300 hover:bg-red-100 transition-colors"
+                >
+                  <Youtube className="h-3.5 w-3.5 text-red-600" />
+                  <span>{STUDIO_YOUTUBE_HANDLE}</span>
+                </a>
+
+                <a
+                  href={STUDIO_INSTAGRAM}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={`Instagram: ${STUDIO_INSTAGRAM_HANDLE}`}
+                  className="inline-flex items-center gap-1 rounded-md bg-pink-50 dark:bg-pink-950/40 border border-pink-200 dark:border-pink-900/50 px-2.5 py-1 text-pink-700 dark:text-pink-300 hover:bg-pink-100 transition-colors"
+                >
+                  <Instagram className="h-3.5 w-3.5 text-pink-600" />
+                  <span>{STUDIO_INSTAGRAM_HANDLE}</span>
+                </a>
+              </div>
             </div>
           </div>
 

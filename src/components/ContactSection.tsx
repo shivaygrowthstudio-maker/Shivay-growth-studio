@@ -4,21 +4,35 @@ import {
   CheckCircle2,
   Clock,
   Copy,
+  Instagram,
   Mail,
   MapPin,
   MessageSquare,
   Phone,
+  Youtube,
 } from 'lucide-react';
 import {
   buildWhatsAppUrl,
   BUSINESS_DEMOS,
+  GOOGLE_MAPS_EMBED_URL,
+  GOOGLE_MAPS_SEARCH_URL,
   Language,
   PricingPlan,
+  STUDIO_ADDRESS_LINE1,
+  STUDIO_ADDRESS_LINE2,
+  STUDIO_ADDRESS_LINE3,
   STUDIO_EMAIL,
   STUDIO_HOURS,
+  STUDIO_INSTAGRAM,
+  STUDIO_INSTAGRAM_HANDLE,
   STUDIO_LOCATION,
+  STUDIO_PHONE_ALT,
   STUDIO_PHONE_DISPLAY,
+  STUDIO_YOUTUBE,
+  STUDIO_YOUTUBE_HANDLE,
+  WHATSAPP_BUSINESS,
   WHATSAPP_NUMBER,
+  WHATSAPP_PERSONAL,
 } from '../data/demos';
 
 interface ContactSectionProps {
@@ -207,73 +221,136 @@ export function ContactSection({
 
         <div className="grid grid-cols-1 items-stretch gap-8 rounded-2xl border border-[#e6d8bd] bg-white p-6 sm:p-10 lg:grid-cols-12 dark:border-white/10 dark:bg-[#0d1426]">
           {/* Left Column: Direct Studio Details */}
-          <div className="flex flex-col justify-between lg:col-span-5">
+          <div className="flex flex-col justify-between lg:col-span-5 space-y-6">
             <div>
-              <h3 className="font-display text-2xl font-bold text-[#35100f] dark:text-white">
-                Shivay Growth Studio
-              </h3>
+              <div className="flex items-center gap-2">
+                <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#35100f] text-sm font-extrabold text-[#f1d89b] dark:bg-blue-600 dark:text-white">
+                  S
+                </span>
+                <h3 className="font-display text-2xl font-bold text-[#35100f] dark:text-white">
+                  Shivay Growth Studio
+                </h3>
+              </div>
               <p className="mt-2 text-sm leading-relaxed text-[#473933] dark:text-slate-300">
-                Digital Marketing, Websites, Local SEO &amp; WhatsApp Automation for local businesses.
+                Digital Marketing, Websites, Local SEO &amp; WhatsApp Automation for Kashipur and Uttarakhand businesses.
               </p>
 
-              <div className="mt-7 divide-y divide-[#e6d8bd] border-t border-b border-[#e6d8bd] text-sm dark:divide-white/10 dark:border-white/10">
-                <div className="flex items-start gap-3 py-3.5">
-                  <MapPin
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6016] dark:text-sky-400"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <p className="text-xs text-[#6b5d50] dark:text-slate-400">Location</p>
-                    <p className="font-medium text-[#211715] dark:text-white">
-                      {STUDIO_LOCATION}
-                    </p>
+              <div className="mt-6 divide-y divide-[#e6d8bd] border-t border-b border-[#e6d8bd] text-sm dark:divide-white/10 dark:border-white/10">
+                {/* Location with Copy Button */}
+                <div className="py-3.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-start gap-3">
+                      <MapPin
+                        className="mt-1 h-4 w-4 shrink-0 text-[#8a6016] dark:text-sky-400"
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <p className="text-xs font-semibold text-[#8a6016] dark:text-sky-400">
+                          Studio Location &amp; Landmark
+                        </p>
+                        <p className="font-bold text-[#211715] dark:text-white text-sm">
+                          {STUDIO_ADDRESS_LINE1}
+                        </p>
+                        <p className="text-xs text-[#473933] dark:text-slate-300 mt-0.5">
+                          {STUDIO_ADDRESS_LINE2}
+                        </p>
+                        <p className="text-xs text-[#6b5d50] dark:text-slate-400 mt-0.5">
+                          {STUDIO_ADDRESS_LINE3}
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard.writeText(STUDIO_LOCATION);
+                        setCopied(true);
+                        setTimeout(() => setCopied(false), 2000);
+                      }}
+                      className="shrink-0 text-[11px] font-semibold text-[#8a6016] hover:underline dark:text-sky-400 inline-flex items-center gap-1 bg-[#faf5ec] dark:bg-white/5 px-2 py-1 rounded border border-[#e6d8bd] dark:border-white/10"
+                    >
+                      <Copy className="h-3 w-3" />
+                      <span>{copied ? 'Copied!' : 'Copy'}</span>
+                    </button>
                   </div>
                 </div>
 
+                {/* WhatsApp Business */}
+                <div className="flex items-start gap-3 py-3.5">
+                  <MessageSquare
+                    className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
+                    aria-hidden="true"
+                  />
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2">
+                      <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                        WhatsApp Business
+                      </p>
+                      <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 px-1.5 py-0.2 rounded font-bold">
+                        Primary
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2 mt-1">
+                      <a
+                        href={`tel:+${WHATSAPP_BUSINESS}`}
+                        className="font-bold text-[#211715] tabular-nums hover:text-[#8a6016] dark:text-white dark:hover:text-sky-400 text-sm"
+                      >
+                        {STUDIO_PHONE_DISPLAY}
+                      </a>
+                      <a
+                        href={buildWhatsAppUrl(
+                          'Hello Shivay Growth Studio! I want to discuss a digital solution for my business.',
+                          WHATSAPP_BUSINESS
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-white bg-[#128c4b] hover:bg-[#0f7540] px-2.5 py-1 rounded-lg shadow-sm"
+                      >
+                        <span>Chat Business</span>
+                        <ArrowUpRight className="h-3 w-3" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Personal / Direct WhatsApp */}
                 <div className="flex items-start gap-3 py-3.5">
                   <Phone
                     className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6016] dark:text-sky-400"
                     aria-hidden="true"
                   />
-                  <div>
-                    <p className="text-xs text-[#6b5d50] dark:text-slate-400">Phone</p>
-                    <a
-                      href={`tel:+${WHATSAPP_NUMBER}`}
-                      className="font-medium text-[#211715] tabular-nums hover:text-[#8a6016] dark:text-white dark:hover:text-sky-400"
-                    >
-                      {STUDIO_PHONE_DISPLAY}
-                    </a>
+                  <div className="flex-1">
+                    <p className="text-xs text-[#6b5d50] dark:text-slate-400">Direct WhatsApp &amp; Calling</p>
+                    <div className="flex items-center justify-between gap-2 mt-1">
+                      <a
+                        href={`tel:+${WHATSAPP_PERSONAL}`}
+                        className="font-bold text-[#211715] tabular-nums hover:text-[#8a6016] dark:text-white dark:hover:text-sky-400 text-sm"
+                      >
+                        {STUDIO_PHONE_ALT}
+                      </a>
+                      <a
+                        href={buildWhatsAppUrl(
+                          'Hello! I want to connect regarding digital marketing / website consultation.',
+                          WHATSAPP_PERSONAL
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#128c4b] hover:underline dark:text-emerald-400"
+                      >
+                        <span>Chat Direct</span>
+                        <ArrowUpRight className="h-3 w-3" />
+                      </a>
+                    </div>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 py-3.5">
-                  <MessageSquare
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6016] dark:text-sky-400"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <p className="text-xs text-[#6b5d50] dark:text-slate-400">WhatsApp Desk</p>
-                    <a
-                      href={buildWhatsAppUrl(
-                        'Hello Shivay Growth Studio! I want to discuss a digital solution for my business.'
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-[#12733e] hover:underline dark:text-sky-400"
-                    >
-                      <span>Chat on WhatsApp</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  </div>
-                </div>
-
+                {/* Email */}
                 <div className="flex items-start gap-3 py-3.5">
                   <Mail
                     className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6016] dark:text-sky-400"
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="text-xs text-[#6b5d50] dark:text-slate-400">Email</p>
+                    <p className="text-xs text-[#6b5d50] dark:text-slate-400">Official Studio Email</p>
                     <a
                       href={`mailto:${STUDIO_EMAIL}`}
                       className="font-medium text-[#211715] hover:text-[#8a6016] dark:text-white dark:hover:text-sky-400"
@@ -283,31 +360,86 @@ export function ContactSection({
                   </div>
                 </div>
 
+                {/* Working Hours */}
                 <div className="flex items-start gap-3 py-3.5">
                   <Clock
                     className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6016] dark:text-sky-400"
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="text-xs text-[#6b5d50] dark:text-slate-400">Working Hours</p>
+                    <p className="text-xs text-[#6b5d50] dark:text-slate-400">Studio Hours</p>
                     <p className="font-medium text-[#211715] dark:text-white">
                       {STUDIO_HOURS}
                     </p>
                   </div>
                 </div>
+
+                {/* Social Channels: YouTube & Instagram */}
+                <div className="py-3.5 space-y-2">
+                  <p className="text-xs font-semibold text-[#8a6016] dark:text-sky-400">
+                    Official Social Channels
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <a
+                      href={STUDIO_YOUTUBE}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 rounded-lg border border-[#e6d8bd] bg-[#faf5ec] p-2 text-xs font-semibold text-[#b91c1c] hover:bg-rose-50 transition-colors dark:border-white/10 dark:bg-white/5 dark:text-rose-400 dark:hover:bg-white/10"
+                    >
+                      <Youtube className="h-4 w-4 text-red-600" />
+                      <div className="min-w-0">
+                        <span className="block text-[10px] text-[#6b5d50] dark:text-slate-400">YouTube</span>
+                        <span className="truncate block font-bold">{STUDIO_YOUTUBE_HANDLE}</span>
+                      </div>
+                    </a>
+
+                    <a
+                      href={STUDIO_INSTAGRAM}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 rounded-lg border border-[#e6d8bd] bg-[#faf5ec] p-2 text-xs font-semibold text-[#db2777] hover:bg-pink-50 transition-colors dark:border-white/10 dark:bg-white/5 dark:text-pink-400 dark:hover:bg-white/10"
+                    >
+                      <Instagram className="h-4 w-4 text-pink-600" />
+                      <div className="min-w-0">
+                        <span className="block text-[10px] text-[#6b5d50] dark:text-slate-400">Instagram</span>
+                        <span className="truncate block font-bold">{STUDIO_INSTAGRAM_HANDLE}</span>
+                      </div>
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="mt-6">
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Kashipur+Uttarakhand"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[#d9c7a3] bg-[#faf5ec] px-4 py-2 text-xs font-semibold text-[#35100f] transition-colors hover:bg-[#efe6d4] dark:border-white/15 dark:bg-white/[0.03] dark:text-slate-200 dark:hover:bg-white/[0.08] dark:hover:text-white"
-              >
-                <span>Google Maps पर देखें</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#8a6016] dark:text-sky-400" aria-hidden="true" />
-              </a>
+            {/* Embedded Google Map Location: Yash Cloth House */}
+            <div className="rounded-xl overflow-hidden border border-[#e6d8bd] shadow-sm dark:border-white/10 bg-[#faf5ec] dark:bg-[#070b14]">
+              <div className="p-3 border-b border-[#e6d8bd] dark:border-white/10 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  <MapPin className="h-4 w-4 text-[#8a6016] dark:text-sky-400" />
+                  <span className="text-xs font-bold text-[#35100f] dark:text-white">
+                    Google Maps: Yash Cloth House
+                  </span>
+                </div>
+                <a
+                  href={GOOGLE_MAPS_SEARCH_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[11px] font-bold text-[#8a6016] hover:underline dark:text-sky-400 inline-flex items-center gap-0.5"
+                >
+                  <span>Open Full Map</span>
+                  <ArrowUpRight className="h-3 w-3" />
+                </a>
+              </div>
+              <div className="h-48 w-full bg-slate-100 dark:bg-slate-900">
+                <iframe
+                  title="Shivay Growth Studio - Yash Cloth House Location Map"
+                  src={GOOGLE_MAPS_EMBED_URL}
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
             </div>
           </div>
 

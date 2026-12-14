@@ -1,11 +1,20 @@
 import {
   Language,
   STUDIO_EMAIL,
+  STUDIO_INSTAGRAM,
+  STUDIO_INSTAGRAM_HANDLE,
   STUDIO_LOCATION,
+  STUDIO_PHONE_ALT,
   STUDIO_PHONE_DISPLAY,
+  STUDIO_YOUTUBE,
+  STUDIO_YOUTUBE_HANDLE,
+  WHATSAPP_BUSINESS,
   WHATSAPP_NUMBER,
+  WHATSAPP_PERSONAL,
+  GOOGLE_MAPS_SEARCH_URL,
 } from '../data/demos';
 import { ThemeMode } from '../App';
+import { Instagram, MapPin, Youtube } from 'lucide-react';
 
 interface FooterProps {
   language: Language;
@@ -46,6 +55,30 @@ export function Footer({
             <p className="mt-2 text-xs text-[#a99b8d] dark:text-slate-500">
               Social Media · Ads · SEO · Websites · WhatsApp
             </p>
+
+            {/* Social Icons row */}
+            <div className="mt-4 flex items-center gap-2.5">
+              <a
+                href={STUDIO_YOUTUBE}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`YouTube: ${STUDIO_YOUTUBE_HANDLE}`}
+                className="flex items-center gap-1.5 text-xs text-[#f1d89b] hover:text-white bg-white/5 hover:bg-white/10 px-2.5 py-1.5 rounded-lg border border-white/10 transition-colors"
+              >
+                <Youtube className="h-4 w-4 text-red-500" />
+                <span>{STUDIO_YOUTUBE_HANDLE}</span>
+              </a>
+              <a
+                href={STUDIO_INSTAGRAM}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`Instagram: ${STUDIO_INSTAGRAM_HANDLE}`}
+                className="flex items-center gap-1.5 text-xs text-[#f1d89b] hover:text-white bg-white/5 hover:bg-white/10 px-2.5 py-1.5 rounded-lg border border-white/10 transition-colors"
+              >
+                <Instagram className="h-4 w-4 text-pink-500" />
+                <span>{STUDIO_INSTAGRAM_HANDLE}</span>
+              </a>
+            </div>
           </div>
 
           <div>
@@ -76,21 +109,41 @@ export function Footer({
 
           <div>
             <h4 className="font-display text-sm font-bold text-[#f1d89b] dark:text-white">
-              Contact &amp; Preferences
+              Contact &amp; Location
             </h4>
             <ul className="mt-3 space-y-2 text-xs text-[#d3c5b6] dark:text-slate-400">
               <li>
-                <a href={`tel:+${WHATSAPP_NUMBER}`} className="tabular-nums hover:text-white">
+                <span className="text-[11px] text-[#a99b8d] block">WhatsApp Business:</span>
+                <a href={`tel:+${WHATSAPP_BUSINESS}`} className="tabular-nums font-semibold hover:text-white">
                   {STUDIO_PHONE_DISPLAY}
                 </a>
               </li>
               <li>
+                <span className="text-[11px] text-[#a99b8d] block">Personal WhatsApp / Call:</span>
+                <a href={`tel:+${WHATSAPP_PERSONAL}`} className="tabular-nums font-semibold hover:text-white">
+                  {STUDIO_PHONE_ALT}
+                </a>
+              </li>
+              <li>
+                <span className="text-[11px] text-[#a99b8d] block">Official Email:</span>
                 <a href={`mailto:${STUDIO_EMAIL}`} className="hover:text-white">
                   {STUDIO_EMAIL}
                 </a>
               </li>
-              <li>{STUDIO_LOCATION}</li>
-              <li className="flex flex-wrap gap-4 pt-1">
+              <li>
+                <span className="text-[11px] text-[#a99b8d] block">Location:</span>
+                <p className="leading-snug text-xs">{STUDIO_LOCATION}</p>
+                <a
+                  href={GOOGLE_MAPS_SEARCH_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] text-[#f1d89b] hover:underline mt-1"
+                >
+                  <MapPin className="h-3 w-3" />
+                  <span>Google Maps Directions</span>
+                </a>
+              </li>
+              <li className="flex flex-wrap gap-4 pt-1 border-t border-white/10">
                 <button
                   type="button"
                   onClick={() => onChangeLanguage(language === 'hi' ? 'en' : 'hi')}

@@ -111,11 +111,25 @@ export const STUDIO_IMAGES = {
 } as const;
 
 // Configure studio contact details here
-export const WHATSAPP_NUMBER = '919876543210';
-export const STUDIO_PHONE_DISPLAY = '+91 98765 43210';
-export const STUDIO_EMAIL = 'hello@shivaygrowthstudio.com';
-export const STUDIO_LOCATION = 'Kashipur, Uttarakhand, India';
-export const STUDIO_HOURS = 'Mon – Sat, 10 AM – 7 PM';
+export const WHATSAPP_NUMBER = '919259638078';
+export const WHATSAPP_BUSINESS = '919259638078';
+export const WHATSAPP_PERSONAL = '917302451931';
+export const STUDIO_PHONE_DISPLAY = '+91 92596 38078';
+export const STUDIO_PHONE_ALT = '+91 73024 51931';
+export const STUDIO_EMAIL = 'shivaygrowthstudio@gmail.com';
+export const STUDIO_ADDRESS_LINE1 = 'Shivay Growth Studio';
+export const STUDIO_ADDRESS_LINE2 = 'C/o Yash Cloth House, Front of Vaishali Colony';
+export const STUDIO_ADDRESS_LINE3 = 'Sugar Factory Road, Kashipur, Uttarakhand 244713';
+export const STUDIO_LOCATION = 'C/o Yash Cloth House, Front of Vaishali Colony, Sugar Factory Road, Kashipur, Uttarakhand 244713';
+export const STUDIO_HOURS = 'Mon – Sat, 9:00 AM – 8:00 PM';
+export const GOOGLE_MAPS_EMBED_URL = 'https://maps.google.com/maps?q=Yash%20Cloth%20House%20Sugar%20Factory%20Road%20Kashipur%20Uttarakhand%20244713&t=&z=16&ie=UTF8&iwloc=&output=embed';
+export const GOOGLE_MAPS_SEARCH_URL = 'https://www.google.com/maps/search/?api=1&query=Yash+Cloth+House+Sugar+Factory+Road+Kashipur+Uttarakhand+244713';
+
+// Social Channels
+export const STUDIO_YOUTUBE = 'https://youtube.com/@shivaygrowthstudio';
+export const STUDIO_YOUTUBE_HANDLE = '@shivaygrowthstudio';
+export const STUDIO_INSTAGRAM = 'https://instagram.com/shivaygrowthstudio';
+export const STUDIO_INSTAGRAM_HANDLE = '@shivaygrowthstudio';
 
 export function buildWhatsAppUrl(message: string, phone: string = WHATSAPP_NUMBER): string {
   const cleaned = phone.replace(/[^\d]/g, '');

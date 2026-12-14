@@ -1,6 +1,12 @@
 import { useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { Language } from '../data/demos';
+import { ArrowUpRight, Box, Instagram, Menu, X, Youtube } from 'lucide-react';
+import {
+  Language,
+  STUDIO_INSTAGRAM,
+  STUDIO_INSTAGRAM_HANDLE,
+  STUDIO_YOUTUBE,
+  STUDIO_YOUTUBE_HANDLE,
+} from '../data/demos';
 
 interface NavbarProps {
   language: Language;
@@ -8,6 +14,7 @@ interface NavbarProps {
 
 const NAV_ITEMS: { hi: string; en: string; href: string }[] = [
   { hi: 'होम', en: 'Home', href: '#home' },
+  { hi: '3D वेबऐप', en: '3D WebApp', href: '#studio3d' },
   { hi: 'सर्विसेस', en: 'Services', href: '#solutions' },
   { hi: 'लाइव डेमो', en: 'Live Demos', href: '#demos' },
   { hi: 'पैकेज', en: 'Pricing', href: '#pricing' },
@@ -34,8 +41,8 @@ export function Navbar({ language }: NavbarProps) {
           <span className="font-display">Shivay Growth Studio</span>
         </a>
 
-        {/* Zone 2: 5 concise single-line text links */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-7">
+        {/* Zone 2: 6 concise single-line text links */}
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-6">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
@@ -47,11 +54,31 @@ export function Navbar({ language }: NavbarProps) {
           ))}
         </nav>
 
-        {/* Zone 3: Single primary action */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Social Icons & primary action */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <a
+            href={STUDIO_YOUTUBE}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`YouTube: ${STUDIO_YOUTUBE_HANDLE}`}
+            className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#e6d8bd] bg-white text-red-600 hover:bg-rose-50 transition-colors dark:border-white/10 dark:bg-[#0d1426] dark:hover:bg-white/10"
+          >
+            <Youtube className="h-4 w-4" />
+          </a>
+
+          <a
+            href={STUDIO_INSTAGRAM}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`Instagram: ${STUDIO_INSTAGRAM_HANDLE}`}
+            className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#e6d8bd] bg-white text-pink-600 hover:bg-pink-50 transition-colors dark:border-white/10 dark:bg-[#0d1426] dark:hover:bg-white/10"
+          >
+            <Instagram className="h-4 w-4" />
+          </a>
+
           <a
             href="#contact"
-            className="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg bg-[#35100f] px-4 py-2 text-sm font-semibold text-[#f5dfb1] transition-colors duration-150 hover:bg-[#4d1816] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35100f] dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500 dark:focus-visible:outline-blue-400"
+            className="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg bg-[#35100f] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#f5dfb1] transition-colors duration-150 hover:bg-[#4d1816] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35100f] dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500 dark:focus-visible:outline-blue-400"
           >
             <span>{language === 'hi' ? 'फ्री कंसल्टेशन' : 'Free Consultation'}</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
