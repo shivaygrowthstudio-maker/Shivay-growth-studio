@@ -1,0 +1,127 @@
+import { useState } from 'react';
+import {
+  BookMarked,
+  BookOpen,
+  Bot,
+  Cake,
+  Carrot,
+  ChefHat,
+  Compass,
+  GraduationCap,
+  HeartPulse,
+  Landmark,
+  MonitorPlay,
+  Shirt,
+  ShoppingBag,
+  ShoppingBasket,
+  Sparkles,
+  Store,
+  Utensils,
+  UtensilsCrossed,
+} from 'lucide-react';
+import { BusinessDemo } from '../data/demos';
+
+function getDemoIcon(demo: BusinessDemo) {
+  if (demo.microSite === 'weekendkitchen') return ChefHat;
+  if (demo.microSite === 'prakash') return ShoppingBasket;
+  if (demo.microSite === 'xyzbasket') return ShoppingBag;
+  if (demo.microSite === 'vegetablehub') return Carrot;
+  if (demo.microSite === 'tiwaritiffin') return Utensils;
+  if (demo.microSite === 'shivayheritage') return UtensilsCrossed;
+  if (demo.microSite === 'foodcosta') return Store;
+  if (demo.microSite === 'rajendra') return Shirt;
+  if (demo.microSite === 'aanchal') return Sparkles;
+  if (demo.microSite === 'newlook') return ShoppingBag;
+  if (demo.microSite === 'diksha') return BookOpen;
+  if (demo.microSite === 'disha') return Compass;
+  if (demo.microSite === 'bhuvika') return GraduationCap;
+  if (demo.microSite === 'nalanda') return Landmark;
+  if (demo.microSite === 'civils') return BookMarked;
+  if (demo.microSite === 'vyaparwa') return Bot;
+  if (demo.microSite === 'smilecare') return HeartPulse;
+  if (demo.microSite === 'partypilot') return Cake;
+
+  return MonitorPlay;
+}
+
+export function DemoCardVisual({ demo }: { demo: BusinessDemo }) {
+  const Icon = getDemoIcon(demo);
+  const [imgError, setImgError] = useState(false);
+
+  return (
+    <div className="relative flex h-48 flex-col justify-between overflow-hidden border-b border-[#e6d8bd] dark:border-white/10">
+      {/* Indian Photographic Backdrop or Rich Brand Fallback */}
+      {!imgError ? (
+        <img
+          src={demo.imageSrc}
+          alt={`${demo.name} showcase preview for ${demo.business}`}
+          referrerPolicy="no-referrer"
+          onError={() => setImgError(true)}
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background: `linear-gradient(135deg, ${demo.brandTheme.headerBg} 0%, ${demo.brandTheme.buttonBg} 100%)`,
+          }}
+        />
+      )}
+
+      {/* Measured Gradient Contrast Scrim */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/30"
+      />
+
+      {/* Top Brand-Colored Simulated Browser Bar */}
+      <div
+        className="relative z-10 flex items-center justify-between px-4 py-2 text-white shadow-sm"
+        style={{ backgroundColor: demo.brandTheme.headerBg }}
+      >
+        <div className="flex items-center gap-1.5" aria-hidden="true">
+          <span
+            className="h-2 w-2 rounded-full"
+            style={{ backgroundColor: demo.brandTheme.accentText }}
+          />
+          <span className="h-2 w-2 rounded-full bg-white/45" />
+          <span className="h-2 w-2 rounded-full bg-white/25" />
+        </div>
+        <span className="max-w-[190px] truncate text-[11px] font-semibold tracking-wide text-white/95">
+          {demo.business}
+        </span>
+      </div>
+
+      {/* Center Architectural Focal Preview */}
+      <div className="relative z-10 flex items-center gap-3.5 px-4 py-2">
+        <div
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/25 text-white shadow-lg transition-transform duration-200 group-hover:scale-105"
+          style={{ backgroundColor: demo.brandTheme.buttonBg }}
+        >
+          <Icon className="h-5 w-5" aria-hidden="true" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="line-clamp-1 text-xs font-semibold text-white">
+            {demo.tagline}
+          </p>
+          <p className="mt-0.5 truncate text-[11px] text-white/85">
+            {demo.sampleItems[0]?.title} · {demo.sampleItems[0]?.priceOrMeta}
+          </p>
+        </div>
+      </div>
+
+      {/* Bottom Action Bar */}
+      <div className="relative z-10 flex items-center justify-between px-4 pb-3.5 pt-1 text-[11px] text-white/85">
+        <span>{demo.location}</span>
+        <span
+          className="font-semibold"
+          style={{ color: demo.brandTheme.accentText }}
+        >
+          {demo.heroActionLabel}
+        </span>
+      </div>
+    </div>
+  );
+}
+

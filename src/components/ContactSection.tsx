@@ -1,0 +1,574 @@
+import { FormEvent, useEffect, useState } from 'react';
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  Clock,
+  Copy,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Phone,
+} from 'lucide-react';
+import {
+  buildWhatsAppUrl,
+  BUSINESS_DEMOS,
+  Language,
+  PricingPlan,
+  STUDIO_EMAIL,
+  STUDIO_HOURS,
+  STUDIO_LOCATION,
+  STUDIO_PHONE_DISPLAY,
+  WHATSAPP_NUMBER,
+} from '../data/demos';
+
+interface ContactSectionProps {
+  language: Language;
+  preselectedDemoName: string;
+  preselectedPlan: PricingPlan | null;
+}
+
+interface FormErrors {
+  ownerName?: string;
+  businessName?: string;
+  phone?: string;
+  service?: string;
+}
+
+const BUSINESS_TYPES = [
+  'Restaurant / Dhaba',
+  'Retail / Shop',
+  'Clinic / Hospital',
+  'Coaching / Education',
+  'Real Estate',
+  'Service Business',
+  'Other',
+] as const;
+
+const SERVICE_OPTIONS = [
+  'Business Website',
+  'E-commerce Website',
+  'Restaurant Website',
+  'Bakery Website',
+  'Dental Clinic Website',
+  'Pharmacy Website',
+  'Coaching Website',
+  'Gym Website',
+  'Real Estate Website',
+  'Landing Page',
+  'WhatsApp Automation',
+  'AI Chatbot',
+  'Social Media Marketing',
+  'Digital Marketing',
+  'Website + Automation',
+  'Other',
+] as const;
+
+function mapDemoToService(demoName: string): string {
+  const lower = demoName.toLowerCase();
+  if (lower.includes('bakery') || lower.includes('cake')) return 'Bakery Website';
+  if (lower.includes('restaurant') || lower.includes('cafe')) return 'Restaurant Website';
+  if (lower.includes('pharmacy') || lower.includes('medical')) return 'Pharmacy Website';
+  if (
+    lower.includes('coaching') ||
+    lower.includes('tuition') ||
+    lower.includes('exam') ||
+    lower.includes('school') ||
+    lower.includes('academy') ||
+    lower.includes('computer') ||
+    lower.includes('learning')
+  ) {
+    return 'Coaching Website';
+  }
+  if (
+    lower.includes('grocery') ||
+    lower.includes('clothing') ||
+    lower.includes('boutique') ||
+    lower.includes('jewellery')
+  ) {
+    return 'E-commerce Website';
+  }
+  return 'Business Website';
+}
+
+export function ContactSection({
+  language,
+  preselectedDemoName,
+  preselectedPlan,
+}: ContactSectionProps) {
+  const [ownerName, setOwnerName] = useState('');
+  const [businessName, setBusinessName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [businessType, setBusinessType] = useState<string>(BUSINESS_TYPES[0]);
+  const [service, setService] = useState('');
+  const [referenceDemo, setReferenceDemo] = useState(preselectedDemoName || '');
+  const [selectedPlanName, setSelectedPlanName] = useState('');
+  const [notes, setNotes] = useState('');
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (preselectedDemoName) {
+      setReferenceDemo(preselectedDemoName);
+      setService(mapDemoToService(preselectedDemoName));
+      setErrors((prev) => ({ ...prev, service: undefined }));
+      setSubmittedMessage(null);
+    }
+  }, [preselectedDemoName]);
+
+  useEffect(() => {
+    if (preselectedPlan) {
+      setSelectedPlanName(preselectedPlan.name);
+      setService(preselectedPlan.recommendedService);
+      setErrors((prev) => ({ ...prev, service: undefined }));
+      setSubmittedMessage(null);
+    }
+  }, [preselectedPlan]);
+
+  function validate(): boolean {
+    const nextErrors: FormErrors = {};
+    if (ownerName.trim().length < 2) {
+      nextErrors.ownerName = 'Please enter your name.';
+    }
+    if (businessName.trim().length < 2) {
+      nextErrors.businessName = 'Please enter your business or brand name.';
+    }
+    const digits = phone.replace(/[^\d]/g, '');
+    if (digits.length < 10 || digits.length > 13) {
+      nextErrors.phone = 'Enter a valid 10-digit WhatsApp or mobile number.';
+    }
+    if (!service) {
+      nextErrors.service = 'कृपया अपनी आवश्यक सर्विस चुनें (Please select a service).';
+    }
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  }
+
+  function handleServiceChange(value: string) {
+    setService(value);
+    if (value) {
+      setErrors((prev) => ({ ...prev, service: undefined }));
+    }
+  }
+
+  function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (!validate()) return;
+
+    const summary = [
+      `New Enquiry — Shivay Growth Studio`,
+      `Name: ${ownerName.trim()}`,
+      `Phone: ${phone.trim()}`,
+      `Business: ${businessName.trim()}`,
+      `Business Type: ${businessType}`,
+      `Service Needed: ${service}`,
+      selectedPlanName ? `Selected Plan: ${selectedPlanName}` : '',
+      referenceDemo ? `Reference Demo: ${referenceDemo}` : '',
+      notes.trim() ? `Message: ${notes.trim()}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    setSubmittedMessage(summary);
+    setCopied(false);
+  }
+
+  async function handleCopy() {
+    if (!submittedMessage) return;
+    try {
+      await navigator.clipboard.writeText(submittedMessage);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <section
+      id="contact"
+      className="border-t border-[#e6d8bd] bg-[#f1e8d7] py-16 sm:py-24 dark:border-white/10 dark:bg-transparent"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mb-10 max-w-2xl">
+          <p className="text-xs font-semibold tracking-wider text-[#8a6016] dark:text-sky-400">
+            Get In Touch
+          </p>
+          <h2 className="mt-3 text-balance font-display text-3xl font-bold tracking-tight text-[#35100f] sm:text-4xl dark:text-white">
+            {language === 'hi'
+              ? 'आइए, आपके बिज़नेस पर बात करें'
+              : "Let's Discuss Your Business Growth"}
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-[#473933] sm:text-base dark:text-slate-300">
+            {language === 'hi'
+              ? 'फ़ॉर्म भरें या सीधे WhatsApp / कॉल करें — हमारी टीम जल्दी रिप्लाई करेगी।'
+              : 'Submit your consultation request below or connect directly on WhatsApp.'}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 items-stretch gap-8 rounded-2xl border border-[#e6d8bd] bg-white p-6 sm:p-10 lg:grid-cols-12 dark:border-white/10 dark:bg-[#0d1426]">
+          {/* Left Column: Direct Studio Details */}
+          <div className="flex flex-col justify-between lg:col-span-5">
+            <div>
+              <h3 className="font-display text-2xl font-bold text-[#35100f] dark:text-white">
+                Shivay Growth Studio
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#473933] dark:text-slate-300">
+                Digital Marketing, Websites, Local SEO &amp; WhatsApp Automation for local businesses.
+              </p>
+
+              <div className="mt-7 divide-y divide-[#e6d8bd] border-t border-b border-[#e6d8bd] text-sm dark:divide-white/10 dark:border-white/10">
+                <div className="flex items-start gap-3 py-3.5">
+                  <MapPin
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6016] dark:text-sky-400"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-xs text-[#6b5d50] dark:text-slate-400">Location</p>
+                    <p className="font-medium text-[#211715] dark:text-white">
+                      {STUDIO_LOCATION}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 py-3.5">
+                  <Phone
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6016] dark:text-sky-400"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-xs text-[#6b5d50] dark:text-slate-400">Phone</p>
+                    <a
+                      href={`tel:+${WHATSAPP_NUMBER}`}
+                      className="font-medium text-[#211715] tabular-nums hover:text-[#8a6016] dark:text-white dark:hover:text-sky-400"
+                    >
+                      {STUDIO_PHONE_DISPLAY}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 py-3.5">
+                  <MessageSquare
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6016] dark:text-sky-400"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-xs text-[#6b5d50] dark:text-slate-400">WhatsApp Desk</p>
+                    <a
+                      href={buildWhatsAppUrl(
+                        'Hello Shivay Growth Studio! I want to discuss a digital solution for my business.'
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-[#12733e] hover:underline dark:text-sky-400"
+                    >
+                      <span>Chat on WhatsApp</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 py-3.5">
+                  <Mail
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6016] dark:text-sky-400"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-xs text-[#6b5d50] dark:text-slate-400">Email</p>
+                    <a
+                      href={`mailto:${STUDIO_EMAIL}`}
+                      className="font-medium text-[#211715] hover:text-[#8a6016] dark:text-white dark:hover:text-sky-400"
+                    >
+                      {STUDIO_EMAIL}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 py-3.5">
+                  <Clock
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6016] dark:text-sky-400"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-xs text-[#6b5d50] dark:text-slate-400">Working Hours</p>
+                    <p className="font-medium text-[#211715] dark:text-white">
+                      {STUDIO_HOURS}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-6">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Kashipur+Uttarakhand"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[#d9c7a3] bg-[#faf5ec] px-4 py-2 text-xs font-semibold text-[#35100f] transition-colors hover:bg-[#efe6d4] dark:border-white/15 dark:bg-white/[0.03] dark:text-slate-200 dark:hover:bg-white/[0.08] dark:hover:text-white"
+              >
+                <span>Google Maps पर देखें</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#8a6016] dark:text-sky-400" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column: Free Consultation Request Form */}
+          <div className="rounded-xl border border-[#e6d8bd] bg-[#faf5ec] p-5 sm:p-7 lg:col-span-7 dark:border-white/10 dark:bg-[#070b14]">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[#e6d8bd] pb-4 dark:border-white/10">
+              <h3 className="font-display text-lg font-bold text-[#35100f] dark:text-white">
+                Free Consultation Request
+              </h3>
+              {selectedPlanName && (
+                <span className="text-xs font-semibold text-[#8a6016] dark:text-sky-400">
+                  Plan: {selectedPlanName}
+                </span>
+              )}
+            </div>
+
+            {submittedMessage ? (
+              <div className="flex flex-col justify-between space-y-6">
+                <div>
+                  <div className="flex items-center gap-2.5 text-[#12733e] dark:text-emerald-400">
+                    <CheckCircle2 className="h-6 w-6 shrink-0" aria-hidden="true" />
+                    <h4 className="font-display text-xl font-bold text-[#35100f] dark:text-white">
+                      Consultation Request Ready
+                    </h4>
+                  </div>
+                  <p className="mt-2 text-sm text-[#473933] dark:text-slate-300">
+                    आपकी बिज़नेस डिटेल्स तैयार हैं। नीचे दिए बटन से सीधे WhatsApp पर भेजें या
+                    कॉपी करें।
+                  </p>
+
+                  <pre className="mt-4 whitespace-pre-wrap rounded-xl border border-[#e6d8bd] bg-white p-4 font-sans text-xs leading-relaxed text-[#211715] dark:border-white/10 dark:bg-[#0d1426] dark:text-slate-200">
+                    {submittedMessage}
+                  </pre>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={buildWhatsAppUrl(submittedMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#128c4b] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0f7540] dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                  >
+                    <span>WhatsApp पर Request भेजें</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg border border-[#d9c7a3] bg-white px-4 py-2.5 text-sm font-medium text-[#35100f] hover:bg-[#efe6d4] dark:border-white/15 dark:bg-transparent dark:text-slate-200 dark:hover:bg-white/5"
+                  >
+                    <Copy className="h-4 w-4" aria-hidden="true" />
+                    <span>{copied ? 'Copied' : 'Copy Details'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setSubmittedMessage(null)}
+                    className="inline-flex min-h-11 items-center px-3 py-2.5 text-xs font-medium text-[#6b5d50] hover:text-[#35100f] dark:text-slate-400 dark:hover:text-white"
+                  >
+                    Edit Form
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="ownerName"
+                      className="block text-xs font-semibold text-[#473933] dark:text-slate-300"
+                    >
+                      आपका नाम (Your Name)
+                    </label>
+                    <input
+                      id="ownerName"
+                      type="text"
+                      value={ownerName}
+                      onChange={(e) => setOwnerName(e.target.value)}
+                      placeholder="Full Name"
+                      className="mt-1.5 h-11 w-full rounded-lg border border-[#dfd0b2] bg-white px-3.5 text-sm text-[#211715] placeholder:text-[#8d7d6e] focus:border-[#8a6016] focus:outline-none dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-blue-500"
+                    />
+                    {errors.ownerName && (
+                      <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
+                        {errors.ownerName}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="phone"
+                      className="block text-xs font-semibold text-[#473933] dark:text-slate-300"
+                    >
+                      मोबाइल नंबर (WhatsApp / Phone)
+                    </label>
+                    <input
+                      id="phone"
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="10-digit number"
+                      className="mt-1.5 h-11 w-full rounded-lg border border-[#dfd0b2] bg-white px-3.5 text-sm text-[#211715] tabular-nums placeholder:text-[#8d7d6e] focus:border-[#8a6016] focus:outline-none dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-blue-500"
+                    />
+                    {errors.phone && (
+                      <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
+                        {errors.phone}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="businessName"
+                      className="block text-xs font-semibold text-[#473933] dark:text-slate-300"
+                    >
+                      बिज़नेस का नाम (Business Name)
+                    </label>
+                    <input
+                      id="businessName"
+                      type="text"
+                      value={businessName}
+                      onChange={(e) => setBusinessName(e.target.value)}
+                      placeholder="Business / Brand Name"
+                      className="mt-1.5 h-11 w-full rounded-lg border border-[#dfd0b2] bg-white px-3.5 text-sm text-[#211715] placeholder:text-[#8d7d6e] focus:border-[#8a6016] focus:outline-none dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-blue-500"
+                    />
+                    {errors.businessName && (
+                      <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
+                        {errors.businessName}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="businessType"
+                      className="block text-xs font-semibold text-[#473933] dark:text-slate-300"
+                    >
+                      बिज़नेस टाइप (Business Type)
+                    </label>
+                    <select
+                      id="businessType"
+                      name="type"
+                      value={businessType}
+                      onChange={(e) => setBusinessType(e.target.value)}
+                      className="mt-1.5 h-11 w-full cursor-pointer rounded-lg border border-[#dfd0b2] bg-white px-3.5 text-sm text-[#211715] focus:border-[#8a6016] focus:outline-none dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:focus:border-blue-500"
+                    >
+                      {BUSINESS_TYPES.map((typeOption) => (
+                        <option key={typeOption} value={typeOption}>
+                          {typeOption}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="referenceDemo"
+                      className="block text-xs font-semibold text-[#473933] dark:text-slate-300"
+                    >
+                      Reference Demo (Optional)
+                    </label>
+                    <select
+                      id="referenceDemo"
+                      value={referenceDemo}
+                      onChange={(e) => setReferenceDemo(e.target.value)}
+                      className="mt-1.5 h-11 w-full cursor-pointer rounded-lg border border-[#dfd0b2] bg-white px-3.5 text-sm text-[#211715] focus:border-[#8a6016] focus:outline-none dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:focus:border-blue-500"
+                    >
+                      <option value="">None / Custom Layout</option>
+                      {BUSINESS_DEMOS.map((d) => (
+                        <option key={d.id} value={d.name}>
+                          {d.name} ({d.business})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="selectedPlan"
+                      className="block text-xs font-semibold text-[#473933] dark:text-slate-300"
+                    >
+                      Package Preference (Optional)
+                    </label>
+                    <select
+                      id="selectedPlan"
+                      value={selectedPlanName}
+                      onChange={(e) => setSelectedPlanName(e.target.value)}
+                      className="mt-1.5 h-11 w-full cursor-pointer rounded-lg border border-[#dfd0b2] bg-white px-3.5 text-sm text-[#211715] focus:border-[#8a6016] focus:outline-none dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:focus:border-blue-500"
+                    >
+                      <option value="">Decide on Consultation Call</option>
+                      <option value="Starter">Starter Plan</option>
+                      <option value="Growth">Growth Plan (Most Popular)</option>
+                      <option value="Premium">Premium Plan</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Required Service Selector */}
+                <div>
+                  <label
+                    htmlFor="service"
+                    className="block text-xs font-semibold text-[#473933] dark:text-slate-300"
+                  >
+                    आपको कौन-सी सर्विस चाहिए?
+                  </label>
+                  <select
+                    id="service"
+                    name="service"
+                    required
+                    value={service}
+                    onChange={(e) => handleServiceChange(e.target.value)}
+                    className="mt-1.5 block w-full cursor-pointer rounded-[10px] border border-[#ff6d00] bg-white p-3.5 text-base font-medium text-[#111] transition-colors focus:border-blue-500 focus:outline-none"
+                  >
+                    <option value="">Select Your Service</option>
+                    {SERVICE_OPTIONS.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
+                  {errors.service && (
+                    <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
+                      {errors.service}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="notes"
+                    className="block text-xs font-semibold text-[#473933] dark:text-slate-300"
+                  >
+                    संदेश (Optional)
+                  </label>
+                  <textarea
+                    id="notes"
+                    rows={3}
+                    value={notes}
+                    onChange={(e) => setNotes(e.target.value)}
+                    placeholder="अपनी requirement संक्षेप में लिखें (e.g. Meta Ads, digital menu, admission form)..."
+                    className="mt-1.5 w-full rounded-lg border border-[#dfd0b2] bg-white p-3.5 text-sm text-[#211715] placeholder:text-[#8d7d6e] focus:border-[#8a6016] focus:outline-none dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-blue-500"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#128c4b] px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#0f7540] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                >
+                  <span>WhatsApp पर Request तैयार करें</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
