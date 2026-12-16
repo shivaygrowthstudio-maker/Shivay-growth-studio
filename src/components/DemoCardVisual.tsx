@@ -68,6 +68,7 @@ function getDemoIcon(demo: BusinessDemo) {
   if (demo.microSite === 'newmanishmobile') return Smartphone;
   if (demo.microSite === 'realestate') return Building2;
   if (demo.microSite === 'homeservice') return Wrench;
+  if (demo.microSite === 'yashcloth') return Sparkles;
 
   return MonitorPlay;
 }

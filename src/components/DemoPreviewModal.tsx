@@ -53,6 +53,7 @@ import { MadaanMedicoseDemoSite } from './MadaanMedicoseDemoSite';
 import { NewManishMobileDemoSite } from './NewManishMobileDemoSite';
 import { RealEstateDemoSite } from './RealEstateDemoSite';
 import { HomeServiceDemoSite } from './HomeServiceDemoSite';
+import { YashClothHouseDemoSite } from './YashClothHouseDemoSite';
 
 export type ModalPanelView = 'web' | 'whatsapp';
 
@@ -450,7 +451,17 @@ export function DemoPreviewModal({
                   </div>
                 </div>
 
-                {demo.microSite === 'homeservice' ? (
+                {demo.microSite === 'yashcloth' ? (
+                  <YashClothHouseDemoSite
+                    onSubmitToBot={(formatted, cName, summary) => {
+                      setCustomPrefilledMsg(formatted);
+                      appendBotExchange(
+                        formatted,
+                        `नमस्ते ${cName}! Yash Cloth House (Sugar Factory Road, Kashipur) में आपका अनुरोध (${summary}) प्राप्त हो गया है। टीम जल्द संपर्क करेगी!`
+                      );
+                    }}
+                  />
+                ) : demo.microSite === 'homeservice' ? (
                   <HomeServiceDemoSite
                     onSubmitToBot={(formatted, cName, summary) => {
                       setCustomPrefilledMsg(formatted);

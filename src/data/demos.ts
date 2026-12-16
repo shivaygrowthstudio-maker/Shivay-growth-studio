@@ -89,7 +89,8 @@ export interface BusinessDemo {
     | 'madaanmedicose'
     | 'newmanishmobile'
     | 'realestate'
-    | 'homeservice';
+    | 'homeservice'
+    | 'yashcloth';
   url?: string;
 }
 
@@ -1089,6 +1090,32 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       { title: 'Sofa Shampoo & Bathroom Deep Cleaning', subtitle: 'Herbal Foam & 2 Trained Cleaners Included', priceOrMeta: '₹699 – ₹899' },
     ],
     whatsappAutoReply: 'नमस्ते! Shivay HomeCare Services (Kashipur) में आपका स्वागत है। AC सर्विस, इलेक्ट्रिशियन, प्लंबर या होम क्लीनिंग के लिए अपनी सेवा और समय स्लॉट चुनें।',
+  },
+  {
+    id: 35,
+    category: 'fashion',
+    categoryLabel: 'Fashion & Boutique · Yash Cloth House Showcase',
+    name: 'Yash Cloth House',
+    business: 'Yash Cloth House',
+    location: 'Sugar Factory Road, Kashipur',
+    tagline: 'Banarasi Sarees, Bridal Lehengas & Designer Suits · Front of Vaishali Colony',
+    desc: 'यश क्लॉथ हाउस लाइव शोकेस — बनारसी सिल्क साड़ियां, ब्राइडल लहंगे, डिजाइनर सूट, गेंट्स फैब्रिक्स, शॉपिंग बैग और बुटीक फिटिंग अपॉइंटमेंट WhatsApp बुकिंग।',
+    features: ['Saree & Lehenga Catalog', 'Shopping Bag & WhatsApp', 'Boutique Visit Booking'],
+    accentColor: '#6b1d1a',
+    brandTheme: {
+      headerBg: '#4a1210',
+      buttonBg: '#6b1d1a',
+      accentText: '#f5dfb1',
+    },
+    imageSrc: STUDIO_IMAGES.boutique,
+    heroActionLabel: 'Explore Yash Cloth',
+    microSite: 'yashcloth',
+    sampleItems: [
+      { title: 'Banarasi Silk & Designer Georgette Sarees', subtitle: 'Festive & Wedding Collection · Pure Zari Work', priceOrMeta: '₹1,899 – ₹3,499' },
+      { title: 'Bridal Heavy Embroidered Lehenga Sets', subtitle: 'Heavy Zardozi Handwork & Net Dupatta', priceOrMeta: '₹8,999' },
+      { title: 'Boutique Fitting & Showroom Visit Booking', subtitle: 'Sugar Factory Road, Kashipur · Direct WhatsApp', priceOrMeta: 'Appointment' },
+    ],
+    whatsappAutoReply: 'नमस्ते! Yash Cloth House (Sugar Factory Road, Front of Vaishali Colony, Kashipur) में आपका स्वागत है। साड़ियां, लहंगे, सूट या फिटिंग अपॉइंटमेंट के लिए बताएं।',
   },
 ];
 
