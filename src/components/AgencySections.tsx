@@ -193,68 +193,74 @@ export function AgencySections({ language, onSelectPlan }: AgencySectionsProps) 
 
           <div className="mt-10 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
             {PRICING_PLANS.map((plan) => (
-              <div
+              <Tilt3D
                 key={plan.id}
-                className={`flex flex-col justify-between rounded-2xl border p-6 sm:p-7 ${
-                  plan.featured
-                    ? 'border-[#c9a45c] bg-[#fffdf6] dark:border-blue-500/60 dark:bg-[#0f1933]'
-                    : 'border-[#e6d8bd] bg-white dark:border-white/10 dark:bg-[#0d1426]'
-                }`}
+                maxTilt={6}
+                scale={plan.featured ? 1.04 : 1.02}
+                className="h-full"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display text-2xl font-bold text-[#35100f] dark:text-white">
-                      {plan.name}
-                    </h3>
-                    {plan.badge && (
-                      <span className="text-xs font-semibold text-[#8a6016] dark:text-sky-400">
-                        {plan.badge}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="mt-4 flex items-baseline gap-1.5">
-                    <span className="font-display text-2xl font-bold text-[#8a6016] tabular-nums dark:text-white">
-                      {plan.priceLabel}
-                    </span>
-                    <span className="text-xs text-[#6b5d50] dark:text-slate-400">
-                      {plan.periodLabel}
-                    </span>
-                  </div>
-
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#473933] dark:text-slate-300">
-                    {plan.desc}
-                  </p>
-
-                  <ul className="mt-6 space-y-2.5 border-t border-[#e6d8bd] pt-5 dark:border-white/10">
-                    {plan.features.map((feat) => (
-                      <li
-                        key={feat}
-                        className="flex items-start gap-2.5 text-sm text-[#211715] dark:text-slate-200"
-                      >
-                        <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6016] dark:text-sky-400"
-                          aria-hidden="true"
-                        />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => onSelectPlan(plan)}
-                  className={`mt-8 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${
+                <div
+                  className={`card-3d-slab flex h-full flex-col justify-between rounded-2xl border p-6 sm:p-7 shadow-lg ${
                     plan.featured
-                      ? 'bg-[#35100f] text-[#f5dfb1] hover:bg-[#4d1816] dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500'
-                      : 'border border-[#d9c7a3] bg-[#faf5ec] text-[#35100f] hover:bg-[#efe6d4] dark:border-white/15 dark:bg-white/[0.03] dark:text-white dark:hover:bg-white/[0.08]'
+                      ? 'border-[#c9a45c] bg-[#fffdf6] ring-2 ring-amber-500/40 dark:border-blue-500/60 dark:bg-[#0f1933] dark:ring-blue-500/30'
+                      : 'border-[#e6d8bd] bg-white dark:border-white/10 dark:bg-[#0d1426]'
                   }`}
                 >
-                  <span>{plan.ctaLabel}</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-display text-2xl font-bold text-[#35100f] dark:text-white">
+                        {plan.name}
+                      </h3>
+                      {plan.badge && (
+                        <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-bold text-[#8a6016] dark:border-sky-400/30 dark:bg-sky-400/10 dark:text-sky-300">
+                          {plan.badge}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="mt-4 flex items-baseline gap-1.5">
+                      <span className="font-display text-3xl font-extrabold text-[#8a6016] tabular-nums dark:text-white">
+                        {plan.priceLabel}
+                      </span>
+                      <span className="text-xs text-[#6b5d50] dark:text-slate-400">
+                        {plan.periodLabel}
+                      </span>
+                    </div>
+
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#473933] dark:text-slate-300">
+                      {plan.desc}
+                    </p>
+
+                    <ul className="mt-6 space-y-2.5 border-t border-[#e6d8bd] pt-5 dark:border-white/10">
+                      {plan.features.map((feat) => (
+                        <li
+                          key={feat}
+                          className="flex items-start gap-2.5 text-sm text-[#211715] dark:text-slate-200"
+                        >
+                          <Check
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6016] dark:text-sky-400"
+                            aria-hidden="true"
+                          />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onSelectPlan(plan)}
+                    className={`mt-8 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all ${
+                      plan.featured
+                        ? 'btn-3d-gold bg-[#35100f] text-[#f5dfb1] shadow-lg dark:bg-blue-600 dark:text-white'
+                        : 'btn-3d-tactile border border-[#d9c7a3] bg-[#faf5ec] text-[#35100f] dark:border-white/15 dark:bg-white/[0.03] dark:text-white'
+                    }`}
+                  >
+                    <span>{plan.ctaLabel}</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </Tilt3D>
             ))}
           </div>
 
@@ -378,54 +384,57 @@ export function AgencySections({ language, onSelectPlan }: AgencySectionsProps) 
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
             {CLIENT_REVIEWS.map((rev) => (
-              <blockquote
-                key={rev.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#e6d8bd] bg-white p-6 dark:border-white/10 dark:bg-[#0d1426]"
-              >
-                <p className="text-sm leading-relaxed text-[#211715] dark:text-slate-200">
-                  {rev.quote}
-                </p>
-                <footer className="mt-5 border-t border-[#e6d8bd] pt-4 dark:border-white/10">
-                  <p className="text-xs font-semibold text-[#35100f] dark:text-white">
-                    {rev.author}
+              <Tilt3D key={rev.id} maxTilt={5} scale={1.02} className="h-full">
+                <blockquote
+                  className="card-3d-slab flex h-full flex-col justify-between rounded-2xl border border-[#e6d8bd] bg-white p-6 shadow-md dark:border-white/10 dark:bg-[#0d1426]"
+                >
+                  <p className="text-sm leading-relaxed text-[#211715] dark:text-slate-200">
+                    {rev.quote}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-[#6b5d50] dark:text-slate-400">
-                    {rev.businessType} · {rev.note}
-                  </p>
-                </footer>
-              </blockquote>
+                  <footer className="mt-5 border-t border-[#e6d8bd] pt-4 dark:border-white/10">
+                    <p className="text-xs font-semibold text-[#35100f] dark:text-white">
+                      {rev.author}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-[#6b5d50] dark:text-slate-400">
+                      {rev.businessType} · {rev.note}
+                    </p>
+                  </footer>
+                </blockquote>
+              </Tilt3D>
             ))}
           </div>
 
           {/* Ready to Grow Banner */}
-          <div className="mt-14 rounded-2xl border border-[#c9a45c] bg-[#35100f] p-8 text-center text-white sm:p-10 dark:border-blue-500/30 dark:bg-[#0d162c]">
-            <p className="text-xs font-semibold tracking-wider text-[#f1d89b] dark:text-sky-400">
-              Ready to Grow?
-            </p>
-            <h3 className="mt-2 text-balance font-display text-2xl font-bold text-[#f1d89b] sm:text-3xl dark:text-white">
-              {language === 'hi'
-                ? 'आज ही अपनी Digital Journey शुरू करें'
-                : 'Start Your Digital Growth Journey Today'}
-            </h3>
-            <p className="mx-auto mt-3 max-w-xl text-sm text-[#e8d9c5] dark:text-slate-300">
-              {language === 'hi'
-                ? 'पहला consultation बिल्कुल फ्री है। बस एक WhatsApp मैसेज भेजें या नीचे फ़ॉर्म भरें।'
-                : 'Your first discovery consultation is free. Message us on WhatsApp or fill out the enquiry form below.'}
-            </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <a
-                href={buildWhatsAppUrl(
-                  'Hello Shivay Growth Studio, mujhe free consultation chahiye.'
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#128c4b] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0f7540] dark:bg-emerald-600 dark:hover:bg-emerald-500"
-              >
-                <span>WhatsApp पर बात करें</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+          <Tilt3D maxTilt={3} scale={1.01}>
+            <div className="card-3d-slab mt-14 rounded-3xl border border-[#c9a45c] bg-[#35100f] p-8 text-center text-white shadow-2xl sm:p-10 dark:border-blue-500/30 dark:bg-[#0d162c]">
+              <p className="text-xs font-semibold tracking-wider text-[#f1d89b] dark:text-sky-400">
+                Ready to Grow?
+              </p>
+              <h3 className="mt-2 text-balance font-display text-2xl font-bold text-[#f1d89b] sm:text-3xl dark:text-white">
+                {language === 'hi'
+                  ? 'आज ही अपनी Digital Journey शुरू करें'
+                  : 'Start Your Digital Growth Journey Today'}
+              </h3>
+              <p className="mx-auto mt-3 max-w-xl text-sm text-[#e8d9c5] dark:text-slate-300">
+                {language === 'hi'
+                  ? 'पहला consultation बिल्कुल फ्री है। बस एक WhatsApp मैसेज भेजें या नीचे फ़ॉर्म भरें।'
+                  : 'Your first discovery consultation is free. Message us on WhatsApp or fill out the enquiry form below.'}
+              </p>
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
+                <a
+                  href={buildWhatsAppUrl(
+                    'Hello Shivay Growth Studio, mujhe free consultation chahiye.'
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-3d-tactile inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#128c4b] px-6 py-2.5 text-sm font-bold text-white shadow-lg dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                >
+                  <span>WhatsApp पर बात करें</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
             </div>
-          </div>
+          </Tilt3D>
         </div>
       </section>
     </>

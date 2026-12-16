@@ -11,6 +11,7 @@ import {
   Phone,
   Youtube,
 } from 'lucide-react';
+import { Tilt3D } from './Tilt3D';
 import {
   buildWhatsAppUrl,
   BUSINESS_DEMOS,
@@ -219,7 +220,7 @@ export function ContactSection({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 items-stretch gap-8 rounded-2xl border border-[#e6d8bd] bg-white p-6 sm:p-10 lg:grid-cols-12 dark:border-white/10 dark:bg-[#0d1426]">
+        <div className="card-3d-slab grid grid-cols-1 items-stretch gap-8 rounded-3xl border border-[#d9c39b] bg-white p-6 sm:p-10 lg:grid-cols-12 shadow-2xl dark:border-white/15 dark:bg-[#0d1426]">
           {/* Left Column: Direct Studio Details */}
           <div className="flex flex-col justify-between lg:col-span-5 space-y-6">
             <div>
@@ -691,7 +692,7 @@ export function ContactSection({
 
                 <button
                   type="submit"
-                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#128c4b] px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#0f7540] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                  className="btn-3d-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-6 py-3.5 text-sm font-bold text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:bg-emerald-600 dark:hover:bg-emerald-500"
                 >
                   <span>WhatsApp पर Request तैयार करें</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

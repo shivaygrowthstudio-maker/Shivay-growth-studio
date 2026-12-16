@@ -38,6 +38,21 @@ import { CivilsClubDemoSite } from './CivilsClubDemoSite';
 import { VyaparWaDemoSite } from './VyaparWaDemoSite';
 import { SmileCareDemoSite } from './SmileCareDemoSite';
 import { PartyPilotDemoSite } from './PartyPilotDemoSite';
+import { DevidassBakerySuiteDemoSite } from './DevidassBakerySuiteDemoSite';
+import { DevidassBakeryAgentDemoSite } from './DevidassBakeryAgentDemoSite';
+import { HerculisGymDemoSite } from './HerculisGymDemoSite';
+import { DevidassConfectioneryDemoSite } from './DevidassConfectioneryDemoSite';
+import { PrimeHospitalDemoSite } from './PrimeHospitalDemoSite';
+import { GlamourSalonDemoSite } from './GlamourSalonDemoSite';
+import { DevidassBotDemoSite } from './DevidassBotDemoSite';
+import { ParivarVaultDemoSite } from './ParivarVaultDemoSite';
+import { CrumbFlowDemoSite } from './CrumbFlowDemoSite';
+import { ChromaPadDemoSite } from './ChromaPadDemoSite';
+import { BusinessCardMakerDemoSite } from './BusinessCardMakerDemoSite';
+import { MadaanMedicoseDemoSite } from './MadaanMedicoseDemoSite';
+import { NewManishMobileDemoSite } from './NewManishMobileDemoSite';
+import { RealEstateDemoSite } from './RealEstateDemoSite';
+import { HomeServiceDemoSite } from './HomeServiceDemoSite';
 
 export type ModalPanelView = 'web' | 'whatsapp';
 
@@ -351,7 +366,31 @@ export function DemoPreviewModal({
           >
             <div className="mb-3 flex items-center justify-between gap-2">
               <span className="text-xs font-bold tracking-wider text-[#8a6016] dark:text-sky-400">
-                {demo.microSite === 'partypilot'
+                {demo.microSite === 'homeservice'
+                  ? 'Shivay HomeCare Services — Fixed Rate Card, 60-Min Slot & Booking'
+                  : demo.microSite === 'realestate'
+                  ? 'Shivay Estates & Housing — Property Search, EMI Calculator & Site Visit'
+                  : demo.microSite === 'newmanishmobile'
+                  ? 'New Manish Mobile Kashipur — Flipkart-Style 5G Store, 360° 3D & Repair'
+                  : demo.microSite === 'madaanmedicose'
+                  ? 'Madaan Medicose Kashipur — 3D Capsule, 78 OTC Products & Refill Bot'
+                  : demo.microSite === 'cardmaker'
+                  ? 'Business Card Maker — Live SVG Studio, Layouts & 1800×1000 PNG'
+                  : demo.microSite === 'chromapad'
+                  ? 'ChromaPad Studio — Rich Text Editor, Vim Mode & .TXT Export'
+                  : demo.microSite === 'crumbflow'
+                  ? 'CrumbFlow SaaS — Quick Occasion Finder & Bakery Stock Admin'
+                  : demo.microSite === 'parivarvault'
+                  ? 'ParivarVault — Encrypted Family Bills, OCR & 30d/7d/1d Alerts'
+                  : demo.microSite === 'devidassbot'
+                  ? 'Devidass Cake Assistant — Bilingual Bakery Site & FAQ Bot'
+                  : demo.microSite === 'glamourstudio'
+                  ? 'GLAMOUR STUDIO — Luxury Unisex Salon, Packages & Booking'
+                  : demo.microSite === 'primehospital'
+                  ? 'Prime Hospital V3 — 11-Module Smart Hospital ERP & Backup'
+                  : demo.microSite === 'devidassstore'
+                  ? 'Devidass Confectionery & Bakers — Multi-Language Store & Cart'
+                  : demo.microSite === 'partypilot'
                   ? 'PartyPilot — Bakery & Confectionery Automation & Orders'
                   : demo.microSite === 'smilecare'
                   ? 'SmileCare Dental Clinic — Professional Care & WhatsApp Booking'
@@ -413,7 +452,157 @@ export function DemoPreviewModal({
                   </div>
                 </div>
 
-                {demo.microSite === 'partypilot' ? (
+                {demo.microSite === 'homeservice' ? (
+                  <HomeServiceDemoSite
+                    onSubmitToBot={(formatted, cName, summary) => {
+                      setCustomPrefilledMsg(formatted);
+                      appendBotExchange(
+                        formatted,
+                        `नमस्ते ${cName}! Shivay HomeCare Services (Kashipur) में आपकी बुकिंग (${summary}) दर्ज हो गई है। वेरिफाइड टेक्नीशियन समय स्लॉट कन्फर्म करने के लिए जल्द कॉल करेंगे!`
+                      );
+                    }}
+                  />
+                ) : demo.microSite === 'realestate' ? (
+                  <RealEstateDemoSite
+                    onSubmitToBot={(formatted, cName, summary) => {
+                      setCustomPrefilledMsg(formatted);
+                      appendBotExchange(
+                        formatted,
+                        `नमस्ते ${cName}! Shivay Estates & Housing (Kashipur) में आपका प्रॉपर्टी अनुरोध (${summary}) प्राप्त हो गया है। साइट विज़िट और रजिस्ट्री डिटेल्स के लिए सलाहकार जल्द संपर्क करेंगे!`
+                      );
+                    }}
+                  />
+                ) : demo.microSite === 'newmanishmobile' ? (
+                  <NewManishMobileDemoSite
+                    onSubmitToBot={(formatted, cName, summary) => {
+                      setCustomPrefilledMsg(formatted);
+                      appendBotExchange(
+                        formatted,
+                        `नमस्ते ${cName}! New Manish Mobile (New Sabji Mandi, Kashipur) में आपका ऑर्डर (${summary}) प्राप्त हो गया है। 1-दिन डिलीवरी/पिकअप के लिए टीम जल्द संपर्क करेगी!`
+                      );
+                    }}
+                  />
+                ) : demo.microSite === 'madaanmedicose' ? (
+                  <MadaanMedicoseDemoSite
+                    onSubmitToBot={(formatted, cName, summary) => {
+                      setCustomPrefilledMsg(formatted);
+                      appendBotExchange(
+                        formatted,
+                        `नमस्ते ${cName}! Madaan Medicose (Kashipur) में आपका अनुरोध (${summary}) प्राप्त हो गया है। स्टॉक व कीमत फार्मेसी टीम द्वारा कन्फर्म की जाएगी!`
+                      );
+                    }}
+                  />
+                ) : demo.microSite === 'cardmaker' ? (
+                  <BusinessCardMakerDemoSite
+                    onSubmitToBot={(formatted, cName, summary) => {
+                      setCustomPrefilledMsg(formatted);
+                      appendBotExchange(
+                        formatted,
+                        `Business Card Maker: ${cName} (${summary}) का कार्ड डिज़ाइन सेव व शेयर करने के लिए तैयार है। 1800×1000 HD PNG अभी डाउनलोड करें!`
+                      );
+                    }}
+                  />
+                ) : demo.microSite === 'chromapad' ? (
+                  <ChromaPadDemoSite
+                    onSubmitToBot={(formatted, authorName, summary) => {
+                      setCustomPrefilledMsg(formatted);
+                      appendBotExchange(
+                        formatted,
+                        `ChromaPad Studio: ${authorName} का डॉक्यूमेंट (${summary}) WhatsApp पर शेयर करने के लिए तैयार है!`
+                      );
+                    }}
+                  />
+                ) : demo.microSite === 'crumbflow' ? (
+                  <CrumbFlowDemoSite
+                    onSubmitToBot={(formatted, cName, summary) => {
+                      setCustomPrefilledMsg(formatted);
+                      appendBotExchange(
+                        formatted,
+                        `CrumbFlow Bakery SaaS: ${cName} का Same-Day केक ऑर्डर (${summary}) बेकरी टीम को WhatsApp स्लिप के साथ भेज दिया गया है!`
+                      );
+                    }}
+                  />
+                ) : demo.microSite === 'parivarvault' ? (
+                  <ParivarVaultDemoSite
+                    onSubmitToBot={(formatted, memberName, summary) => {
+                      setCustomPrefilledMsg(formatted);
+                      appendBotExchange(
+                        formatted,
+                        `ParivarVault Alert Sync: ${memberName} के डॉक्यूमेंट (${summary}) के लिए WhatsApp/Push रिमाइंडर शेड्यूल कर दिया गया है!`
+                      );
+                    }}
+                  />
+                ) : demo.microSite === 'devidassbot' ? (
+                  <DevidassBotDemoSite
+                    onSubmitToBot={(formatted, cName, summary) => {
+                      setCustomPrefilledMsg(formatted);
+                      appendBotExchange(
+                        formatted,
+                        `नमस्ते ${cName}! Devidass Bakery Assistant (Kashipur) में आपका संदेश (${summary}) मिल गया है। Regular/Photo Cake की उपलब्धता जल्द कन्फर्म की जाएगी!`
+                      );
+                    }}
+                  />
+                ) : demo.microSite === 'glamourstudio' ? (
+                  <GlamourSalonDemoSite
+                    onSubmitToBot={(formatted, cName, summary) => {
+                      setCustomPrefilledMsg(formatted);
+                      appendBotExchange(
+                        formatted,
+                        `नमस्ते ${cName}! GLAMOUR STUDIO में आपकी अपॉइंटमेंट बुकिंग (${summary}) सेव हो गई है। हमारे स्टाइलिंग एक्सपर्ट जल्द संपर्क करेंगे!`
+                      );
+                    }}
+                  />
+                ) : demo.microSite === 'primehospital' ? (
+                  <PrimeHospitalDemoSite
+                    onSubmitToBot={(formatted, pName, summary) => {
+                      setCustomPrefilledMsg(formatted);
+                      appendBotExchange(
+                        formatted,
+                        `Prime Hospital V3 ERP: ${pName} (${summary}) के लिए WhatsApp अपडेट तैयार होकर भेज दिया गया है।`
+                      );
+                    }}
+                  />
+                ) : demo.microSite === 'devidassstore' ? (
+                  <DevidassConfectioneryDemoSite
+                    onSubmitToBot={(formatted, cName, summary) => {
+                      setCustomPrefilledMsg(formatted);
+                      appendBotExchange(
+                        formatted,
+                        `नमस्ते ${cName}! Devidass Confectionery & Bakers में आपका ऑर्डर/अनुरोध (${summary}) प्राप्त हो गया है। बेकरी टीम जल्द ही WhatsApp पर कन्फर्म करेगी!`
+                      );
+                    }}
+                  />
+                ) : demo.microSite === 'herculis' ? (
+                  <HerculisGymDemoSite
+                    onSubmitToBot={(formatted, cName, summary) => {
+                      setCustomPrefilledMsg(formatted);
+                      appendBotExchange(
+                        formatted,
+                        `नमस्ते ${cName}! Herculis Gym में आपका मेंबरशिप रजिस्ट्रेशन (${summary}) सेव हो गया है। हमारे फिटनेस कोच जल्द ही संपर्क करेंगे!`
+                      );
+                    }}
+                  />
+                ) : demo.microSite === 'bakeryagent' ? (
+                  <DevidassBakeryAgentDemoSite
+                    onSubmitToBot={(formatted, cName, summary) => {
+                      setCustomPrefilledMsg(formatted);
+                      appendBotExchange(
+                        formatted,
+                        `AI Alert Agent: ${cName} की इंक्वायरी (${summary}) सेव हो गई है और WhatsApp व Webhook अलर्ट तैयार हैं।`
+                      );
+                    }}
+                  />
+                ) : demo.microSite === 'devidassbakery' ? (
+                  <DevidassBakerySuiteDemoSite
+                    onSubmitToBot={(formatted, cName, summary) => {
+                      setCustomPrefilledMsg(formatted);
+                      appendBotExchange(
+                        formatted,
+                        `नमस्ते ${cName}! Devidass Bakery SaaS Suite में आपकी इंक्वायरी (${summary}) एडमिन इनबॉक्स में सिंक हो गई है। हमारी टीम 10 मिनट में WhatsApp कोट भेजेगी।`
+                      );
+                    }}
+                  />
+                ) : demo.microSite === 'partypilot' ? (
                   <PartyPilotDemoSite
                     onSubmitToBot={(formatted, cName, summary) => {
                       setCustomPrefilledMsg(formatted);

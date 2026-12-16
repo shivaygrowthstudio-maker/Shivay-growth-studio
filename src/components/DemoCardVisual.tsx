@@ -3,21 +3,27 @@ import {
   BookMarked,
   BookOpen,
   Bot,
+  Building2,
   Cake,
   Carrot,
   ChefHat,
   Compass,
+  CreditCard,
+  Dumbbell,
   GraduationCap,
   HeartPulse,
   Landmark,
   MonitorPlay,
+  Pill,
   Shirt,
   ShoppingBag,
   ShoppingBasket,
+  Smartphone,
   Sparkles,
   Store,
   Utensils,
   UtensilsCrossed,
+  Wrench,
 } from 'lucide-react';
 import { BusinessDemo } from '../data/demos';
 
@@ -32,14 +38,36 @@ function getDemoIcon(demo: BusinessDemo) {
   if (demo.microSite === 'rajendra') return Shirt;
   if (demo.microSite === 'aanchal') return Sparkles;
   if (demo.microSite === 'newlook') return ShoppingBag;
-  if (demo.microSite === 'diksha') return BookOpen;
+  if (demo.microSite === 'diksha' || demo.microSite === 'chromapad') return BookOpen;
   if (demo.microSite === 'disha') return Compass;
   if (demo.microSite === 'bhuvika') return GraduationCap;
   if (demo.microSite === 'nalanda') return Landmark;
   if (demo.microSite === 'civils') return BookMarked;
-  if (demo.microSite === 'vyaparwa') return Bot;
-  if (demo.microSite === 'smilecare') return HeartPulse;
-  if (demo.microSite === 'partypilot') return Cake;
+  if (
+    demo.microSite === 'vyaparwa' ||
+    demo.microSite === 'bakeryagent' ||
+    demo.microSite === 'devidassbot' ||
+    demo.microSite === 'parivarvault'
+  ) {
+    return Bot;
+  }
+  if (demo.microSite === 'smilecare' || demo.microSite === 'primehospital') return HeartPulse;
+  if (demo.microSite === 'herculis') return Dumbbell;
+  if (demo.microSite === 'glamourstudio') return Sparkles;
+  if (
+    demo.microSite === 'partypilot' ||
+    demo.microSite === 'devidassbakery' ||
+    demo.microSite === 'devidassstore' ||
+    demo.microSite === 'crumbflow'
+  ) {
+    return Cake;
+  }
+
+  if (demo.microSite === 'cardmaker') return CreditCard;
+  if (demo.microSite === 'madaanmedicose') return Pill;
+  if (demo.microSite === 'newmanishmobile') return Smartphone;
+  if (demo.microSite === 'realestate') return Building2;
+  if (demo.microSite === 'homeservice') return Wrench;
 
   return MonitorPlay;
 }

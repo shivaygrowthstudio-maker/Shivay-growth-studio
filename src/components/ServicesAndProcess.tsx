@@ -4,6 +4,7 @@ import {
   Language,
   PROCESS_STEPS,
 } from '../data/demos';
+import { Tilt3D } from './Tilt3D';
 
 interface ServicesAndProcessProps {
   language: Language;
@@ -34,30 +35,37 @@ export function ServicesAndProcess({ language }: ServicesAndProcessProps) {
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {AGENCY_SERVICES.map((service) => (
-              <article
-                key={service.number}
-                className="flex flex-col justify-between rounded-2xl border border-[#e6d8bd] bg-white p-6 transition-colors duration-200 hover:border-[#c9a45c] dark:border-white/10 dark:bg-[#0d1426] dark:hover:border-blue-500/40"
-              >
-                <div>
-                  <p className="font-display text-sm font-bold text-[#8a6016] tabular-nums dark:text-sky-400">
-                    {service.number}.
-                  </p>
-                  <h3 className="mt-2 font-display text-lg font-bold text-[#35100f] dark:text-white">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#473933] dark:text-slate-300">
-                    {service.desc}
-                  </p>
-                </div>
+              <Tilt3D key={service.number} maxTilt={6} scale={1.02} className="h-full">
+                <article className="card-3d-slab flex h-full flex-col justify-between rounded-2xl border border-[#e6d8bd] bg-white p-6 shadow-md hover:border-[#c9a45c] dark:border-white/10 dark:bg-[#0d1426] dark:hover:border-blue-500/40">
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-50 font-display text-sm font-extrabold text-[#8a6016] shadow-sm tabular-nums dark:border-blue-400/30 dark:bg-blue-950/60 dark:text-sky-400">
+                        {String(service.number).padStart(2, '0')}
+                      </span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#8a6016]/80 dark:text-sky-400/80">
+                        3D Service Unit
+                      </span>
+                    </div>
+                    <h3 className="mt-3 font-display text-lg font-bold text-[#35100f] dark:text-white">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#473933] dark:text-slate-300">
+                      {service.desc}
+                    </p>
+                  </div>
 
-                <ul className="mt-5 space-y-1.5 border-t border-[#e6d8bd] pt-4 text-xs text-[#6b5d50] dark:border-white/10 dark:text-slate-400">
-                  {service.bullets.map((item) => (
-                    <li key={item}>· {item}</li>
-                  ))}
-                </ul>
-              </article>
+                  <ul className="mt-5 space-y-1.5 border-t border-[#e6d8bd] pt-4 text-xs text-[#6b5d50] dark:border-white/10 dark:text-slate-400">
+                    {service.bullets.map((item) => (
+                      <li key={item} className="flex items-start gap-1.5">
+                        <span className="text-[#8a6016] dark:text-sky-400">·</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </Tilt3D>
             ))}
           </div>
 
@@ -121,20 +129,27 @@ export function ServicesAndProcess({ language }: ServicesAndProcessProps) {
 
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS_STEPS.map((step) => (
-              <div
-                key={step.number}
-                className="rounded-2xl border border-[#e6d8bd] bg-white p-6 dark:border-white/10 dark:bg-[#0d1426]"
-              >
-                <p className="font-display text-3xl font-extrabold text-[#8a6016] tabular-nums dark:text-sky-400">
-                  {step.number}
-                </p>
-                <h3 className="mt-4 font-display text-lg font-bold text-[#35100f] dark:text-white">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#473933] dark:text-slate-300">
-                  {step.desc}
-                </p>
-              </div>
+              <Tilt3D key={step.number} maxTilt={6} scale={1.03} className="h-full">
+                <div className="card-3d-slab flex h-full flex-col justify-between rounded-2xl border border-[#e6d8bd] bg-white p-6 shadow-md dark:border-white/10 dark:bg-[#0d1426]">
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 font-display text-xl font-extrabold text-[#8a6016] shadow-inner dark:border-sky-400/30 dark:bg-sky-400/10 dark:text-sky-300">
+                        {step.number}
+                      </span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#8a6016]/80 dark:text-sky-400/80">
+                        Stage {step.number}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 font-display text-lg font-bold text-[#35100f] dark:text-white">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#473933] dark:text-slate-300">
+                      {step.desc}
+                    </p>
+                  </div>
+                  <div className="mt-5 h-1 w-full rounded-full bg-gradient-to-r from-amber-500/40 to-transparent dark:from-blue-500/40" />
+                </div>
+              </Tilt3D>
             ))}
           </div>
         </div>

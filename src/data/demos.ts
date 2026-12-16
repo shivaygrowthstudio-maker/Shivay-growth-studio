@@ -1,5 +1,15 @@
 export type Language = 'hi' | 'en';
-export type DemoCategory = 'food' | 'fashion' | 'education' | 'automation' | 'healthcare';
+export type DemoCategory =
+  | 'food'
+  | 'fashion'
+  | 'education'
+  | 'automation'
+  | 'healthcare'
+  | 'fitness'
+  | 'mobile'
+  | 'salon'
+  | 'realestate'
+  | 'homeservice';
 
 export interface DemoSampleItem {
   title: string;
@@ -45,7 +55,22 @@ export interface BusinessDemo {
     | 'civils'
     | 'vyaparwa'
     | 'smilecare'
-    | 'partypilot';
+    | 'partypilot'
+    | 'devidassbakery'
+    | 'bakeryagent'
+    | 'herculis'
+    | 'devidassstore'
+    | 'primehospital'
+    | 'glamourstudio'
+    | 'devidassbot'
+    | 'parivarvault'
+    | 'crumbflow'
+    | 'chromapad'
+    | 'cardmaker'
+    | 'madaanmedicose'
+    | 'newmanishmobile'
+    | 'realestate'
+    | 'homeservice';
   url?: string;
 }
 
@@ -143,6 +168,11 @@ export const CATEGORY_LABELS: Record<'all' | DemoCategory, string> = {
   education: 'एजुकेशन और कोचिंग',
   automation: 'WhatsApp ऑटोमेशन व CRM',
   healthcare: 'हेल्थकेयर व डेंटल क्लिनिक',
+  fitness: 'फ़िटनेस और जिम',
+  mobile: 'Mobile & Accessories',
+  salon: 'Salon & Spa',
+  realestate: 'Real Estate & Housing',
+  homeservice: 'Home Services',
 };
 
 export const BUSINESS_DEMOS: BusinessDemo[] = [
@@ -638,6 +668,396 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       { title: 'Full Party Decoration Kit', subtitle: 'Balloons, Candles, Caps & Banners Combo', priceOrMeta: '₹240' },
     ],
     whatsappAutoReply: 'नमस्ते! Devidass Confectionery & Bakers (PartyPilot) में आपका स्वागत है। बर्थडे, एनिवर्सरी या पार्टी के लिए केक, बुके या डेकोरेशन ऑर्डर करने के लिए बताएं।',
+  },
+  {
+    id: 20,
+    category: 'automation',
+    categoryLabel: 'Bakery SaaS & WhatsApp CRM',
+    name: 'Devidass Bakery SaaS',
+    business: 'Devidass Bakery — SaaS Suite',
+    location: 'Kashipur, Uttarakhand',
+    tagline: 'Custom Cakes & Celebration Boxes · Dual-View Inquiry & WhatsApp CRM',
+    desc: 'कस्टमर केक इंक्वायरी पोर्टल (लाइव प्राइस कैलकुलेटर व फोटो अपलोड) + बेकरी एडमिन इनबॉक्स (WhatsApp CRM टू-वे चैट, क्विक कोट टेम्पलेट्स व ऑर्डर स्टेटस)।',
+    features: ['Live Price Estimator', 'Bakery Admin Inbox', 'WhatsApp CRM Thread'],
+    accentColor: '#C83E59',
+    brandTheme: {
+      headerBg: '#2C1810',
+      buttonBg: '#C83E59',
+      accentText: '#E5B25D',
+    },
+    imageSrc: STUDIO_IMAGES.restaurant,
+    heroActionLabel: 'Open SaaS Suite',
+    microSite: 'devidassbakery',
+    sampleItems: [
+      { title: '1 Kg Belgian Chocolate Truffle (Eggless)', subtitle: 'Classic / Custom Fondant Quote Calculator', priceOrMeta: '₹850 – ₹1,200' },
+      { title: '2 Kg Jungle Safari Fondant Theme Cake', subtitle: 'Reference Photo + Home Delivery Kashipur', priceOrMeta: '₹2,100 – ₹2,350' },
+      { title: 'Bulk Party & Celebration Boxes (40 Pcs)', subtitle: 'Patties, Dhokla, Pastries & WhatsApp CRM Quote', priceOrMeta: '₹2,500+' },
+    ],
+    whatsappAutoReply: 'नमस्ते! Devidass Bakery (Kashipur Since 1988) के SaaS Inquiry & WhatsApp CRM पोर्टल में आपका स्वागत है। केक का वजन, फ्लेवर और तारीख बताकर तुरंत प्राइस कोट पाएं।',
+  },
+  {
+    id: 21,
+    category: 'automation',
+    categoryLabel: 'Live AI Inquiry & Webhook Agent',
+    name: 'Devidass AI Alert Agent',
+    business: 'Devidass Bakery — AI Alert Agent',
+    location: 'Kashipur, Uttarakhand',
+    tagline: 'Smart Inquiry Capture, HMAC-SHA256 Webhook & Instant WhatsApp Dispatch',
+    desc: 'चैट में नाम, 10-अंक का फोन, केक वेट व तारीख लिखते ही AI एजेंट तुरंत इंक्वायरी सेव करता है, HMAC-SHA256 वेबहुक भेजता है और कस्टमर व स्टाफ WhatsApp अलर्ट बनाता है।',
+    features: ['NLP Chat Parser', 'HMAC-SHA256 Webhook', 'Customer & Staff Alerts'],
+    accentColor: '#c98626',
+    brandTheme: {
+      headerBg: '#2c160c',
+      buttonBg: '#c98626',
+      accentText: '#fef3c7',
+    },
+    imageSrc: STUDIO_IMAGES.restaurant,
+    heroActionLabel: 'Launch AI Alert Agent',
+    microSite: 'bakeryagent',
+    sampleItems: [
+      { title: 'Rahul · 1 kg Eggless Truffle (20 Dec)', subtitle: 'Auto-extracts Phone, Weight, Diet & Date in Chat', priceOrMeta: 'INQ-Auto' },
+      { title: 'Priya · 2 kg Rasmalai Birthday (25 Dec)', subtitle: 'Instant Customer & Staff wa.me Dispatch Card', priceOrMeta: 'Dual Alert' },
+      { title: 'HMAC-SHA256 Signed Webhook Sync', subtitle: 'POST JSON Payload to Make/n8n/Zapier + Copy JSON', priceOrMeta: 'Webhook Live' },
+    ],
+    whatsappAutoReply: 'नमस्ते! Devidass Bakery (Kashipur) के Live AI Inquiry & Alert Agent में आपका स्वागत है। चैट में अपना नाम, 10-digit नंबर, केक और तारीख लिखकर तुरंत इंक्वायरी व अलर्ट टेस्ट करें।',
+  },
+  {
+    id: 22,
+    category: 'fitness',
+    categoryLabel: 'Fitness & Gym Membership',
+    name: 'Herculis Gym',
+    business: 'Herculis Gym',
+    location: 'Main Market, Kashipur',
+    tagline: 'Build Your Strongest Self · Programs, BMI Calculator & Admin Portal',
+    desc: 'प्रीमियम जिम वेबसाइट — हिंदी/अंग्रेज़ी टॉगल, 6 फिटनेस प्रोग्राम्स, ट्रेनर्स, मेंबरशिप प्लान्स (₹999–₹7999), लाइव BMI कैलकुलेटर, WhatsApp रजिस्ट्रेशन व पिन-प्रोटेक्टेड एडमिन डैशबोर्ड।',
+    features: ['BMI Calculator', 'Membership Plans', 'PIN Admin & CSV'],
+    accentColor: '#ff6b00',
+    brandTheme: {
+      headerBg: '#090b18',
+      buttonBg: '#ff6b00',
+      accentText: '#ff6b00',
+    },
+    imageSrc: STUDIO_IMAGES.retail,
+    heroActionLabel: 'Join Herculis Gym',
+    microSite: 'herculis',
+    sampleItems: [
+      { title: 'Monthly Membership Plan', subtitle: 'Gym Access, Cardio & Strength + Locker', priceOrMeta: '₹999 / month' },
+      { title: 'Quarterly Popular Plan', subtitle: '3 Months Access + Fitness Assessment & Guidance', priceOrMeta: '₹2,499 / 3 mo' },
+      { title: 'Yearly Transformation Plan', subtitle: 'Full Year Access + Progress Reviews', priceOrMeta: '₹7,999 / year' },
+    ],
+    whatsappAutoReply: 'नमस्ते! Herculis Gym में आपका स्वागत है। मेंबरशिप प्लान (₹999/माह से शुरू), पर्सनल ट्रेनिंग या फ्री ट्रायल सेशन के लिए अपना लक्ष्य बताएं।',
+  },
+  {
+    id: 23,
+    category: 'food',
+    categoryLabel: 'Food · Bakery Storefront & Cart',
+    name: 'Devidass Bakers Store',
+    business: 'Devidass Confectionery & Bakers',
+    location: 'Kashipur, Uttarakhand',
+    tagline: 'Freshly Baked Happiness, Every Day · Full Bakery Storefront & Cart',
+    desc: 'मल्टी-पेज बेकरी ई-कॉमर्स वेबसाइट — EN/हिंदी/Hinglish भाषा स्विचर, लाइट/डार्क कोको थीम, 8 प्रोडक्ट शॉप + कार्ट ड्रॉअर, कस्टम केक ऑर्डर फॉर्म व एडमिन डैशबोर्ड।',
+    features: ['8-Item Shop + Cart', 'EN/हिंदी/Hinglish', 'PIN Admin & CSV'],
+    accentColor: '#d7a65b',
+    brandTheme: {
+      headerBg: '#24130f',
+      buttonBg: '#d7a65b',
+      accentText: '#fff8ed',
+    },
+    imageSrc: STUDIO_IMAGES.restaurant,
+    heroActionLabel: 'Shop Bakery Store',
+    microSite: 'devidassstore',
+    sampleItems: [
+      { title: 'Chocolate & Photo Celebration Cakes', subtitle: 'Rich Chocolate ₹550 · Custom Photo Cake ₹650', priceOrMeta: '₹450 – ₹650' },
+      { title: 'Pastries, Cupcakes, Cookies & Donuts', subtitle: 'Daily Fresh Baked Items with Quick Cart Drawer', priceOrMeta: '₹50 – ₹120' },
+      { title: 'Custom Birthday & Wedding Cake Enquiry', subtitle: 'Instant WhatsApp Dispatch + Admin CSV', priceOrMeta: 'Custom Order' },
+    ],
+    whatsappAutoReply: 'नमस्ते! Devidass Confectionery & Bakers के ऑनलाइन स्टोर में आपका स्वागत है। ताज़ा केक, पेस्ट्री, कुकीज़ कार्ट में जोड़ें या कस्टम केक ऑर्डर भेजें।',
+  },
+  {
+    id: 24,
+    category: 'healthcare',
+    categoryLabel: 'Healthcare · Hospital ERP V3',
+    name: 'Prime Hospital V3 ERP',
+    business: 'Prime Hospital ERP',
+    location: 'Multi-Specialty Smart Care',
+    tagline: 'Smart Hospital ERP V3 · Appointments, OPD, Billing, Pharmacy & Lab',
+    desc: '11-मॉड्यूल हॉस्पिटल ERP सिस्टम — डैशबोर्ड KPI, अपॉइंटमेंट्स + WhatsApp अलर्ट, पेशेंट, डॉक्टर, स्टाफ, प्रिस्क्रिप्शन, बिलिंग, फार्मेसी, लैब रिपोर्ट्स, CSV और JSON बैकअप।',
+    features: ['11 ERP Modules', 'Billing & Pharmacy', 'CSV & JSON Backup'],
+    accentColor: '#2563eb',
+    brandTheme: {
+      headerBg: '#07152b',
+      buttonBg: '#2563eb',
+      accentText: '#94bfff',
+    },
+    imageSrc: STUDIO_IMAGES.restaurant,
+    heroActionLabel: 'Open Hospital ERP',
+    microSite: 'primehospital',
+    sampleItems: [
+      { title: 'Appointments & Patient Registry', subtitle: 'Status Approvals + Direct WhatsApp Dispatch', priceOrMeta: 'OPD Queue' },
+      { title: 'Billing, Pharmacy Stock & Lab Reports', subtitle: 'Invoices, Low-Stock Warnings & Prescriptions', priceOrMeta: 'Full ERP' },
+      { title: 'CSV Reports & JSON Backup/Restore', subtitle: '1-Click Export & LocalStorage Recovery', priceOrMeta: 'V3.0 Suite' },
+    ],
+    whatsappAutoReply: 'नमस्ते! Prime Hospital V3 Smart ERP में आपका स्वागत है। अपॉइंटमेंट बुकिंग, डॉक्टर शेड्यूल, बिलिंग या लैब रिपोर्ट के लिए बताएं।',
+  },
+  {
+    id: 25,
+    category: 'salon',
+    categoryLabel: 'Salon & Spa · Luxury Unisex Salon',
+    name: 'GLAMOUR STUDIO',
+    business: 'GLAMOUR STUDIO Salon',
+    location: 'Kashipur, Uttarakhand',
+    tagline: 'Luxury Beauty Experience · Hair, Skin, Bridal Makeup & Slot Booking',
+    desc: 'प्रीमियम यूनिसेक्स सैलून वेबसाइट — हिंदी/अंग्रेज़ी स्विचर, 8 सर्विस कार्ड्स, ब्यूटी पैकेजेज़ (₹499–₹4999), एक्सपर्ट टीम, अपॉइंटमेंट बुकिंग व CSV एडमिन पैनल।',
+    features: ['8 Salon Services', 'Bridal Packages', 'Booking + CSV Admin'],
+    accentColor: '#e68eb9',
+    brandTheme: {
+      headerBg: '#17111d',
+      buttonBg: '#e68eb9',
+      accentText: '#e5bd7c',
+    },
+    imageSrc: STUDIO_IMAGES.boutique,
+    heroActionLabel: 'Book Salon Visit',
+    microSite: 'glamourstudio',
+    sampleItems: [
+      { title: 'Haircut, Hair Spa & Hair Colour', subtitle: 'Professional Styling & Premium Care', priceOrMeta: '₹299 – ₹1,299' },
+      { title: 'Bridal & Party Makeup Packages', subtitle: 'Basic Glow ₹499 · Bridal Package ₹4,999', priceOrMeta: '₹499 – ₹4,999' },
+      { title: 'Online Appointment & Admin Queue', subtitle: '10-Digit Mobile Validation + CSV Export', priceOrMeta: 'Book Slot' },
+    ],
+    whatsappAutoReply: 'नमस्ते! GLAMOUR STUDIO Unisex Salon में आपका स्वागत है। Hair Styling, Facial, Bridal Makeup या Special Beauty Combo बुक करने के लिए बताएं।',
+  },
+  {
+    id: 26,
+    category: 'automation',
+    categoryLabel: 'Bakery Assistant & FAQ Bot',
+    name: 'Devidass Cake Assistant',
+    business: 'Devidass Bakery Assistant',
+    location: 'Kashipur, Uttarakhand',
+    tagline: 'हर खुशी के लिए खास Cake · Bilingual Site + Automated FAQ Chatbot',
+    desc: 'द्विभाषी हिंदी/अंग्रेज़ी बेकरी लैंडिंग पेज — पॉपुलर केक रेट्स (₹350/kg से), 5 km फ्री होम डिलीवरी जानकारी और 24×7 लाइव FAQ चैटबॉट असिस्टेंट।',
+    features: ['HI/EN Switcher', 'FAQ Keyword Bot', 'WhatsApp Cake Order'],
+    accentColor: '#FF6D00',
+    brandTheme: {
+      headerBg: '#0D47A1',
+      buttonBg: '#FF6D00',
+      accentText: '#ffd2ad',
+    },
+    imageSrc: STUDIO_IMAGES.restaurant,
+    heroActionLabel: 'Chat with Bakery Bot',
+    microSite: 'devidassbot',
+    sampleItems: [
+      { title: 'Regular Cake (Classic Flavours)', subtitle: '₹350/kg से · Freshly Baked Daily', priceOrMeta: '₹350/kg' },
+      { title: 'Photo Cake (Custom Picture Print)', subtitle: '₹550/kg से · 1 Day Advance Order', priceOrMeta: '₹550/kg' },
+      { title: 'Kashipur 5 km Free Home Delivery', subtitle: 'Open 8 AM – 9 PM Daily + Live FAQ Assistant', priceOrMeta: 'FAQ Live' },
+    ],
+    whatsappAutoReply: 'नमस्ते! Devidass Bakery Assistant (Kashipur) में आपका स्वागत है। Regular Cake (₹350/kg), Photo Cake (₹550/kg), होम डिलीवरी या टाइमिंग पूछें।',
+  },
+  {
+    id: 27,
+    category: 'automation',
+    categoryLabel: 'Family Document & Warranty Vault',
+    name: 'ParivarVault',
+    business: 'ParivarVault Family Vault',
+    location: 'Indian Household Vault SaaS',
+    tagline: 'Encrypted Family Bills, Warranties, Insurance & 30d/7d/1d Expiry Alerts',
+    desc: 'स्मार्ट फैमिली डॉक्यूमेंट व वारंटी वॉल्ट — 1-टैप OCR बिल स्कैनिंग, मेंबर फ़िल्टर (Rajesh/Sunita/Aarav), प्राइवेट/शेयर्ड लॉकर, 30d/7d/1d ऑटो रिमाइंडर और 24-घंटे का शेयर लिंक।',
+    features: ['Smart OCR Upload', '30d/7d/1d IST Alerts', '24h Encrypted Share'],
+    accentColor: '#2563eb',
+    brandTheme: {
+      headerBg: '#172554',
+      buttonBg: '#2563eb',
+      accentText: '#93c5fd',
+    },
+    imageSrc: STUDIO_IMAGES.retail,
+    heroActionLabel: 'Open Family Vault',
+    microSite: 'parivarvault',
+    sampleItems: [
+      { title: '1-Tap Sample Indian Receipt OCR', subtitle: 'Sony TV Warranty · HDFC Car Policy · Thyroid Report', priceOrMeta: 'Auto Extract' },
+      { title: 'Expiring Soon & Family Member Filter', subtitle: 'PUC, Star Health ₹10L Policy, Fridge & AC Warranties', priceOrMeta: '₹1,12,240+' },
+      { title: '9:30 AM IST WhatsApp/Push Alerts & 24h Link', subtitle: '30d / 7d / 1d Automated Reminders + Revocable URL', priceOrMeta: 'Encrypted' },
+    ],
+    whatsappAutoReply: 'नमस्ते! ParivarVault (Sharma Family Vault) में आपका स्वागत है। अपने परिवार के बिल, वारंटी कार्ड, हेल्थ इंश्योरेंस और मेडिकल रिपोर्ट्स को सुरक्षित रखें व एक्सपायरी अलर्ट पाएं।',
+  },
+  {
+    id: 28,
+    category: 'automation',
+    categoryLabel: 'Same-Day Bakery SaaS MVP',
+    name: 'CrumbFlow',
+    business: 'CrumbFlow Bakery SaaS',
+    location: 'Express Same-Day Storefront',
+    tagline: 'Quick Occasion Finder · Same-Day Ready Cakes, Daily Stock & WhatsApp Slip',
+    desc: 'डुअल-व्यू बेकरी SaaS — कस्टमर के लिए 3-स्टेप Occasion/Dietary/Ready-Today फ़िल्टर व 0.5kg/1kg वेट सिलेक्टर, और बेकरी ओनर के लिए लाइव डेली स्टॉक व स्लॉट एडमिन पैनल।',
+    features: ['3-Step Occasion Filter', 'Owner Stock Panel', 'Express WhatsApp Slip'],
+    accentColor: '#B83358',
+    brandTheme: {
+      headerBg: '#3E2723',
+      buttonBg: '#B83358',
+      accentText: '#F5ECE2',
+    },
+    imageSrc: STUDIO_IMAGES.restaurant,
+    heroActionLabel: 'Open CrumbFlow SaaS',
+    microSite: 'crumbflow',
+    sampleItems: [
+      { title: 'Belgian Chocolate Truffle (Eggless)', subtitle: 'Birthday · Ready Today (4 left) · 0.5kg / 1kg', priceOrMeta: '₹650' },
+      { title: 'Red Velvet Cream Cheese Heart Cake', subtitle: 'Anniversary · Same-Day Dispatch Slot Live', priceOrMeta: '₹750' },
+      { title: 'Bakery Owner Daily Slot & Stock Panel', subtitle: 'Toggle Ready Today, Slots Left & Cutoff Time', priceOrMeta: 'Admin Live' },
+    ],
+    whatsappAutoReply: 'नमस्ते! CrumbFlow (Quick Occasion Finder) में आपका स्वागत है। आज डिलीवरी के लिए तैयार केक, Eggless/Sugar-Free विकल्प या 2-Hour Express स्लॉट चुनें।',
+  },
+  {
+    id: 29,
+    category: 'education',
+    categoryLabel: 'Education · Rich Text & Vim WordPad',
+    name: 'ChromaPad Studio',
+    business: 'ChromaPad WordPad',
+    location: 'Online Study & Writing Studio',
+    tagline: 'Colorful Rich Text WordPad with Vim Keybindings, Fonts & .TXT Export',
+    desc: 'ऑनलाइन रिच-टेक्स्ट व Vim-एन्हांस्ड नोटपैड — 8 फ़ॉन्ट्स, सटीक px फ़ॉन्ट साइज़, Bold/Italic/Highlight/पेज बैकग्राउंड कलर, Vim Normal/Insert मोड और .TXT डाउनलोड।',
+    features: ['Rich Text & Colors', 'Vim Mode (h/j/k/l)', 'Download .TXT'],
+    accentColor: '#ec4899',
+    brandTheme: {
+      headerBg: '#4f46e5',
+      buttonBg: '#ec4899',
+      accentText: '#fde047',
+    },
+    imageSrc: STUDIO_IMAGES.coaching,
+    heroActionLabel: 'Open ChromaPad Studio',
+    microSite: 'chromapad',
+    sampleItems: [
+      { title: 'Rich Formatting + 8 Google Fonts', subtitle: 'Bold, Italic, Align, Highlight & Dark/Light Paper', priceOrMeta: '12px – 48px' },
+      { title: 'Built-in Vim Navigation Mode', subtitle: 'Esc = Normal (h/j/k/l, w/b, x, u) · i/a = Insert', priceOrMeta: 'Vim: ON/OFF' },
+      { title: 'Live Word/Char Count + .TXT Export', subtitle: 'Instant File Download & WhatsApp Snippet Sync', priceOrMeta: '.TXT Studio' },
+    ],
+    whatsappAutoReply: 'नमस्ते! ChromaPad Studio (Rich Text & Vim WordPad) में आपका स्वागत है। अपने नोट्स, असाइनमेंट या आर्टिकल लिखकर सीधे .TXT या WhatsApp पर शेयर करें।',
+  },
+  {
+    id: 30,
+    category: 'automation',
+    categoryLabel: 'Branding · Online Card Maker',
+    name: 'Business Card Maker',
+    business: 'SVG Card Maker Studio',
+    location: 'Digital Branding SaaS',
+    tagline: 'Live Vector Business Card Studio · Classic & Modern Layouts + 1800×1000 PNG',
+    desc: 'ऑनलाइन बिज़नेस कार्ड मेकर — क्लासिक व मॉडर्न स्प्लिट लेआउट, 5 थीम स्वैच, कस्टम कलर पिकर, फोटो व लोगो अपलोड और 1800×1000 हाई-रेज़ोल्यूशन PNG डाउनलोड।',
+    features: ['Classic & Modern Split', 'Photo & Logo Upload', '1800×1000 PNG Export'],
+    accentColor: '#7c5cff',
+    brandTheme: {
+      headerBg: '#080a12',
+      buttonBg: '#7c5cff',
+      accentText: '#ff7eb3',
+    },
+    imageSrc: STUDIO_IMAGES.retail,
+    heroActionLabel: 'Design Business Card',
+    microSite: 'cardmaker',
+    sampleItems: [
+      { title: 'Classic & Modern Split Card Layouts', subtitle: 'Real-Time Vector SVG Card with Custom Color Pickers', priceOrMeta: 'Live SVG' },
+      { title: 'Photo & Brand Logo Uploader', subtitle: 'Auto-Resized Avatar Clipping & Initials Badge Fallback', priceOrMeta: 'Upload Ready' },
+      { title: '1800×1000 Retina PNG Export', subtitle: 'Instant High-Res PNG Download + WhatsApp Sync', priceOrMeta: '2× Retina PNG' },
+    ],
+    whatsappAutoReply: 'नमस्ते! Online Business Card Maker Studio में आपका स्वागत है। अपना नाम, पद, फोटो, लोगो और ब्रांड कलर चुनकर तुरंत 1800×1000 HD बिज़नेस कार्ड डाउनलोड करें।',
+  },
+  {
+    id: 31,
+    category: 'healthcare',
+    categoryLabel: 'Healthcare · Kashipur Pharmacy Demo',
+    name: 'Madaan Medicose',
+    business: 'Madaan Medicose Kashipur',
+    location: 'Kashipur, Uttarakhand',
+    tagline: 'आपकी सेहत का भरोसेमंद साथी · 3D Capsule, 78 OTC Products & Refill Portal',
+    desc: 'काशीपुर फार्मेसी पोर्टफोलियो डेमो — इंटरैक्टिव Three.js 3D कैप्सूल, 13 कैटेगरी में 78 OTC व वेलनेस आइटम्स, HI/EN भाषा स्विचर, Prescription/Refill फ़ॉर्म, कार्ट व लाइव फार्मेसी बॉट।',
+    features: ['3D Capsule Preview', '78 OTC Items & Cart', 'Prescription & Refill'],
+    accentColor: '#24aeb1',
+    brandTheme: {
+      headerBg: '#0a1c22',
+      buttonBg: '#24aeb1',
+      accentText: '#67e8f9',
+    },
+    imageSrc: STUDIO_IMAGES.retail,
+    heroActionLabel: 'Open Pharmacy Demo',
+    microSite: 'madaanmedicose',
+    sampleItems: [
+      { title: '78 OTC & Wellness Products (13 Categories)', subtitle: 'Baby, Mother, Homeopathy, Ayurvedic, Vitamins & Ortho', priceOrMeta: '₹28 – ₹1,450' },
+      { title: 'Prescription, Delivery & Monthly Refill Form', subtitle: 'Kashipur Pincode Check + Prescription Photo Preview', priceOrMeta: 'WhatsApp Sync' },
+      { title: 'Interactive 3D Capsule + Bilingual Pharmacy Bot', subtitle: 'HI/EN Switcher, Quick Replies & Store Locator Map', priceOrMeta: '3D + Bot Live' },
+    ],
+    whatsappAutoReply: 'नमस्ते! Madaan Medicose (Kashipur) फार्मेसी डेमो में आपका स्वागत है। OTC प्रोडक्ट्स कार्ट में जोड़ें या Prescription / Monthly Refill के लिए WhatsApp पर संपर्क करें।',
+  },
+  {
+    id: 32,
+    category: 'mobile',
+    categoryLabel: 'Mobile & Accessories · Flipkart-Style & Repair',
+    name: 'New Manish Mobile',
+    business: 'New Manish Mobile Kashipur',
+    location: 'New Sabji Mandi, Kashipur',
+    tagline: 'Flipkart-Style 5G Smartphone Store, 360° 3D Preview & 1-Day Delivery',
+    desc: 'फ्लिपकार्ट-स्टाइल मोबाइल व एक्सेसरीज़ स्टोर — 360° इंटरैक्टिव 3D फ़ोन स्टेज, Vivo/Samsung/iPhone/OnePlus/boAt कैटलॉग, प्राइस व डिस्काउंट सॉर्ट, COD/UPI/पिकअप बैग और 1-दिन काशीपुर डिलीवरी।',
+    features: ['360° 3D Phone Stage', '20 Mobiles & Repair', '1-Day WhatsApp Delivery'],
+    accentColor: '#2874f0',
+    brandTheme: {
+      headerBg: '#2874f0',
+      buttonBg: '#fb641b',
+      accentText: '#ffe500',
+    },
+    imageSrc: STUDIO_IMAGES.retail,
+    heroActionLabel: 'Shop 5G Mobiles',
+    microSite: 'newmanishmobile',
+    sampleItems: [
+      { title: 'vivo V70 5G · S25 Ultra · iPhone 16 · OnePlus 13s', subtitle: '360° 3D Phone Preview + Full Specs & Discounts', priceOrMeta: '₹19,999 – ₹1,12,999' },
+      { title: 'boAt Power Banks, Airdopes & 65W Fast Chargers', subtitle: '1-Day Kashipur Home Delivery + Store Pickup', priceOrMeta: '₹1,199 – ₹1,999' },
+      { title: 'Same-Day Screen & Battery Replacement Service', subtitle: 'New Sabji Mandi, Kashipur · 60-Min Turnaround', priceOrMeta: '₹699 – ₹999' },
+    ],
+    whatsappAutoReply: 'नमस्ते! New Manish Mobile (New Sabji Mandi, Kashipur) में आपका स्वागत है। 5G स्मार्टफोन्स, boAt एक्सेसरीज़, रिपेयर या 1-दिन होम डिलीवरी के लिए बताएं।',
+  },
+  {
+    id: 33,
+    category: 'realestate',
+    categoryLabel: 'Real Estate & Housing · Property & EMI Portal',
+    name: 'Shivay Estates & Housing',
+    business: 'Shivay Estates Kashipur',
+    location: 'Kashipur, Uttarakhand',
+    tagline: 'Verified Homes, Plots & Commercial Properties · Live EMI Calculator & Site Visit',
+    desc: 'रियल एस्टेट व प्रॉपर्टी पोर्टल — 3 BHK विला, 2 BHK फ़्लैट, 143 रजिस्ट्री प्लॉट्स, कमर्शियल शॉप, लाइव होम लोन EMI कैलकुलेटर और तुरंत फ्री साइट विज़िट WhatsApp बुकिंग।',
+    features: ['Buy / Plot / Rent Filter', 'Home Loan EMI Calculator', 'Free Site Visit Sync'],
+    accentColor: '#d97706',
+    brandTheme: {
+      headerBg: '#1e1b4b',
+      buttonBg: '#f59e0b',
+      accentText: '#fde68a',
+    },
+    imageSrc: STUDIO_IMAGES.retail,
+    heroActionLabel: 'Explore Properties',
+    microSite: 'realestate',
+    sampleItems: [
+      { title: '3 BHK Duplex Villa · Vaishali Colony', subtitle: 'RERA Approved · 1,650 sq.ft Ready to Move', priceOrMeta: '₹58.5 Lakh' },
+      { title: '200 Sq. Yard Corner Plot · Bazpur Rd', subtitle: '143 Registry Ready · 30ft Wide Road', priceOrMeta: '₹28.0 Lakh' },
+      { title: 'Home Loan EMI & Free Site Visit Booking', subtitle: 'Instant Monthly EMI Calculator + WhatsApp Advisor', priceOrMeta: 'Zero Brokerage' },
+    ],
+    whatsappAutoReply: 'नमस्ते! Shivay Estates & Housing (Kashipur) में आपका स्वागत है। घर, प्लॉट, किराया या कमर्शियल शॉप की साइट विज़िट और EMI जानकारी के लिए बताएं।',
+  },
+  {
+    id: 34,
+    category: 'homeservice',
+    categoryLabel: 'Home Services · AC, Electrician, Plumber & Cleaning',
+    name: 'Shivay HomeCare Services',
+    business: 'Shivay HomeCare Kashipur',
+    location: 'Kashipur, Uttarakhand',
+    tagline: 'Verified Home Technicians in 60 Mins · Fixed Rate Card & WhatsApp Slot Booking',
+    desc: 'होम सर्विस बुकिंग पोर्टल — AC व RO सर्विस, इलेक्ट्रिशियन, प्लंबर, सोफा व बाथरूम डीप क्लीनिंग, कारपेंटर रेट कार्ड, लाइव प्राइस एस्टिमेटर और 60-मिनट एक्सप्रेस WhatsApp बुकिंग।',
+    features: ['Fixed-Rate Service Card', '60-Min Express Slot', '30-Day Service Warranty'],
+    accentColor: '#0f766e',
+    brandTheme: {
+      headerBg: '#0f172a',
+      buttonBg: '#0f766e',
+      accentText: '#fbbf24',
+    },
+    imageSrc: STUDIO_IMAGES.retail,
+    heroActionLabel: 'Book Home Technician',
+    microSite: 'homeservice',
+    sampleItems: [
+      { title: 'Split / Window AC Foam-Jet Service', subtitle: 'Filter & Coil Wash + 30-Day Cooling Warranty', priceOrMeta: '₹499' },
+      { title: 'Electrician, Plumbing & RO Full Service', subtitle: 'MCB, Fan, Tap Leak Fix & TDS Check', priceOrMeta: '₹249 – ₹399' },
+      { title: 'Sofa Shampoo & Bathroom Deep Cleaning', subtitle: 'Herbal Foam & 2 Trained Cleaners Included', priceOrMeta: '₹699 – ₹899' },
+    ],
+    whatsappAutoReply: 'नमस्ते! Shivay HomeCare Services (Kashipur) में आपका स्वागत है। AC सर्विस, इलेक्ट्रिशियन, प्लंबर या होम क्लीनिंग के लिए अपनी सेवा और समय स्लॉट चुनें।',
   },
 ];
 

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1c22">
+<title>Madaan Medicose | Kashipur Pharmacy Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#24aeb1;--deep:#157779;--ink:#0a1c22;--bg:#eef6f6;--card:#fff;--muted:#52696e}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{font:15px/1.6 Inter,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(88px + env(safe-area-inset-bottom));overflow-x:clip}
+h1,h2,h3,.brand{font-family:'Plus Jakarta Sans',sans-serif;line-height:1.3}
+header{position:sticky;top:0;z-index:10;background:var(--card);box-shadow:0 8px 20px #0a1c2218;padding:calc(10px + env(safe-area-inset-top)) 16px 8px}
+.wrap{max-width:1100px;margin:auto}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.brand{font-size:19px;display:flex;align-items:center;gap:6px}
+#langBtn{min-height:36px;padding:6px 12px;font-size:12px;background:#dff3f3;box-shadow:0 3px 0 #a9d8d8}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:12px;border:1px solid #cfdede;border-radius:12px;background:#fff;color:var(--ink);margin-bottom:10px}
+#search{margin:0}
+#chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin-bottom:20px}
+@media(min-width:700px){#chips{grid-template-columns:repeat(7,minmax(0,1fr))}}
+button,.btn{font:600 14px Inter,sans-serif;min-height:44px;padding:10px 16px;border:0;border-radius:12px;background:var(--teal);color:var(--ink);box-shadow:0 5px 0 var(--deep);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:active,.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--deep)}
+#chips button{padding:8px 6px;font-size:13px;background:#dff3f3;box-shadow:0 3px 0 #a9d8d8}
+#chips button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 3px 0 var(--teal)}
+.hero{background:linear-gradient(135deg,#178b8e,var(--ink));color:#fff;padding:28px 16px}
+.hero .wrap,.two{display:grid;gap:24px}
+.hero h1{font-size:clamp(28px,7vw,46px);margin-bottom:8px}
+.badge{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;background:#ffffff22;font-size:12px}
+#stage{min-height:240px;height:260px;touch-action:pan-y;cursor:grab;font-size:90px;display:grid;place-items:center;text-align:center}
+#stage small{display:block;font-size:13px;color:#d6f5f5;margin-top:6px}
+main{padding:28px 16px;display:grid;gap:28px}
+h2{font-size:22px;margin-bottom:14px}
+h3{font-size:16px;margin:10px 0 4px}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;perspective:1000px}
+@media(min-width:700px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card,.panel{background:var(--card);border-radius:18px;box-shadow:0 6px 0 #c8dede,0 18px 28px -14px #0a1c2255}
+.card{padding:14px;display:flex;flex-direction:column;gap:6px;transform-style:preserve-3d;transition:transform .15s}
+.card>*{transform:translateZ(18px)}
+.icon{font-size:46px;text-align:center;filter:drop-shadow(0 10px 6px #0a1c2240);transform:translateZ(40px)}
+.card h3{font-size:14px;flex:1;margin:0}
+small{color:var(--muted)}
+.panel{padding:20px}
+.panel + .panel{margin-top:20px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #e1ecec}
+.row button{padding:6px 14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+#bar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:10px;max-width:520px;margin:auto}
+#bar button{flex:1}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:12;width:max-content;max-width:90vw}
+#toast:empty{display:none}
+iframe{width:100%;height:240px;border:0;border-radius:12px;margin:14px 0}
+img#preview{max-width:100%;max-height:180px;border-radius:12px;margin-bottom:10px}
+footer{padding:20px 16px;text-align:center;font-size:12px;color:var(--muted)}
+footer a{color:inherit}
+:focus-visible{outline:3px solid #fbbf24}
+@media(min-width:800px){.hero .wrap,.two{grid-template-columns:1fr 1fr;align-items:center}.two{align-items:start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}
+#menu{position:fixed;top:0;bottom:0;left:0;width:220px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;background:var(--card);padding:calc(20px + env(safe-area-inset-top)) 16px 20px;box-shadow:8px 0 24px #0a1c2233;transform:translateX(-110%);visibility:hidden;transition:.25s;z-index:11}
+#menu.open{transform:none;visibility:visible}
+#menu a{color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap;padding:10px 8px;border-radius:8px}
+#menu a[aria-current]{color:var(--deep);background:#e7f6f6;border-left:3px solid var(--teal)}
+#menuBtn{padding:4px 14px;margin-right:2px}
+#botBtn{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:7}
+#bot{position:fixed;right:12px;left:12px;bottom:calc(142px + env(safe-area-inset-bottom));z-index:9;max-width:380px;margin-left:auto;display:flex;flex-direction:column;max-height:60vh;padding:12px}
+#log{overflow-y:auto;flex:1;min-height:120px}
+#log p{background:#e4f4f4;border-radius:12px;padding:8px 12px;margin:0 0 8px;white-space:pre-line;width:fit-content;max-width:90%}
+#log p.me{background:var(--ink);color:#fff;margin-left:auto}
+#quick{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}
+#quick button{flex:none;min-height:36px;padding:6px 12px;font-size:12px}
+#ask{display:flex;gap:8px}#ask input{margin:0}
+@media(min-width:1000px){#menu{transform:none;visibility:visible}#menuBtn{display:none}body{padding-left:220px}#bar,#toast{margin-left:auto}#bar{left:232px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="toprow">
+    <div class="brand"><button id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button> <span>💊 Madaan Medicose</span></div>
+    <button id="langBtn" type="button" aria-label="Switch language">हिं / EN</button>
+  </div>
+  <input id="search" type="search" data-i18n-placeholder="search_ph" placeholder="Medicine या product खोजें" aria-label="Search">
+  <nav id="menu" aria-label="Primary navigation">
+    <a href="#home" data-i18n="nav_home">Home</a>
+    <a href="#shop" data-i18n="nav_shop">Products</a>
+    <a href="#rx" data-i18n="nav_rx">Prescription &amp; Refill</a>
+    <a href="#cart" data-i18n="nav_cart">Enquiry Cart</a>
+    <a href="#contact" data-i18n="nav_contact">Contact Us</a>
+    <a href="#about" data-i18n="nav_about">About Us</a>
+    <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    <a href="#privacy" data-i18n="nav_privacy">Privacy Policy</a>
+    <a href="#terms" data-i18n="nav_terms">Terms</a>
+    <a href="#disclaimer" data-i18n="nav_disclaimer">Disclaimer</a>
+    <a href="#returns" data-i18n="nav_returns">Return Policy</a>
+  </nav>
+</div></header>
+
+<section class="hero" data-page="home"><div class="wrap">
+  <div>
+    <h1 data-i18n="hero_title">आपकी सेहत का भरोसेमंद साथी</h1>
+    <p data-i18n="hero_sub">काशीपुर (उत्तराखंड) की pharmacy demo। OTC और wellness items चुनें, या prescription / monthly refill के लिए WhatsApp पर enquiry भेजें।</p>
+    <span class="badge" data-i18n="hero_badge">Demo Catalogue · Stock &amp; Price Shop Confirm Karegi</span>
+  </div>
+  <div id="stage" role="img" aria-label="घूमता हुआ 3D capsule">💊<small data-i18n="drag_hint">Drag to spin (3D preview)</small></div>
+</div></section>
+
+<main class="wrap">
+  <section id="shop" data-page="shop">
+    <h2 data-i18n="shop_h2">Products (OTC &amp; Wellness Demo)</h2>
+    <p><small><span data-i18n="shop_note">Schedule H / H1 prescription medicines सीधे cart में नहीं जोड़ी जातीं; उनके लिए </span><a href="#rx" data-i18n="rx_link">Prescription &amp; Refill</a><span data-i18n="shop_note_end"> section का उपयोग करें।</span></small></p><br>
+    <div id="chips"></div>
+    <div id="grid"></div>
+  </section>
+
+  <div data-page="cart">
+    <section class="panel" id="cart">
+      <h2 data-i18n="cart_h2">Enquiry Cart</h2>
+      <div id="items"></div>
+      <h3 id="total"></h3><br>
+      <form data-title="Cart Enquiry">
+        <input name="नाम" required data-i18n-placeholder="name_ph" placeholder="आपका नाम" autocomplete="name">
+        <input name="मोबाइल" required type="tel" data-i18n-placeholder="phone_ph" placeholder="10-digit मोबाइल (जैसे 9876543210)" autocomplete="tel">
+        <button type="submit" data-i18n="send_wa">WhatsApp पर भेजें</button>
+      </form>
+    </section>
+  </div>
+
+  <div data-page="rx">
+    <section class="panel" id="rx-panel">
+      <h2 data-i18n="rx_h2">Prescription, Delivery और Monthly Refill</h2>
+      <form data-title="Service Enquiry">
+        <select name="सेवा" aria-label="सेवा चुनें">
+          <option value="Prescription" data-i18n="srv_rx">Prescription</option>
+          <option value="Home delivery" data-i18n="srv_del">Home delivery</option>
+          <option value="Monthly refill" data-i18n="srv_ref">Monthly refill</option>
+        </select>
+        <input name="नाम" required data-i18n-placeholder="name_ph" placeholder="आपका नाम" autocomplete="name">
+        <input name="मोबाइल" required type="tel" data-i18n-placeholder="phone_ph" placeholder="10-digit मोबाइल (जैसे 9876543210)" autocomplete="tel">
+        <input name="Pincode" inputmode="numeric" data-i18n-placeholder="pin_ph" placeholder="6-digit Pincode (Kashipur / delivery के लिए)">
+        <textarea name="विवरण" rows="3" data-i18n-placeholder="details_ph" placeholder="पता, medicine का नाम, refill cycle या पसंदीदा समय"></textarea>
+        <label><span data-i18n="rx_photo">पर्ची की फोटो (केवल preview)</span> <input type="file" accept="image/*" id="file"></label>
+        <img id="preview" alt="पर्ची preview" hidden>
+        <p><small data-i18n="rx_note">फोटो server या WhatsApp URL में auto-upload नहीं होती; WhatsApp खुलने पर manually attach करें। Registered doctor की valid prescription आवश्यक है।</small></p><br>
+        <button type="submit" data-i18n="send_enq">Enquiry भेजें</button>
+      </form>
+    </section>
+  </div>
+
+  <section class="panel" id="contact" data-page="contact">
+    <h2 data-i18n="contact_h2">Contact Us</h2>
+    <p><strong>Madaan Medicose (Demo)</strong><br><span data-i18n="addr_line">Kashipur, District Udham Singh Nagar, Uttarakhand</span><br><span data-i18n="meta_line">समय: दुकान से confirm करें · Drug Licence No.: Live launch से पहले दर्ज करें · Pharmacist: Registered Pharmacist विवरण दर्ज करें</span></p>
+    <iframe title="Demo map search" loading="lazy" src="https://maps.google.com/maps?q=Madaan%20Medicose%20Kashipur&output=embed"></iframe>
+    <div class="actions">
+      <a class="btn" href="https://maps.google.com/?q=Madaan+Medicose+Kashipur" target="_blank" rel="noopener" data-i18n="directions">दिशा देखें</a>
+      <a class="btn" href="tel:+919876543210" data-i18n="call_demo">Call (Demo)</a>
+      <a class="btn" href="#rx" data-i18n="nav_rx">Prescription / Refill</a>
+    </div>
+    <form data-title="Contact Enquiry" style="margin-top:16px">
+      <input name="नाम" required data-i18n-placeholder="name_ph" placeholder="आपका नाम" autocomplete="name">
+      <input name="मोबाइल" required type="tel" data-i18n-placeholder="phone_ph" placeholder="10-digit मोबाइल (जैसे 9876543210)" autocomplete="tel">
+      <textarea name="संदेश" required rows="3" data-i18n-placeholder="msg_ph" placeholder="आपका संदेश"></textarea>
+      <button type="submit" data-i18n="send_wa">WhatsApp पर भेजें</button>
+    </form>
+  </section>
+
+  <section class="panel" data-page="about">
+    <h2 data-i18n="nav_about">About Us</h2>
+    <p data-i18n="about_p">Madaan Medicose, Kashipur की pharmacy का portfolio demo है। यहाँ OTC और wellness products देखकर WhatsApp पर enquiry भेजी जा सकती है। यह direct e-commerce checkout या medical consultation portal नहीं है।</p>
+  </section>
+
+  <section class="panel" data-page="faq">
+    <h2 data-i18n="nav_faq">FAQ</h2>
+    <h3 data-i18n="faq_q1">Enquiry और refill कैसे करें?</h3><p data-i18n="faq_a1">Products से item add करके Cart से enquiry भेजें, या नियमित दवाओं के लिए Prescription &amp; Refill section से विवरण भेजें।</p>
+    <h3 data-i18n="faq_q2">Home delivery उपलब्ध है?</h3><p data-i18n="faq_a2">Prescription &amp; Refill में "Home delivery" चुनकर pincode और पता भेजें। उपलब्धता व शुल्क दुकान confirm करेगी।</p>
+    <h3 data-i18n="faq_q3">Prescription medicines के क्या नियम हैं?</h3><p data-i18n="faq_a3">Prescription दवाएं registered medical practitioner के वैध नुस्खे और pharmacist verification के बाद ही दी जाती हैं।</p>
+  </section>
+
+  <section class="panel" data-page="home">
+    <h2 data-i18n="services_h2">Hamari Services</h2>
+    <p data-i18n="services_p">Kashipur के ग्राहकों के लिए OTC essentials, prescription support और monthly refill enquiry की सुविधा (demo)।</p>
+    <div class="actions">
+      <a class="btn" href="#shop" data-i18n="nav_shop">Products</a>
+      <a class="btn" href="#rx" data-i18n="nav_rx">Prescription &amp; Refill</a>
+      <a class="btn" href="#contact" data-i18n="nav_contact">Contact Us</a>
+    </div>
+  </section>
+
+  <section class="panel" data-page="privacy">
+    <h2 data-i18n="nav_privacy">Privacy Policy</h2>
+    <p data-i18n="privacy_p">Form में दर्ज जानकारी (नाम, मोबाइल, pincode, पता या संदेश) इस static demo के server पर store नहीं होती। Submit करने पर WhatsApp message तैयार होता है। पर्ची की image file browser से upload नहीं होती। Google Maps, Google Fonts, cdnjs और WhatsApp की अपनी privacy policies लागू होती हैं।</p>
+  </section>
+
+  <section class="panel" data-page="terms">
+    <h2 data-i18n="nav_terms">Terms &amp; Conditions</h2>
+    <p data-i18n="terms_p">यह portfolio demo है। Enquiry भेजने से order या stock lock नहीं होता। अंतिम कीमत, उपलब्धता और delivery दुकान confirm करती है। Scheduled medicines के लिए वैध prescription और pharmacist review अनिवार्य है।</p>
+  </section>
+
+  <section class="panel" data-page="disclaimer">
+    <h2 data-i18n="nav_disclaimer">Disclaimer</h2>
+    <p data-i18n="disclaimer_p">यहाँ दी गई जानकारी और chatbot उत्तर medical सलाह नहीं हैं। किसी भी दवा या खुराक के लिए doctor या pharmacist से परामर्श लें। Emergency में 112 पर कॉल करें। सभी नाम, कीमतें और stock जानकारी demo है।</p>
+  </section>
+
+  <section class="panel" data-page="returns">
+    <h2 data-i18n="returns_h2">Return Policy (Draft)</h2>
+    <p data-i18n="returns_p">Return या exchange के नियम दुकान से confirm करें। Live करने से पहले यहाँ store की वास्तविक return/expiry policy दर्ज करें।</p>
+  </section>
+</main>
+
+<footer>
+  <span data-i18n="footer_main">Portfolio demo। कोई भी दवा लेने से पहले doctor या pharmacist से सलाह लें। Emergency: 112</span><br>
+  <a href="#faq" data-i18n="nav_faq">FAQ</a> · <a href="#privacy" data-i18n="nav_privacy">Privacy</a> · <a href="#terms" data-i18n="nav_terms">Terms</a> · <a href="#disclaimer" data-i18n="nav_disclaimer">Disclaimer</a> · <a href="#returns" data-i18n="nav_returns">Returns</a>
+</footer>
+
+<nav id="bar" aria-label="Quick actions">
+  <button type="button" data-go="shop" data-i18n="bar_shop">Shop</button>
+  <button type="button" data-go="rx" data-i18n="bar_rx">Prescription</button>
+  <button type="button" data-go="cart"><span data-i18n="bar_cart">Cart</span> (<span id="count">0</span>)</button>
+</nav>
+<div id="toast" role="status"></div>
+<button id="botBtn" type="button" aria-expanded="false" aria-controls="bot" data-i18n="bot_btn">💬 Enquiry</button>
+<div id="bot" class="panel" hidden>
+  <div id="log" aria-live="polite"></div>
+  <div id="quick"></div>
+  <form id="ask"><input aria-label="Sawal" data-i18n-placeholder="ask_ph" placeholder="Sawal likhein"><button type="submit" data-i18n="send">Send</button></form>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const PHONE='919876543210'; // TODO: दुकान का असली WhatsApp नंबर (country code के साथ, बिना + के)
+const CAT_MAP={1:'Baby',2:'Mother',3:'Homeopathy',4:'Ayurvedic',5:'OTC',6:'Vitamins',7:'First Aid',8:'Diabetes',9:'Respiratory',10:'Skin',11:'Digestive',12:'Hygiene',13:'Ortho'};
+const CATS=['All',...Object.values(CAT_MAP)];
+const I18N={
+  hi:{
+    search_ph:'Medicine या product खोजें',
+    nav_home:'Home',nav_shop:'Products',nav_rx:'Prescription & Refill',nav_cart:'Enquiry Cart',
+    nav_contact:'Contact Us',nav_about:'About Us',nav_faq:'FAQ',nav_privacy:'Privacy Policy',
+    nav_terms:'Terms',nav_disclaimer:'Disclaimer',nav_returns:'Return Policy',
+    hero_title:'आपकी सेहत का भरोसेमंद साथी',
+    hero_sub:'काशीपुर (उत्तराखंड) की pharmacy demo। OTC और wellness items चुनें, या prescription / monthly refill के लिए WhatsApp पर enquiry भेजें।',
+    hero_badge:'Demo Catalogue · Stock & Price Shop Confirm Karegi',
+    drag_hint:'Drag to spin (3D preview)',
+    shop_h2:'Products (OTC & Wellness Demo)',
+    shop_note:'Schedule H / H1 prescription medicines सीधे cart में नहीं जोड़ी जातीं; उनके लिए ',
+    rx_link:'Prescription & Refill',
+    shop_note_end:' section का उपयोग करें।',
+    cart_h2:'Enquiry Cart',
+    name_ph:'आपका नाम',phone_ph:'10-digit मोबाइल (जैसे 9876543210)',send_wa:'WhatsApp पर भेजें',
+    rx_h2:'Prescription, Delivery और Monthly Refill',
+    srv_rx:'Prescription',srv_del:'Home delivery',srv_ref:'Monthly refill',
+    pin_ph:'6-digit Pincode (Kashipur / delivery के लिए)',
+    details_ph:'पता, medicine का नाम, refill cycle या पसंदीदा समय',
+    rx_photo:'पर्ची की फोटो (केवल preview)',
+    rx_note:'फोटो server या WhatsApp URL में auto-upload नहीं होती; WhatsApp खुलने पर manually attach करें। Registered doctor की valid prescription आवश्यक है।',
+    send_enq:'Enquiry भेजें',contact_h2:'Contact Us',
+    addr_line:'Kashipur, District Udham Singh Nagar, Uttarakhand',
+    meta_line:'समय: दुकान से confirm करें · Drug Licence No.: Live launch से पहले दर्ज करें · Pharmacist: Registered Pharmacist विवरण दर्ज करें',
+    directions:'दिशा देखें',call_demo:'Call (Demo)',
+    msg_ph:'आपका संदेश',
+    about_p:'Madaan Medicose, Kashipur की pharmacy का portfolio demo है। यहाँ OTC और wellness products देखकर WhatsApp पर enquiry भेजी जा सकती है। यह direct e-commerce checkout या medical consultation portal नहीं है।',
+    faq_q1:'Enquiry और refill कैसे करें?',faq_a1:'Products से item add करके Cart से enquiry भेजें, या नियमित दवाओं के लिए Prescription & Refill section से विवरण भेजें।',
+    faq_q2:'Home delivery उपलब्ध है?',faq_a2:'Prescription & Refill में "Home delivery" चुनकर pincode और पता भेजें। उपलब्धता व शुल्क दुकान confirm करेगी।',
+    faq_q3:'Prescription medicines के क्या नियम हैं?',faq_a3:'Prescription दवाएं registered medical practitioner के वैध नुस्खे और pharmacist verification के बाद ही दी जाती हैं।',
+    services_h2:'Hamari Services',
+    services_p:'Kashipur के ग्राहकों के लिए OTC essentials, prescription support और monthly refill enquiry की सुविधा (demo)।',
+    privacy_p:'Form में दर्ज जानकारी (नाम, मोबाइल, pincode, पता या संदेश) इस static demo के server पर store नहीं होती। Submit करने पर WhatsApp message तैयार होता है। पर्ची की image file browser से upload नहीं होती। Google Maps, Google Fonts, cdnjs और WhatsApp की अपनी privacy policies लागू होती हैं।',
+    terms_p:'यह portfolio demo है। Enquiry भेजने से order या stock lock नहीं होता। अंतिम कीमत, उपलब्धता और delivery दुकान confirm करती है। Scheduled medicines के लिए वैध prescription और pharmacist review अनिवार्य है।',
+    disclaimer_p:'यहाँ दी गई जानकारी और chatbot उत्तर medical सलाह नहीं हैं। किसी भी दवा या खुराक के लिए doctor या pharmacist से परामर्श लें। Emergency में 112 पर कॉल करें। सभी नाम, कीमतें और stock जानकारी demo है।',
+    returns_h2:'Return Policy (Draft)',
+    returns_p:'Return या exchange के नियम दुकान से confirm करें। Live करने से पहले यहाँ store की वास्तविक return/expiry policy दर्ज करें।',
+    footer_main:'Portfolio demo। कोई भी दवा लेने से पहले doctor या pharmacist से सलाह लें। Emergency: 112',
+    bar_shop:'Shop',bar_rx:'Prescription',bar_cart:'Cart',bot_btn:'💬 Enquiry',ask_ph:'Sawal likhein',send:'Send',
+    added:'Cart में जोड़ा गया',need_item:'पहले cart में item जोड़ें',bad_phone:'कृपया मान्य 10-digit मोबाइल नंबर लिखें',
+    bad_pin:'कृपया मान्य 6-digit pincode लिखें',empty_cart:'Cart खाली है। Products से items जोड़ें।',
+    no_match:'कुछ नहीं मिला। दूसरा शब्द या category चुनें।',demo_total:'Demo total: ₹',add_btn:'Add',
+    bot_greet:'Namaste! Product, delivery, refill, parchi या timing के बारे में पूछें।',
+    quick:['Delivery','Monthly refill','Prescription','Baby wash price']
+  },
+  en:{
+    search_ph:'Search medicines or wellness products',
+    nav_home:'Home',nav_shop:'Products',nav_rx:'Prescription & Refill',nav_cart:'Enquiry Cart',
+    nav_contact:'Contact Us',nav_about:'About Us',nav_faq:'FAQ',nav_privacy:'Privacy Policy',
+    nav_terms:'Terms',nav_disclaimer:'Disclaimer',nav_returns:'Return Policy',
+    hero_title:'Your Trusted Health Companion',
+    hero_sub:'Pharmacy demo for Kashipur, Uttarakhand. Pick OTC & wellness items or send a WhatsApp enquiry for prescriptions & monthly refills.',
+    hero_badge:'Demo Catalogue · Stock & Price Confirmed by Shop',
+    drag_hint:'Drag to spin (3D preview)',
+    shop_h2:'Products (OTC & Wellness Demo)',
+    shop_note:'Schedule H / H1 prescription drugs are not added directly to the cart; please use ',
+    rx_link:'Prescription & Refill',
+    shop_note_end:' instead.',
+    cart_h2:'Enquiry Cart',
+    name_ph:'Your name',phone_ph:'10-digit mobile (e.g. 9876543210)',send_wa:'Send on WhatsApp',
+    rx_h2:'Prescription, Delivery & Monthly Refill',
+    srv_rx:'Prescription',srv_del:'Home delivery',srv_ref:'Monthly refill',
+    pin_ph:'6-digit Pincode (for Kashipur / delivery)',
+    details_ph:'Address, medicine names, refill cycle or preferred timing',
+    rx_photo:'Prescription photo (preview only)',
+    rx_note:'Photos are not uploaded to a server or WhatsApp link; attach them manually in WhatsApp. A valid prescription from a registered doctor is required.',
+    send_enq:'Send Enquiry',contact_h2:'Contact Us',
+    addr_line:'Kashipur, District Udham Singh Nagar, Uttarakhand',
+    meta_line:'Hours: Confirm with store · Drug Licence No.: Add before go-live · Pharmacist: Add registered pharmacist details',
+    directions:'Get Directions',call_demo:'Call (Demo)',
+    msg_ph:'Your message',
+    about_p:'Portfolio demo for Madaan Medicose in Kashipur. Browse OTC and wellness items and send an enquiry on WhatsApp. Not a direct checkout or medical advice service.',
+    faq_q1:'How do I enquire or request a refill?',faq_a1:'Add items from Products and send from Cart, or use Prescription & Refill for regular medication refills.',
+    faq_q2:'Is home delivery available?',faq_a2:'Select "Home delivery" under Prescription & Refill with your pincode and address. The shop will confirm availability and charges.',
+    faq_q3:'What are the rules for prescription medicines?',faq_a3:'Prescription medicines require a valid prescription from a registered medical practitioner and pharmacist review.',
+    services_h2:'Our Services',
+    services_p:'OTC essentials, prescription support, and monthly refill enquiries for Kashipur customers (demo).',
+    privacy_p:'Details entered in forms (name, mobile, pincode, address, or message) are not stored on this static demo server. Submitting prepares a WhatsApp message, and prescription images are not uploaded. Google Maps, Google Fonts, cdnjs, and WhatsApp follow their own privacy policies.',
+    terms_p:'This is a portfolio demo. Sending an enquiry does not confirm an order or lock stock. Final prices, availability, and delivery are confirmed by the store. Scheduled medicines require a valid prescription and pharmacist check.',
+    disclaimer_p:'Information on this site and chatbot replies are not medical advice. Consult a doctor or pharmacist before taking any medicine or dose. Call 112 in an emergency. All names, prices, and stock notes are for demo purposes.',
+    returns_h2:'Return Policy (Draft)',
+    returns_p:'Confirm return or exchange terms with the store. Add the store’s actual return and expiry policy here before going live.',
+    footer_main:'Portfolio demo. Always consult a doctor or pharmacist before taking medicine. Emergency: 112',
+    bar_shop:'Shop',bar_rx:'Prescription',bar_cart:'Cart',bot_btn:'💬 Enquiry',ask_ph:'Ask a question',send:'Send',
+    added:'Added to cart',need_item:'Add an item to cart first',bad_phone:'Please enter a valid 10-digit mobile number',
+    bad_pin:'Please enter a valid 6-digit pincode',empty_cart:'Your cart is empty. Add items from Products.',
+    no_match:'No matching items. Try another keyword or category.',demo_total:'Demo total: ₹',add_btn:'Add',
+    bot_greet:'Hello! Ask about products, delivery, refills, prescriptions, or store hours.',
+    quick:['Delivery','Monthly refill','Prescription','Baby wash price']
+  }
+};
+let lang='hi';
+const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.hi[k]||k;
+
+const P=`Gentle Baby Rash Cream|1|125|50 g|👶
+Tear-Free Baby Wash|1|165|200 ml|🛁
+Baby Wipes|1|99|72 wipes|🧻
+Baby Massage Oil|1|180|200 ml|🍼
+Baby Powder|1|130|200 g|👶
+Feeding Bottle|1|199|250 ml|🍼
+Prenatal & Postnatal Tonic|2|210|300 ml|🤱
+Nursing Care Balm|2|185|30 g|🌸
+Maternity Pads|2|160|10 pads|🌺
+Disposable Breast Pads|2|220|24 pads|🤱
+Stretch Mark Cream|2|275|100 g|🧴
+Maternity Support Belt|2|450|1 unit|🤰
+Arnica Montana 30C|3|75|30 ml|🧪
+Calendula Homeo Gel|3|90|25 g|🌼
+Rhus Tox 30C|3|80|30 ml|🧪
+Nux Vomica 30C|3|80|30 ml|⚗️
+Belladonna 30C|3|80|30 ml|🧪
+Homeo Cough Syrup|3|105|100 ml|🥄
+Panch Tulsi Drops|4|115|30 ml|🌿
+Ashwagandha Powder|4|140|100 g|🌱
+Chyawanprash|4|210|500 g|🍯
+Triphala Churna|4|95|100 g|🍃
+Amla Juice|4|160|500 ml|🫒
+Giloy Tablets|4|125|60 tablets|🌿
+Paracetamol 500mg|5|32|15 tablets|💊
+Oral Hydration Salts|5|28|200 g|💧
+Antacid Syrup|5|110|170 ml|🥄
+Pain Relief Balm|5|45|10 g|🫙
+Cotton Roll|5|55|100 g|☁️
+Petroleum Jelly|5|60|50 g|🫙
+Vitamin C + Zinc|6|85|20 tablets|🍊
+Vitamin D3 60K|6|120|4 softgels|☀️
+Multivitamin Tablets|6|190|30 tablets|💊
+Calcium + D3|6|130|15 tablets|🦴
+Omega-3 Capsules|6|350|30 capsules|🐟
+Protein Powder|6|480|400 g|🥛
+Antiseptic Liquid|7|110|100 ml|🩹
+Digital Thermometer|7|175|1 unit|🌡️
+Adhesive Bandages|7|40|20 strips|🩹
+BP Monitor|7|1450|1 unit|🩺
+Gauze Bandage|7|35|1 roll|🩹
+Pulse Oximeter|7|799|1 unit|🫀
+Glucose Test Strips|8|540|50 strips|🩸
+Karela Jamun Juice|8|195|500 ml|🍈
+Sugar-Free Sweetener|8|150|300 pellets|🍬
+Sterile Lancets|8|180|100 units|📍
+Glucometer Kit|8|950|1 kit|📟
+Diabetic Foot Cream|8|210|75 g|🦶
+Steam Vaporizer|9|260|1 unit|💨
+Saline Nasal Spray|9|135|20 ml|🌬️
+Vapour Rub|9|95|50 g|🫁
+Throat Lozenges|9|30|10 lozenges|🍋
+Face Masks|9|100|50 pieces|😷
+Nebulizer|9|1350|1 unit|💨
+Sunscreen SPF 50|10|295|60 g|🧴
+Moisture Lotion|10|240|200 ml|✨
+Aloe Vera Gel|10|125|150 g|🪴
+Lip Balm SPF 15|10|90|4 g|👄
+Moisturising Soap|10|70|125 g|🧼
+Anti-Dandruff Shampoo|10|240|100 ml|🚿
+Probiotic Sachets|11|160|10 sachets|🦠
+Isabgol Husk|11|150|100 g|🌾
+Digestive Enzyme Syrup|11|120|200 ml|🧉
+Psyllium Sachets|11|140|10 sachets|🌾
+Fibre Powder|11|185|150 g|🌾
+Jeera Digestive Drink|11|90|500 ml|🥤
+Sensitive Toothpaste|12|95|100 g|🦷
+Sanitary Pads|12|145|20 pads|🌷
+Antiseptic Mouthwash|12|135|250 ml|🪥
+Soft Toothbrush Pack|12|110|3 units|🦷
+Hand Sanitizer|12|99|200 ml|🖐️
+Tongue Cleaner|12|40|1 unit|👅
+Crepe Bandage|13|105|10 cm × 4 m|🦴
+Muscle & Joint Gel|13|120|30 g|💪
+Knee Support Cap|13|260|1 pair|🦵
+Hot Water Bag|13|230|1 unit|♨️
+Wrist Support|13|150|1 unit|✋
+Cervical Collar|13|290|1 unit|🦴`.split('\n').map((l,idx)=>{const [n,c,pr,pk,i]=l.split('|');return{id:String(idx+1),n,c:CAT_MAP[c]||'OTC',pr:+pr,pk,i}});
+
+const $=s=>document.querySelector(s),cart={};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cat='All',timer;
+
+function toast(msg){$('#toast').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',2500)}
+function chips(){$('#chips').innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===cat}" data-cat="${c}">${c}</button>`).join('')}
+function grid(){
+  const q=$('#search').value.trim().toLowerCase();
+  const list=P.filter(p=>(cat==='All'||p.c===cat)&&(p.n+' '+p.c+' '+p.pk).toLowerCase().includes(q));
+  $('#grid').innerHTML=list.map(p=>`<article class="card"><div class="icon">${p.i}</div><h3>${p.n}</h3><small>${p.c} · ${p.pk} · demo</small><b>₹${p.pr}</b><button type="button" data-add="${p.id}">${t('add_btn')}</button></article>`).join('')||`<p>${t('no_match')}</p>`;
+}
+function chosen(){return P.filter(p=>cart[p.id])}
+function sum(){return chosen().reduce((s,p)=>s+p.pr*cart[p.id],0)}
+function drawCart(){
+  $('#items').innerHTML=chosen().map(p=>`<div class="row"><span>${p.i} ${p.n}<br><small>₹${p.pr} × ${cart[p.id]}</small></span><span><button type="button" data-qty="${p.id}" data-d="-1" aria-label="Decrease">−</button> <button type="button" data-qty="${p.id}" data-d="1" aria-label="Increase">+</button></span></div>`).join('')||`<p>${t('empty_cart')}</p>`;
+  $('#total').textContent=t('demo_total')+sum();
+  $('#count').textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+}
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  $('#langBtn').textContent=lang==='hi'?'English':'हिन्दी';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{el.placeholder=t(el.dataset.i18nPlaceholder)});
+  chips();grid();drawCart();renderQuick();
+}
+
+function normalizePhone(raw){
+  const digits=raw.replace(/\D/g,'');
+  if(digits.length===10)return '+91'+digits;
+  if(digits.length===12&&digits.startsWith('91'))return '+'+digits;
+  if(digits.length===11&&digits.startsWith('0'))return '+91'+digits.slice(1);
+  return null;
+}
+
+addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(b){
+    const d=b.dataset;
+    if(b.id==='langBtn'){lang=lang==='hi'?'en':'hi';applyLang()}
+    if(d.cat){cat=d.cat;chips();grid()}
+    if(d.add){cart[d.add]=(cart[d.add]||0)+1;drawCart();toast(t('added'))}
+    if(d.qty){cart[d.qty]+=+d.d;if(cart[d.qty]<1)delete cart[d.qty];drawCart()}
+    if(d.go)location.hash=d.go;
+  }
+  const menuOpen=$('#menu').classList.contains('open');
+  if(menuOpen&&(!e.target.closest('#menu')&&!e.target.closest('#menuBtn')||e.target.closest('#menu a'))){
+    setMenu(false);
+  }
+});
+
+$('#search').oninput=()=>{if(location.hash!=='#shop')location.hash='shop';grid()};
+
+function route(){
+  const raw=location.hash.slice(1);
+  const page=document.querySelector(`[data-page="${raw}"]`)?raw:'home';
+  document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.dataset.page!==page);
+  document.querySelectorAll('#menu a').forEach(a=>a.hash==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+
+document.querySelectorAll('form[data-title]').forEach(f=>f.onsubmit=e=>{
+  e.preventDefault();
+  const isCart=f.dataset.title==='Cart Enquiry';
+  if(isCart&&!chosen().length){toast(t('need_item'));return}
+  const data=new FormData(f);
+  const rawPhone=String(data.get('मोबाइल')||'');
+  const normPhone=normalizePhone(rawPhone);
+  if(!normPhone){toast(t('bad_phone'));return}
+  const rawPin=String(data.get('Pincode')||'').trim();
+  if(rawPin&&!/^[1-9][0-9]{5}$/.test(rawPin)){toast(t('bad_pin'));return}
+
+  const lines=[`*Madaan Medicose: ${f.dataset.title} (Demo)*`];
+  data.forEach((v,k)=>{
+    if(typeof v==='string'&&v.trim()){
+      lines.push(k+': '+(k==='मोबाइल'?normPhone:v.trim()));
+    }
+  });
+  if(isCart){
+    chosen().forEach(p=>lines.push(`• ${p.n} (${p.pk}) × ${cart[p.id]}`));
+    lines.push('Demo total: ₹'+sum());
+  }
+  open(`https://wa.me/${PHONE}?text=${encodeURIComponent(lines.join('\n'))}`,'_blank','noopener');
+});
+
+$('#file').onchange=e=>{
+  const f=e.target.files[0],i=$('#preview');
+  if(i.dataset.url){URL.revokeObjectURL(i.dataset.url);delete i.dataset.url}
+  i.hidden=!f;
+  if(f){const u=URL.createObjectURL(f);i.dataset.url=u;i.src=u}
+};
+
+if(!still){
+  const reset=()=>document.querySelectorAll('.card').forEach(c=>c.style.transform='');
+  $('#grid').addEventListener('pointermove',e=>{
+    const c=e.target.closest('.card');reset();if(!c)return;
+    const r=c.getBoundingClientRect();
+    c.style.transform=`rotateX(${-((e.clientY-r.top)/r.height-.5)*14}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*14}deg)`;
+  });
+  ['pointerleave','pointerup','pointercancel'].forEach(n=>$('#grid').addEventListener(n,reset));
+}
+
+function setMenu(open){$('#menu').classList.toggle('open',open);$('#menuBtn').setAttribute('aria-expanded',String(open))}
+$('#menuBtn').onclick=e=>{e.stopPropagation();setMenu(!$('#menu').classList.contains('open'))};
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+function say(msg,me){const p=document.createElement('p');p.textContent=msg;if(me)p.className='me';$('#log').append(p);$('#log').scrollTop=1e6}
+function reply(q){
+  const ql=q.toLowerCase();
+  const en=lang==='en';
+  if(/emergency|saans|chest|seene|behosh|बेहोश|सांस|सीने/.test(ql))return en?'This may be an emergency. Call 112 immediately or visit the nearest hospital.':'यह emergency हो सकती है। तुरंत 112 पर कॉल करें या नज़दीकी hospital जाएं।';
+  if(/dose|dosage|khurak|bukhar|fever|dard|pain|khansi|cough|बुखार|दर्द|खांसी/.test(ql))return en?'I cannot advise on medicines or dosage. Please consult a doctor or pharmacist.':'दवा या खुराक की सलाह मैं नहीं दे सकता। Doctor या pharmacist से पूछें।';
+  if(/refill|monthly/.test(ql))return en?'Select "Monthly refill" under Prescription & Refill with your details.':'Monthly refill के लिए Prescription & Refill section में "Monthly refill" चुनकर विवरण भेजें।';
+  if(/deliver|डिलीवरी/.test(ql))return en?'Select "Home delivery" under Prescription & Refill and share your pincode.':'Delivery के लिए Prescription & Refill में "Home delivery" चुनें और pincode भेजें।';
+  if(/presc|parchi|पर्ची/.test(ql))return en?'Submit from Prescription & Refill, then attach your prescription photo in WhatsApp.':'Prescription & Refill से enquiry भेजें, फिर WhatsApp में पर्ची की फोटो attach करें।';
+  if(/time|timing|address|kahan|location|समय|पता|licence|license/.test(ql))return en?'Kashipur, Uttarakhand (demo). Confirm timings and licence details with the shop.':'Kashipur, Uttarakhand (demo)। Timing और licence विवरण दुकान से confirm करें।';
+  const words=ql.split(/\s+/).filter(w=>w.length>2&&!['price','hai','kya','the','for','chahiye','rate'].includes(w));
+  const found=P.filter(p=>words.some(w=>p.n.toLowerCase().includes(w))).slice(0,4);
+  if(found.length)return found.map(p=>`${p.n} (${p.pk}): ₹${p.pr} demo`).join('\n')+(en?'\nConfirm stock with the shop.':'\nStock दुकान से confirm करें।');
+  const c=CATS.slice(1).find(c=>ql.includes(c.toLowerCase()));
+  if(c)return c+' category:\n'+P.filter(p=>p.c===c).slice(0,6).map(p=>`• ${p.n}: ₹${p.pr} demo`).join('\n')+(en?'\nConfirm stock with the shop.':'\nStock दुकान से confirm करें।');
+  return en?'I did not understand that. Type a product name or check Contact Us.':'यह मुझे समझ नहीं आया। Product का नाम लिखें, या Contact Us से संपर्क करें।';
+}
+function ask(q){say(q,true);say(reply(q))}
+function renderQuick(){
+  $('#quick').innerHTML='';
+  t('quick').forEach(q=>{
+    const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);$('#quick').append(b);
+  });
+}
+$('#botBtn').onclick=()=>{
+  const b=$('#bot');b.hidden=!b.hidden;
+  $('#botBtn').setAttribute('aria-expanded',String(!b.hidden));
+  if(!$('#log').childElementCount)say(t('bot_greet'));
+};
+$('#ask').onsubmit=e=>{e.preventDefault();const i=e.target.querySelector('input'),q=i.value.trim();if(q){ask(q);i.value=''}};
+
+applyLang();
+
+(()=>{
+  if(!window.THREE)return;
+  const el=$('#stage');let r;
+  try{r=new THREE.WebGLRenderer({alpha:true,antialias:true})}catch(e){
+    el.innerHTML=`💊<small>${t('drag_hint')}</small>`;return;
+  }
+  const hint=el.querySelector('small');
+  el.textContent='';el.appendChild(r.domElement);if(hint)el.appendChild(hint);
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,1,.1,50);cam.position.z=6;
+  s.add(new THREE.AmbientLight(0xcffafe,.8));
+  const l=new THREE.DirectionalLight(0xffffff,1);l.position.set(3,4,5);s.add(l);
+  const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.25,metalness:.15});
+  function capsule(a,b){
+    const g=new THREE.Group();
+    [[-1,a],[1,b]].forEach(([d,c])=>{
+      const m=mat(c);
+      const tube=new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,.9,32),m);tube.rotation.z=Math.PI/2;tube.position.x=.45*d;
+      const cap=new THREE.Mesh(new THREE.SphereGeometry(.6,32,16,0,Math.PI*2,0,Math.PI/2),m);cap.rotation.z=-d*Math.PI/2;cap.position.x=.9*d;
+      g.add(tube,cap);
+    });
+    s.add(g);return g;
+  }
+  const main=capsule(0x24aeb1,0xffffff);main.rotation.z=-.5;
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(2,.03,12,90),mat(0x67e8f9));ring.rotation.x=1.2;s.add(ring);
+  const pills=[[-2.2,1.2],[2.1,-1.1],[-1.8,-1.4],[2,1.4]].map(([x,y])=>{const p=capsule(0xfbbf24,0x24aeb1);p.scale.setScalar(.22);p.position.set(x,y,-.5);return p});
+  let x=null,spin=0;
+  el.onpointerdown=e=>{x=e.clientX;el.setPointerCapture(e.pointerId)};
+  el.onpointermove=e=>{if(x!==null){spin+=(e.clientX-x)*.012;x=e.clientX;if(still)draw(0)}};
+  el.onpointerup=el.onpointercancel=()=>x=null;
+  function draw(t){
+    main.rotation.y=spin+t*.6;ring.rotation.z=t*.3;
+    pills.forEach((p,i)=>{p.rotation.set(t+i,t*.7,i);p.position.z=Math.sin(t+i)*.6});
+    r.render(s,cam);
+  }
+  new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;if(!w)return;r.setSize(w,h);cam.aspect=w/h;cam.position.z=w<380?7:6;cam.updateProjectionMatrix();draw(0)}).observe(el);
+  if(!still)r.setAnimationLoop(ms=>draw(ms/1000));
+})();
+</script>
+</body>
+</html>

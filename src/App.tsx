@@ -8,6 +8,7 @@ import { Sparkles } from 'lucide-react';
 import { BUSINESS_DEMOS, BusinessDemo, Language, PricingPlan } from './data/demos';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { Spatial3DCanvas } from './components/Spatial3DCanvas';
 import { Studio3DWorld } from './components/Studio3DWorld';
 import { DemoShowcase } from './components/DemoShowcase';
 import { ServicesAndProcess } from './components/ServicesAndProcess';
@@ -35,6 +36,22 @@ export default function App() {
   const [requestedDemoName, setRequestedDemoName] = useState<string>('');
   const [selectedPlan, setSelectedPlan] = useState<PricingPlan | null>(null);
   const [is3dFullscreen, setIs3dFullscreen] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const paramId = params.get('demo') ?? params.get('id');
+    const pathMatch = window.location.pathname.match(/^\/(?:demo\/?)?(\d+)\/?$/i);
+    const hashMatch = window.location.hash.match(/^#(?:demo-?)?(\d+)$/i);
+    const rawId = paramId ?? pathMatch?.[1] ?? hashMatch?.[1];
+    if (rawId) {
+      const numId = Number(rawId);
+      const found = BUSINESS_DEMOS.find((d) => d.id === numId);
+      if (found) {
+        setModalInitialPanel('web');
+        setActiveDemo(found);
+      }
+    }
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -80,7 +97,8 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#faf5ec] text-[#211715] transition-colors duration-200 dark:bg-[#070b14] dark:text-slate-100">
+    <div className="relative min-h-screen bg-transparent text-[#211715] transition-colors duration-200 dark:text-slate-100">
+      <Spatial3DCanvas theme={theme} />
       <Navbar language={language} />
 
       <main>

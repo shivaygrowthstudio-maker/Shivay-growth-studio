@@ -180,15 +180,15 @@ export function HeroSection({
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <a
                 href="#studio3d"
-                className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-gradient-to-r from-amber-600 via-amber-500 to-[#c9a45c] px-5 py-3 text-sm font-bold text-white shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+                className="btn-3d-gold inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-amber-600 via-amber-500 to-[#c9a45c] px-5 py-3 text-sm font-bold text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
               >
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <Sparkles className="h-4 w-4 animate-spin-slow" aria-hidden="true" />
                 <span>{language === 'hi' ? '3D वेबऐप एक्सप्लोर करें' : 'Explore 3D WebApp'}</span>
               </a>
 
               <a
                 href="#contact"
-                className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-[#35100f] px-5 py-3 text-sm font-semibold text-[#f5dfb1] shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#4d1816] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35100f] dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500 dark:focus-visible:outline-blue-400"
+                className="btn-3d-tactile inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-[#35100f] px-5 py-3 text-sm font-semibold text-[#f5dfb1] shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35100f] dark:bg-blue-600 dark:text-white dark:btn-3d-blue dark:focus-visible:outline-blue-400"
               >
                 <span>
                   {language === 'hi' ? 'फ्री कंसल्टेशन' : 'Book Consultation'}
@@ -198,7 +198,7 @@ export function HeroSection({
 
               <a
                 href="#demos"
-                className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg border border-[#d9c7a3] bg-white px-4 py-3 text-sm font-semibold text-[#35100f] transition-colors duration-150 hover:bg-[#f6efe2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35100f] dark:border-white/15 dark:bg-white/[0.03] dark:text-slate-200 dark:hover:bg-white/[0.08] dark:hover:text-white dark:focus-visible:outline-blue-400"
+                className="card-3d-slab inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl border border-[#d9c7a3] bg-white px-4 py-3 text-sm font-semibold text-[#35100f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35100f] dark:border-white/15 dark:bg-white/[0.03] dark:text-slate-200 dark:hover:text-white dark:focus-visible:outline-blue-400"
               >
                 <span>{language === 'hi' ? 'लाइव डेमो' : 'Explore Demos'}</span>
               </a>
@@ -206,7 +206,7 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onOpenWhatsappBot}
-                className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-[#128c4b] px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-[#0f7540] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128c4b] dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                className="btn-3d-tactile inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-[#128c4b] px-4 py-3 text-sm font-semibold text-white shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128c4b] dark:bg-emerald-600 dark:hover:bg-emerald-500"
               >
                 <MessageSquare className="h-4 w-4" aria-hidden="true" />
                 <span>{language === 'hi' ? 'WhatsApp बॉट' : 'WhatsApp Bot'}</span>
@@ -457,40 +457,63 @@ export function HeroSection({
           </div>
         </div>
 
-        {/* Full-Width 4-Column Metric Strip Below Hero Split */}
-        <div className="mt-14 grid grid-cols-2 divide-y divide-[#e6d8bd] rounded-2xl border border-[#e6d8bd] bg-[#35100f] text-white sm:grid-cols-4 sm:divide-x sm:divide-y-0 sm:divide-white/15 dark:divide-white/10 dark:border-white/10 dark:bg-[#0d1426]">
-          <div className="p-6 text-center sm:text-left">
-            <p className="font-display text-2xl font-bold text-[#f1d89b] tabular-nums sm:text-3xl dark:text-white">
-              {BUSINESS_DEMOS.length}
-            </p>
-            <p className="mt-1 text-xs font-medium text-[#e5d5c3] dark:text-slate-400">
-              Interactive Industry Demos
-            </p>
-          </div>
-          <div className="p-6 text-center sm:text-left">
-            <p className="font-display text-2xl font-bold text-[#f1d89b] tabular-nums sm:text-3xl dark:text-white">
-              9
-            </p>
-            <p className="mt-1 text-xs font-medium text-[#e5d5c3] dark:text-slate-400">
-              Digital Growth Services
-            </p>
-          </div>
-          <div className="p-6 text-center sm:text-left">
-            <p className="font-display text-2xl font-bold text-[#f1d89b] tabular-nums sm:text-3xl dark:text-white">
-              24/7
-            </p>
-            <p className="mt-1 text-xs font-medium text-[#e5d5c3] dark:text-slate-400">
-              Online Storefront &amp; Auto-Reply
-            </p>
-          </div>
-          <div className="p-6 text-center sm:text-left">
-            <p className="font-display text-2xl font-bold text-[#f1d89b] tabular-nums sm:text-3xl dark:text-white">
-              100%
-            </p>
-            <p className="mt-1 text-xs font-medium text-[#e5d5c3] dark:text-slate-400">
-              Transparent Monthly Reporting
-            </p>
-          </div>
+        {/* Full-Width 4-Column 3D Metric Slabs Below Hero Split */}
+        <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <Tilt3D maxTilt={6} scale={1.03} className="h-full">
+            <div className="card-3d-slab flex h-full flex-col justify-center rounded-2xl border border-[#d9c39b] bg-[#35100f] p-5 text-white dark:border-white/10 dark:bg-[#0d1426]">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#f1d89b] dark:text-sky-400">
+                01 · Coverage
+              </span>
+              <p className="mt-1 font-display text-2xl font-extrabold text-[#f1d89b] tabular-nums sm:text-3xl dark:text-white">
+                {BUSINESS_DEMOS.length}+
+              </p>
+              <p className="mt-1 text-xs font-medium text-[#e5d5c3] dark:text-slate-400">
+                Interactive Industry Demos
+              </p>
+            </div>
+          </Tilt3D>
+
+          <Tilt3D maxTilt={6} scale={1.03} className="h-full">
+            <div className="card-3d-slab flex h-full flex-col justify-center rounded-2xl border border-[#d9c39b] bg-[#35100f] p-5 text-white dark:border-white/10 dark:bg-[#0d1426]">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#f1d89b] dark:text-sky-400">
+                02 · Capabilities
+              </span>
+              <p className="mt-1 font-display text-2xl font-extrabold text-[#f1d89b] tabular-nums sm:text-3xl dark:text-white">
+                9 Modules
+              </p>
+              <p className="mt-1 text-xs font-medium text-[#e5d5c3] dark:text-slate-400">
+                Digital Growth Services
+              </p>
+            </div>
+          </Tilt3D>
+
+          <Tilt3D maxTilt={6} scale={1.03} className="h-full">
+            <div className="card-3d-slab flex h-full flex-col justify-center rounded-2xl border border-[#d9c39b] bg-[#35100f] p-5 text-white dark:border-white/10 dark:bg-[#0d1426]">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#f1d89b] dark:text-sky-400">
+                03 · Automation
+              </span>
+              <p className="mt-1 font-display text-2xl font-extrabold text-[#f1d89b] tabular-nums sm:text-3xl dark:text-white">
+                24/7 Live
+              </p>
+              <p className="mt-1 text-xs font-medium text-[#e5d5c3] dark:text-slate-400">
+                Online Storefront &amp; Auto-Reply
+              </p>
+            </div>
+          </Tilt3D>
+
+          <Tilt3D maxTilt={6} scale={1.03} className="h-full">
+            <div className="card-3d-slab flex h-full flex-col justify-center rounded-2xl border border-[#d9c39b] bg-[#35100f] p-5 text-white dark:border-white/10 dark:bg-[#0d1426]">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#f1d89b] dark:text-sky-400">
+                04 · Trust
+              </span>
+              <p className="mt-1 font-display text-2xl font-extrabold text-[#f1d89b] tabular-nums sm:text-3xl dark:text-white">
+                100%
+              </p>
+              <p className="mt-1 text-xs font-medium text-[#e5d5c3] dark:text-slate-400">
+                Transparent Monthly Reporting
+              </p>
+            </div>
+          </Tilt3D>
         </div>
       </div>
     </section>

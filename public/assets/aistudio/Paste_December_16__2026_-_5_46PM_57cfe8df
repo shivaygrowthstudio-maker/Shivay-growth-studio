@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b18">
+<meta name="description" content="Herculis Gym - Premium fitness, personal training and membership.">
+<title>HERCULIS GYM | Build Your Strongest Self</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#090b18;--panel:#121626;--orange:#ff6b00;
+--white:#fff;--muted:#a4a9b9;--border:#252a3b;
+--green:#20c66b;
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase}
+.container{width:90%;max-width:1180px;margin:auto}
+section{padding:85px 0}
+.topbar{background:var(--orange);color:#111;padding:9px 5%;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:800}
+header{position:sticky;top:0;z-index:1000;background:#090b18ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+.nav{height:75px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:900 30px 'Barlow Condensed';letter-spacing:1px}
+.logo span,.orange{color:var(--orange)}
+.navlinks{display:flex;align-items:center;gap:20px}
+.navlinks a{font-size:12px;font-weight:800}
+.navlinks a:hover{color:var(--orange)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.lang{background:transparent;color:white;border:1px solid var(--orange);padding:9px 12px}
+.menu{display:none;background:none;color:white;border:0;font-size:27px}
+.btn{display:inline-block;background:var(--orange);color:#111;padding:14px 22px;border:0;font-size:13px;font-weight:900;letter-spacing:.5px;transition:.3s}
+.btn:hover{background:white;transform:translateY(-3px)}
+.outline{background:transparent;border:1px solid var(--orange);color:white}
+.hero{min-height:620px;display:flex;align-items:center;background:linear-gradient(90deg,#090b18 5%,#090b18e8 45%,#090b1840),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800') center/cover}
+.hero-content{padding:90px 0;max-width:700px}
+.tag{font-size:12px;color:var(--orange);letter-spacing:3px;font-weight:900}
+.hero h1{font-size:clamp(65px,10vw,112px);line-height:.9;margin:22px 0}
+.hero h1 span{color:var(--orange)}
+.hero p{color:#c3c5ce;line-height:1.9;max-width:520px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.section-head{text-align:center;margin-bottom:45px}
+.section-head h2{font-size:clamp(38px,6vw,55px);margin:12px 0}
+.section-head p{color:var(--muted);font-size:14px;line-height:1.8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--panel);padding:32px 4%;border-bottom:3px solid var(--orange)}
+.stat{text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border:0}
+.stat h2{font-size:42px;color:var(--orange)}
+.stat p{font-size:12px;color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-img{height:420px;border:2px solid var(--orange);overflow:hidden}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about-content h2{font-size:53px;line-height:1;margin:18px 0}
+.about-content p,.card-content p{color:var(--muted);font-size:14px;line-height:1.9}
+.check{margin:15px 0;font-weight:700;font-size:14px}
+.check span{color:var(--orange);margin-right:12px}
+.dark-section{background:#101321}
+.cards,.trainers,.plans,.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--panel);border:1px solid var(--border);overflow:hidden;transition:.3s}
+.card:hover,.trainer:hover{transform:translateY(-7px);border-color:var(--orange)}
+.card img{width:100%;height:205px;object-fit:cover;filter:brightness(.85)}
+.card-content{padding:23px}
+.card-content h3{font-size:26px;margin-bottom:10px}
+.card-content a{display:inline-block;color:var(--orange);font-size:12px;font-weight:900;margin-top:17px}
+.trainer{background:var(--panel);text-align:center;padding-bottom:22px;border:1px solid var(--border);transition:.3s}
+.trainer img{width:100%;height:300px;object-fit:cover}
+.trainer h3{font-size:26px;margin:15px 0 5px}
+.trainer p{color:var(--orange);font-size:12px}
+.plan{background:var(--panel);padding:32px 25px;border:1px solid var(--border)}
+.plan.featured{border:2px solid var(--orange);box-shadow:0 0 30px #ff6b0020}
+.plan h3{font-size:29px}
+.plan h2{font-size:49px;color:var(--orange);margin:18px 0}
+.plan h2 small{font-size:14px;color:var(--muted)}
+.plan p{font-size:13px;color:var(--muted);line-height:2.4;border-bottom:1px solid var(--border);padding-bottom:15px}
+.plan .btn{display:block;text-align:center;margin-top:22px}
+.bmi-box{max-width:750px;margin:auto;background:var(--panel);padding:30px;border:1px solid var(--border)}
+.bmi-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:17px}
+.field label{display:block;font-size:12px;font-weight:800;margin-bottom:8px}
+.field input,.field select,.field textarea{
+width:100%;padding:14px;background:#090b18;color:white;border:1px solid var(--border);outline:none;border-radius:2px
+}
+.field input:focus,.field select:focus{border-color:var(--orange)}
+.bmi-result{display:none;margin-top:20px;padding:20px;text-align:center;background:#090b18;border-left:3px solid var(--orange)}
+.bmi-result h3{font-size:32px;color:var(--orange)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.gallery img{width:100%;height:220px;object-fit:cover;transition:.3s}
+.gallery img:hover{transform:scale(1.025)}
+.review{background:var(--panel);padding:25px;border:1px solid var(--border)}
+.review p{color:var(--muted);font-size:13px;line-height:1.9}
+.review h4{margin-top:18px;font-size:21px}
+.stars{color:var(--orange);margin-bottom:12px}
+.faq-list{max-width:800px;margin:auto}
+details{padding:21px;border-bottom:1px solid var(--border)}
+summary{font-weight:800;cursor:pointer}
+details p{color:var(--muted);font-size:13px;line-height:1.8;margin-top:13px}
+.join{background:linear-gradient(100deg,#ff6b00,#e94b00);text-align:center;color:#111}
+.join h2{font-size:clamp(40px,7vw,65px);margin:10px 0}
+.join .btn{background:#090b18;color:white}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.contact{background:var(--panel);padding:27px;text-align:center;border:1px solid var(--border)}
+.contact .icon{font-size:30px}
+.contact h3{font-size:25px;margin:12px 0}
+.contact p{font-size:13px;color:var(--muted);line-height:1.8}
+.map{height:280px;margin-top:25px}
+.map iframe{width:100%;height:100%;border:0}
+footer{background:#050711;padding:50px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h3{font-size:24px;margin-bottom:15px}
+footer p,footer a{font-size:13px;color:var(--muted);line-height:2.2}
+footer a{display:block}
+.copyright{text-align:center;border-top:1px solid var(--border);padding-top:20px;margin-top:30px;color:var(--muted);font-size:12px}
+.whatsapp{position:fixed;right:18px;bottom:18px;background:var(--green);width:57px;height:57px;border-radius:50%;display:grid;place-items:center;font-size:28px;z-index:999;box-shadow:0 5px 25px #20c66b55}
+.admin-fab{position:fixed;left:15px;bottom:18px;background:#22283b;color:white;padding:11px 15px;border:1px solid var(--orange);z-index:999;font-size:11px;font-weight:800}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:2000;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-box{background:var(--panel);padding:25px;width:100%;max-width:420px;border:1px solid var(--orange);max-height:90vh;overflow:auto}
+.modal-box h2{font-size:32px;margin-bottom:20px}
+.close{float:right;background:none;border:0;color:white;font-size:25px}
+.admin-panel{display:none;position:fixed;inset:0;background:var(--bg);z-index:2100;overflow:auto;padding:20px}
+.admin-panel.show{display:block}
+.admin-header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;padding:15px 0;border-bottom:1px solid var(--border)}
+.admin-header h2{font-size:30px;color:var(--orange)}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0}
+.admin-stat{background:var(--panel);padding:22px;border:1px solid var(--border)}
+.admin-stat h3{font-size:35px;color:var(--orange)}
+.admin-table-wrap{overflow-x:auto;background:var(--panel)}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{padding:13px;text-align:left;border-bottom:1px solid var(--border);font-size:12px}
+th{color:var(--orange)}
+.small-btn{background:var(--orange);color:#111;border:0;padding:7px 10px;font-size:11px;font-weight:800;margin:2px}
+.delete-btn{background:#d93636;color:white}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#20c66b;color:#06150c;padding:13px 20px;z-index:3000;font-size:13px;font-weight:800;display:none}
+@media(max-width:900px){
+.navlinks{gap:9px}.navlinks a{font-size:10px}
+.cards,.trainers,.plans,.review-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+.topbar{justify-content:center;text-align:center}
+.nav{height:68px}
+.menu{display:block}
+.navlinks{display:none;position:absolute;top:68px;left:0;width:100%;background:#101321;padding:20px;flex-direction:column;align-items:stretch}
+.navlinks.active{display:flex}
+.navlinks a{text-align:center;font-size:14px;padding:9px}
+.nav-actions{margin-left:auto;margin-right:15px}
+.hero{min-height:540px;background-position:60%}
+.hero-content{padding:65px 0}
+.hero h1{font-size:68px}
+section{padding:60px 0}
+.stats{grid-template-columns:repeat(2,1fr);gap:23px}
+.stat{border:0}
+.about-grid{grid-template-columns:1fr}
+.about-img{height:280px}
+.about-content h2{font-size:43px}
+.cards,.trainers,.plans,.review-grid,.contact-grid{grid-template-columns:1fr}
+.gallery{grid-template-columns:repeat(2,1fr)}
+.gallery img{height:145px}
+.bmi-grid{grid-template-columns:1fr}
+.bmi-box{padding:20px}
+.footer-grid{grid-template-columns:1fr}
+.admin-stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+<span>📍 <span data-en="Main Market, Your City" data-hi="मेन मार्केट, आपका शहर">Main Market, Your City</span></span>
+<span>☎ +91 98765 43210 | MON–SAT: 5 AM – 10 PM</span>
+</div>
+
+<header>
+<div class="container nav">
+<a href="#home" class="logo">HERCULIS<span> GYM.</span></a>
+<div class="nav-actions">
+<button class="lang" id="langBtn" onclick="toggleLanguage()">हिंदी</button>
+<button class="menu" onclick="toggleMenu()">☰</button>
+</div>
+<nav class="navlinks" id="navlinks">
+<a href="#home" onclick="closeMenu()">HOME</a>
+<a href="#about" onclick="closeMenu()">ABOUT</a>
+<a href="#services" onclick="closeMenu()">SERVICES</a>
+<a href="#trainers" onclick="closeMenu()">TRAINERS</a>
+<a href="#pricing" onclick="closeMenu()">PLANS</a>
+<a href="#contact" onclick="closeMenu()">CONTACT</a>
+<a href="#join" class="btn" onclick="closeMenu()">JOIN NOW</a>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="container hero-content">
+<div class="tag">NO EXCUSES. JUST RESULTS.</div>
+<h1>BUILD YOUR<br><span>STRONGEST</span><br>SELF.</h1>
+<p data-en="Transform your body. Build your strength. Unlock your potential with expert coaching and a premium fitness experience." data-hi="अपने शरीर को बदलें, ताकत बढ़ाएं और विशेषज्ञ ट्रेनिंग के साथ अपनी फिटनेस क्षमता को पहचानें।">Transform your body. Build your strength. Unlock your potential with expert coaching and a premium fitness experience.</p>
+<div class="hero-actions">
+<a href="#pricing" class="btn" data-en="EXPLORE MEMBERSHIP →" data-hi="मेंबरशिप देखें →">EXPLORE MEMBERSHIP →</a>
+<a href="#services" class="btn outline" data-en="OUR SERVICES" data-hi="हमारी सेवाएं">OUR SERVICES</a>
+</div>
+</div>
+</section>
+
+<div class="container stats">
+<div class="stat"><h2>1000+</h2><p>MEMBERS</p></div>
+<div class="stat"><h2>15+</h2><p>EXPERT TRAINERS</p></div>
+<div class="stat"><h2>50+</h2><p>FITNESS EQUIPMENT</p></div>
+<div class="stat"><h2>5+</h2><p>YEARS EXPERIENCE</p></div>
+</div>
+
+<section id="about">
+<div class="container about-grid">
+<div class="about-img"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900" alt="Gym interior"></div>
+<div class="about-content">
+<div class="tag">ABOUT HERCULIS</div>
+<h2 data-en="MORE THAN A GYM. A LIFESTYLE." data-hi="सिर्फ जिम नहीं, एक लाइफस्टाइल।">MORE THAN A GYM. A LIFESTYLE.</h2>
+<p data-en="Welcome to Herculis Gym, a fitness destination designed to help you achieve your goals. From beginners to experienced athletes, our environment supports every fitness journey." data-hi="Herculis Gym में आपका स्वागत है। शुरुआती लोगों से लेकर अनुभवी खिलाड़ियों तक, हम हर फिटनेस यात्रा में आपका साथ देते हैं।">Welcome to Herculis Gym, a fitness destination designed to help you achieve your goals. From beginners to experienced athletes, our environment supports every fitness journey.</p>
+<div class="check"><span>✓</span> Modern Fitness Equipment</div>
+<div class="check"><span>✓</span> Certified Fitness Trainers</div>
+<div class="check"><span>✓</span> Personalized Workout Programs</div>
+<div class="check"><span>✓</span> Friendly Fitness Community</div>
+<br><a href="#join" class="btn">START YOUR JOURNEY</a>
+</div>
+</div>
+</section>
+
+<section class="dark-section" id="services">
+<div class="container">
+<div class="section-head"><div class="tag">WHAT WE OFFER</div><h2>OUR FITNESS PROGRAMS</h2><p>Everything you need to become stronger, healthier and more confident.</p></div>
+<div class="cards">
+<div class="card"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600" alt="Strength training"><div class="card-content"><h3>STRENGTH TRAINING</h3><p>Build muscle, increase strength and improve your performance.</p><a href="#join">EXPLORE →</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=600" alt="Cardio"><div class="card-content"><h3>CARDIO TRAINING</h3><p>Improve endurance and cardiovascular fitness.</p><a href="#join">EXPLORE →</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600" alt="Personal training"><div class="card-content"><h3>PERSONAL TRAINING</h3><p>Get coaching and a workout routine built around your goals.</p><a href="#join">EXPLORE →</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600" alt="Yoga"><div class="card-content"><h3>YOGA & FLEXIBILITY</h3><p>Improve mobility, flexibility, balance and mindful movement.</p><a href="#join">EXPLORE →</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600" alt="Weight management"><div class="card-content"><h3>WEIGHT MANAGEMENT</h3><p>Build sustainable fitness habits with guided programs.</p><a href="#join">EXPLORE →</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07f?w=600" alt="Functional fitness"><div class="card-content"><h3>FUNCTIONAL FITNESS</h3><p>Improve coordination and everyday physical performance.</p><a href="#join">EXPLORE →</a></div></div>
+</div>
+</div>
+</section>
+
+<section id="trainers">
+<div class="container">
+<div class="section-head"><div class="tag">MEET THE TEAM</div><h2>EXPERT FITNESS TRAINERS</h2><p>Demo trainer profiles. Replace them with actual staff details.</p></div>
+<div class="trainers">
+<div class="trainer"><img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=600" alt="Trainer"><h3>RAHUL SHARMA</h3><p>STRENGTH COACH</p></div>
+<div class="trainer"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600" alt="Trainer"><h3>PRIYA VERMA</h3><p>FITNESS COACH</p></div>
+<div class="trainer"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600" alt="Trainer"><h3>AMIT KUMAR</h3><p>PERSONAL TRAINER</p></div>
+</div>
+</div>
+</section>
+
+<section class="dark-section" id="pricing">
+<div class="container">
+<div class="section-head"><div class="tag">MEMBERSHIP OPTIONS</div><h2>CHOOSE YOUR PLAN</h2><p>Demo membership prices. Confirm final rates with the gym.</p></div>
+<div class="plans">
+<div class="plan"><h3>MONTHLY</h3><h2>₹999 <small>/ month</small></h2><p>✓ Gym Access<br>✓ Cardio & Strength Area<br>✓ Basic Fitness Assessment<br>✓ Locker Facility</p><a href="#registration" class="btn">JOIN NOW</a></div>
+<div class="plan featured"><div class="tag">POPULAR PLAN</div><h3>QUARTERLY</h3><h2>₹2499 <small>/ 3 months</small></h2><p>✓ Gym Access<br>✓ Cardio & Strength Area<br>✓ Fitness Assessment<br>✓ Workout Guidance</p><a href="#registration" class="btn">JOIN NOW</a></div>
+<div class="plan"><h3>YEARLY</h3><h2>₹7999 <small>/ year</small></h2><p>✓ Gym Access<br>✓ Fitness Assessment<br>✓ Workout Guidance<br>✓ Progress Review</p><a href="#registration" class="btn">JOIN NOW</a></div>
+</div>
+</div>
+</section>
+
+<section id="bmi">
+<div class="container">
+<div class="section-head"><div class="tag">FITNESS TOOL</div><h2>BMI CALCULATOR</h2><p>Calculate your Body Mass Index.</p></div>
+<div class="bmi-box">
+<div class="bmi-grid">
+<div class="field"><label>WEIGHT (KG)</label><input type="number" id="weight" placeholder="Example: 70" min="1" max="500"></div>
+<div class="field"><label>HEIGHT (CM)</label><input type="number" id="height" placeholder="Example: 175" min="50" max="250"></div>
+</div>
+<button class="btn" onclick="calculateBMI()">CALCULATE BMI</button>
+<div class="bmi-result" id="bmiResult"><h3 id="bmiValue"></h3><p id="bmiCategory"></p><p style="font-size:11px;color:#aaa;margin-top:10px">BMI is a screening measure, not a medical diagnosis.</p></div>
+</div>
+</div>
+</section>
+
+<section class="dark-section" id="gallery">
+<div class="container">
+<div class="section-head"><div class="tag">OUR GALLERY</div><h2>INSIDE HERCULIS GYM</h2><p>Take a look at our fitness environment.</p></div>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500" alt="Gym">
+<img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500" alt="Training">
+<img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=500" alt="Gym workout">
+<img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500" alt="Fitness">
+<img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500" alt="Workout">
+<img src="https://images.unsplash.com/photo-1599058917212-d750089bc07f?w=500" alt="Exercise">
+</div>
+</div>
+</section>
+
+<section class="dark-section" id="reviews">
+<div class="container">
+<div class="section-head"><div class="tag">MEMBER STORIES</div><h2>WHAT MEMBERS SAY</h2><p>Sample demo testimonials.</p></div>
+<div class="review-grid">
+<div class="review"><div class="stars">★★★★★</div><p>"Great equipment and a motivating atmosphere. The trainers are very supportive."</p><h4>RAHUL S.</h4></div>
+<div class="review"><div class="stars">★★★★★</div><p>"A clean and energetic environment. I enjoy my daily workout here."</p><h4>PRIYA M.</h4></div>
+<div class="review"><div class="stars">★★★★★</div><p>"Good training guidance and a welcoming fitness community."</p><h4>AMIT K.</h4></div>
+</div>
+</div>
+</section>
+
+<section id="faq">
+<div class="container">
+<div class="section-head"><div class="tag">GOT QUESTIONS?</div><h2>FREQUENTLY ASKED QUESTIONS</h2></div>
+<div class="faq-list">
+<details><summary>What are the gym opening hours?</summary><p>Demo timing is Monday to Saturday, 5 AM to 10 PM. Confirm actual timings with the gym.</p></details>
+<details><summary>Can beginners join?</summary><p>Yes. Beginners can request guidance and a suitable starting workout plan.</p></details>
+<details><summary>Do you provide personal training?</summary><p>Contact the gym to confirm personal training availability.</p></details>
+<details><summary>How can I join the gym?</summary><p>Select a membership plan and submit your details through WhatsApp.</p></details>
+<details><summary>Do I need to book a trial session?</summary><p>Contact the gym to ask about trial sessions and availability.</p></details>
+</div>
+</div>
+</section>
+
+<section class="join" id="join">
+<div class="container">
+<div class="tag" style="color:#111">YOUR TRANSFORMATION STARTS HERE</div>
+<h2>READY TO GET STRONGER?</h2>
+<p>Take the first step. Register your interest today.</p>
+<a href="#registration" class="btn">JOIN HERCULIS GYM →</a>
+</div>
+</section>
+
+<section id="registration">
+<div class="container" style="max-width:700px">
+<div class="section-head"><div class="tag">MEMBER REGISTRATION</div><h2>JOIN OUR FITNESS FAMILY</h2><p>Fill in your details to send an enquiry.</p></div>
+<form class="bmi-box" id="joinForm">
+<div class="field"><label>FULL NAME</label><input id="memberName" required maxlength="70" placeholder="Enter your name"></div>
+<div class="field"><label>MOBILE NUMBER</label><input id="memberPhone" required type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10 digit mobile number"></div>
+<div class="field"><label>SELECT MEMBERSHIP</label>
+<select id="memberPlan" required>
+<option value="">Choose a plan</option>
+<option>Monthly - ₹999</option>
+<option>Quarterly - ₹2499</option>
+<option>Yearly - ₹7999</option>
+</select></div>
+<div class="field"><label>FITNESS GOAL</label>
+<select id="goal" required>
+<option value="">Choose your goal</option>
+<option>Muscle Building</option>
+<option>Weight Management</option>
+<option>General Fitness</option>
+<option>Strength Training</option>
+<option>Improve Endurance</option>
+</select></div>
+<button type="submit" class="btn" style="width:100%">SUBMIT REGISTRATION →</button>
+<p style="font-size:11px;color:#aaa;margin-top:12px">This sends an enquiry through WhatsApp and saves a copy in this browser. Membership is not activated automatically.</p>
+</form>
+</div>
+</section>
+
+<section class="dark-section" id="contact">
+<div class="container">
+<div class="section-head"><div class="tag">GET IN TOUCH</div><h2>VISIT HERCULIS GYM</h2></div>
+<div class="contact-grid">
+<div class="contact"><div class="icon">📍</div><h3>OUR LOCATION</h3><p>Main Market, Your City, India</p></div>
+<div class="contact"><div class="icon">📞</div><h3>CALL US</h3><p>+91 98765 43210</p></div>
+<div class="contact"><div class="icon">⏰</div><h3>OPENING HOURS</h3><p>Monday – Saturday<br>5 AM – 10 PM</p></div>
+</div>
+<div class="map"><iframe src="https://www.google.com/maps?q=Kashipur%20Uttarakhand&output=embed" loading="lazy" title="Gym location map"></iframe></div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div><a class="logo" href="#home">HERCULIS<span> GYM.</span></a><p>Build strength. Build confidence. Build your strongest self.</p></div>
+<div><h3>QUICK LINKS</h3><a href="#about">About</a><a href="#services">Services</a><a href="#pricing">Membership</a><a href="#bmi">BMI Calculator</a></div>
+<div><h3>CONTACT</h3><p>+91 98765 43210</p><p>Main Market, Your City</p><a href="#registration">Join Now</a></div>
+</div>
+<div class="copyright">© <span id="year"></span> HERCULIS GYM. All Rights Reserved. Demo by Shivay Growth Studio.</div>
+</div>
+</footer>
+
+<a class="whatsapp" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">◉</a>
+<button class="admin-fab" onclick="openAdminLogin()">⚙ ADMIN</button>
+<div class="toast" id="toast"></div>
+
+<!-- ADMIN LOGIN -->
+<div class="modal" id="loginModal">
+<div class="modal-box">
+<button class="close" onclick="closeLogin()">×</button>
+<h2>ADMIN LOGIN</h2>
+<div class="field"><label>ADMIN PIN</label><input id="adminPin" type="password" inputmode="numeric" placeholder="Enter demo PIN"></div>
+<button class="btn" style="width:100%" onclick="adminLogin()">LOGIN TO DASHBOARD</button>
+<p style="color:var(--muted);font-size:11px;margin-top:15px">Demo PIN: 1234. Change it in the JavaScript before publishing.</p>
+</div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="admin-panel" id="adminPanel">
+<div class="admin-header">
+<h2>HERCULIS ADMIN</h2>
+<div class="admin-actions">
+<button class="small-btn" onclick="exportCSV()">EXPORT CSV</button>
+<button class="small-btn" onclick="backupData()">BACKUP JSON</button>
+<button class="small-btn" onclick="document.getElementById('restoreFile').click()">RESTORE BACKUP</button>
+<input type="file" id="restoreFile" accept=".json,application/json" hidden onchange="restoreData(event)">
+<button class="small-btn delete-btn" onclick="adminLogout()">CLOSE DASHBOARD</button>
+</div>
+</div>
+<div class="admin-stats">
+<div class="admin-stat"><p>TOTAL ENQUIRIES</p><h3 id="totalMembers">0</h3></div>
+<div class="admin-stat"><p>MONTHLY PLAN</p><h3 id="monthlyMembers">0</h3></div>
+<div class="admin-stat"><p>YEARLY PLAN</p><h3 id="yearlyMembers">0</h3></div>
+</div>
+<h2 style="font-size:30px;margin:20px 0">MEMBER ENQUIRIES</h2>
+<div class="admin-table-wrap">
+<table>
+<thead><tr><th>DATE</th><th>NAME</th><th>PHONE</th><th>PLAN</th><th>GOAL</th><th>ACTION</th></tr></thead>
+<tbody id="memberRows"></tbody>
+</table>
+</div>
+<p id="emptyMembers" style="padding:20px;color:var(--muted)">No registrations yet.</p>
+<p style="font-size:11px;color:var(--muted);margin-top:20px">Local demo dashboard. Data is stored only in this browser. This PIN is not secure authentication for a public website.</p>
+</div>
+
+<script>
+// ================= CONFIGURATION =================
+// Replace with your gym's real WhatsApp number.
+// Use country code + number, without + or spaces.
+const GYM_WHATSAPP = "919876543210";
+
+// Demo admin PIN. Change before publishing.
+const ADMIN_PIN = "1234";
+
+const DB_KEY = "herculis_gym_members_v2";
+let currentLang = "en";
+
+function getMembers(){
+ try{
+  const data = JSON.parse(localStorage.getItem(DB_KEY) || "[]");
+  return Array.isArray(data) ? data : [];
+ }catch(e){return []}
+}
+function saveMembers(data){
+ localStorage.setItem(DB_KEY,JSON.stringify(data));
+}
+function showToast(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;
+ el.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.style.display="none",2800);
+}
+function toggleMenu(){
+ document.getElementById("navlinks").classList.toggle("active");
+}
+function closeMenu(){
+ document.getElementById("navlinks").classList.remove("active");
+}
+function toggleLanguage(){
+ currentLang=currentLang==="en"?"hi":"en";
+ document.documentElement.lang=currentLang;
+ document.querySelectorAll("[data-en][data-hi]").forEach(el=>{
+  el.textContent=el.dataset[currentLang];
+ });
+ document.getElementById("langBtn").textContent=currentLang==="en"?"हिंदी":"English";
+}
+function calculateBMI(){
+ const w=Number(document.getElementById("weight").value);
+ const h=Number(document.getElementById("height").value);
+ if(!w||!h||w<1||w>500||h<50||h>250){
+  showToast("Please enter valid height and weight.");
+  return;
+ }
+ const bmi=w/Math.pow(h/100,2);
+ let category;
+ if(bmi<18.5)category="Underweight";
+ else if(bmi<25)category="Normal range";
+ else if(bmi<30)category="Overweight";
+ else category="Obesity range";
+ document.getElementById("bmiValue").textContent="BMI: "+bmi.toFixed(1);
+ document.getElementById("bmiCategory").textContent=category;
+ document.getElementById("bmiResult").style.display="block";
+}
+
+// REGISTRATION
+document.getElementById("joinForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const name=document.getElementById("memberName").value.trim();
+ const phone=document.getElementById("memberPhone").value.trim();
+ const plan=document.getElementById("memberPlan").value;
+ const goal=document.getElementById("goal").value;
+
+ if(!/^[6-9]\d{9}$/.test(phone)){
+  showToast("Enter a valid 10-digit Indian mobile number.");
+  return;
+ }
+ const member={
+  id:Date.now().toString(),
+  name,phone,plan,goal,
+  date:new Date().toLocaleString("en-IN"),
+  status:"New"
+ };
+ const members=getMembers();
+ members.unshift(member);
+ saveMembers(members);
+
+ const message=
+`Hello Herculis Gym!
+
+I want to register for membership.
+
+Name: ${name}
+Mobile: ${phone}
+Plan: ${plan}
+Fitness Goal: ${goal}
+
+Please contact me with further details.`;
+
+ const url="https://wa.me/"+GYM_WHATSAPP+"?text="+encodeURIComponent(message);
+ showToast("Registration saved! Opening WhatsApp...");
+ window.open(url,"_blank");
+ this.reset();
+});
+
+// WHATSAPP BUTTON
+document.getElementById("waFloat").href=
+"https://wa.me/"+GYM_WHATSAPP+"?text="+encodeURIComponent("Hello Herculis Gym! I want to know about membership plans.");
+
+// ADMIN
+function openAdminLogin(){
+ document.getElementById("loginModal").classList.add("show");
+}
+function closeLogin(){
+ document.getElementById("loginModal").classList.remove("show");
+}
+function adminLogin(){
+ const pin=document.getElementById("adminPin").value;
+ if(pin!==ADMIN_PIN){
+  showToast("Incorrect admin PIN.");
+  return;
+ }
+ closeLogin();
+ document.getElementById("adminPin").value="";
+ document.getElementById("adminPanel").classList.add("show");
+ renderAdmin();
+}
+function adminLogout(){
+ document.getElementById("adminPanel").classList.remove("show");
+}
+function renderAdmin(){
+ const members=getMembers();
+ document.getElementById("totalMembers").textContent=members.length;
+ document.getElementById("monthlyMembers").textContent=members.filter(m=>m.plan.startsWith("Monthly")).length;
+ document.getElementById("yearlyMembers").textContent=members.filter(m=>m.plan.startsWith("Yearly")).length;
+
+ const rows=document.getElementById("memberRows");
+ rows.innerHTML="";
+ document.getElementById("emptyMembers").style.display=members.length?"none":"block";
+
+ members.forEach(member=>{
+  const tr=document.createElement("tr");
+  const values=[member.date,member.name,member.phone,member.plan,member.goal];
+  values.forEach(value=>{
+   const td=document.createElement("td");
+   td.textContent=value||"";
+   tr.appendChild(td);
+  });
+  const action=document.createElement("td");
+  const call=document.createElement("button");
+  call.className="small-btn";
+  call.textContent="CALL";
+  call.onclick=()=>window.location.href="tel:"+member.phone;
+  const del=document.createElement("button");
+  del.className="small-btn delete-btn";
+  del.textContent="DELETE";
+  del.onclick=()=>{
+   if(confirm("Delete this enquiry?")){
+    saveMembers(getMembers().filter(m=>m.id!==member.id));
+    renderAdmin();
+    showToast("Enquiry deleted.");
+   }
+  };
+  action.append(call,del);
+  tr.appendChild(action);
+  rows.appendChild(tr);
+ });
+}
+function exportCSV(){
+ const members=getMembers();
+ if(!members.length){showToast("No data to export.");return}
+ const headers=["Date","Name","Phone","Plan","Goal","Status"];
+ const rows=members.map(m=>[m.date,m.name,m.phone,m.plan,m.goal,m.status]);
+ const csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+ const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+ downloadBlob(blob,"herculis-members.csv");
+}
+function backupData(){
+ const blob=new Blob([JSON.stringify(getMembers(),null,2)],{type:"application/json"});
+ downloadBlob(blob,"herculis-backup.json");
+}
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function restoreData(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(!Array.isArray(data)||data.some(m=>!m||typeof m!=="object"||!m.id||!m.name||!m.phone)){
+    throw new Error("Invalid backup");
+   }
+   if(!confirm("Replace existing enquiries with this backup?"))return;
+   saveMembers(data);
+   renderAdmin();
+   showToast("Backup restored.");
+  }catch(e){showToast("Invalid backup file.");}
+  finally{event.target.value="";}
+ };
+ reader.readAsText(file);
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
+
