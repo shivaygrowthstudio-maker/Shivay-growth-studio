@@ -5,9 +5,11 @@ import {
   Check,
   Dumbbell,
   GraduationCap,
+  HeartPulse,
   ShoppingBag,
   Sparkles,
   Utensils,
+  Wrench,
 } from 'lucide-react';
 import {
   buildWhatsAppUrl,
@@ -37,6 +39,12 @@ function getWorkIcon(id: string) {
       return Building2;
     case 'fashion':
       return Sparkles;
+    case 'healthcare':
+      return HeartPulse;
+    case 'salon':
+      return Sparkles;
+    case 'homeservice':
+      return Wrench;
     case 'education':
     default:
       return GraduationCap;
@@ -57,16 +65,16 @@ export function AgencySections({ language, onSelectPlan }: AgencySectionsProps) 
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
             {/* 3D Team Studio Visual Panel */}
-            <div className="lg:col-span-5">
-              <Tilt3D maxTilt={4} className="h-full">
-                <div className="relative flex h-full min-h-[380px] flex-col justify-end overflow-hidden rounded-2xl border border-[#d9c39b] shadow-[0_20px_50px_rgba(53,16,15,0.12)] dark:border-white/15 dark:shadow-[0_24px_60px_rgba(2,6,23,0.6)]">
+            <div className="stage-perspective-3d lg:col-span-5">
+              <Tilt3D maxTilt={7} scale={1.03} liftZ={20} className="h-full">
+                <div className="demo-card-3d-rim preserve-3d relative flex h-full min-h-[380px] flex-col justify-end overflow-hidden rounded-2xl border border-[#d9c39b] dark:border-white/15">
                   {!aboutImgError ? (
                     <img
                       src={STUDIO_IMAGES.aboutTeam}
                       alt="Shivay Growth Studio Indian marketing and design team collaborating in Kashipur"
                       referrerPolicy="no-referrer"
                       onError={() => setAboutImgError(true)}
-                      className="absolute inset-0 h-full w-full object-cover"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                     />
                   ) : (
                     <div
@@ -85,7 +93,7 @@ export function AgencySections({ language, onSelectPlan }: AgencySectionsProps) 
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/15"
                   />
 
-                  <div className="relative z-10 p-6 sm:p-7 text-white">
+                  <div className="card-depth-z-md relative z-10 p-6 sm:p-7 text-white">
                     <p className="text-xs font-semibold tracking-wider text-[#f5dfb1] dark:text-sky-300">
                       Kashipur Growth Blueprint
                     </p>
@@ -288,16 +296,16 @@ export function AgencySections({ language, onSelectPlan }: AgencySectionsProps) 
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="stage-perspective-3d mt-10 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {WORK_SHOWCASE.map((work) => {
               const Icon = getWorkIcon(work.id);
               const showPhoto = Boolean(work.imageSrc) && !failedWorkIds[work.id];
 
               return (
-                <Tilt3D key={work.id} maxTilt={4} className="h-full">
-                  <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#e6d8bd] bg-white shadow-sm transition-shadow duration-200 hover:border-[#c9a45c] hover:shadow-[0_18px_40px_rgba(53,16,15,0.12)] dark:border-white/10 dark:bg-[#0d1426] dark:hover:border-blue-500/40 dark:hover:shadow-[0_18px_44px_rgba(37,99,235,0.18)]">
-                    {/* Work Visual Header: Indian Photography or Rich Gradient Banner */}
-                    <div className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden border-b border-[#e6d8bd] dark:border-white/10">
+                <Tilt3D key={work.id} maxTilt={8} scale={1.03} liftZ={20} className="h-full">
+                  <article className="demo-card-3d-rim preserve-3d group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#e6d8bd] bg-white transition-colors duration-200 hover:border-[#c9a45c] dark:border-white/10 dark:bg-[#0d1426] dark:hover:border-blue-500/40">
+                    {/* Work Visual Header: Indian Photography with 3D Z-Depth */}
+                    <div className="preserve-3d relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden border-b border-[#e6d8bd] dark:border-white/10">
                       {showPhoto ? (
                         <img
                           src={work.imageSrc}
@@ -306,7 +314,7 @@ export function AgencySections({ language, onSelectPlan }: AgencySectionsProps) 
                           onError={() =>
                             setFailedWorkIds((prev) => ({ ...prev, [work.id]: true }))
                           }
-                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                         />
                       ) : (
                         <>
@@ -329,26 +337,26 @@ export function AgencySections({ language, onSelectPlan }: AgencySectionsProps) 
 
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/15"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/15"
                       />
 
-                      <div className="relative z-10 flex items-center justify-between p-4">
-                        <span className="text-xs font-semibold tracking-wider text-[#f5dfb1]">
+                      <div className="preserve-3d relative z-10 flex items-center justify-between p-4">
+                        <span className="card-depth-z-sm text-xs font-semibold tracking-wider text-[#f5dfb1]">
                           {work.sector}
                         </span>
-                        <div className="grid h-9 w-9 place-items-center rounded-lg border border-white/25 bg-black/45 text-white backdrop-blur-sm">
+                        <div className="card-depth-z-lg grid h-9 w-9 place-items-center rounded-lg border border-white/30 bg-black/55 text-white shadow-xl">
                           <Icon className="h-4 w-4" aria-hidden="true" />
                         </div>
                       </div>
 
-                      <div className="relative z-10 p-4 text-white">
+                      <div className="card-depth-z-md relative z-10 p-4 text-white">
                         <p className="font-display text-lg font-bold text-white">
                           {work.title}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex-1 p-5">
+                    <div className="card-depth-z-sm flex-1 p-5">
                       <p className="text-sm leading-relaxed text-[#473933] dark:text-slate-300">
                         {work.desc}
                       </p>

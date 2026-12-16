@@ -1,4 +1,4 @@
-import { FormEvent, useMemo, useState } from 'react';
+import { ChangeEvent, FormEvent, useMemo, useState } from 'react';
 import {
   Calendar,
   Check,
@@ -6,6 +6,7 @@ import {
   Droplets,
   Fan,
   Hammer,
+  ImagePlus,
   MapPin,
   Phone,
   Plus,
@@ -15,8 +16,10 @@ import {
   Sparkles,
   Trash2,
   Wrench,
+  X,
   Zap,
 } from 'lucide-react';
+import { STUDIO_IMAGES } from '../data/demos';
 
 interface HomeServiceDemoSiteProps {
   onSubmitToBot: (formattedMessage: string, customerName: string, summary: string) => void;
@@ -37,6 +40,7 @@ interface HomeServiceItem {
   price: number;
   duration: string;
   warranty: string;
+  imageSrc: string;
   includes: string[];
   accent: string;
 }
@@ -49,6 +53,7 @@ const HOME_SERVICES: HomeServiceItem[] = [
     price: 499,
     duration: '45 mins',
     warranty: '30-Day Cooling Warranty',
+    imageSrc: STUDIO_IMAGES.homeServiceAc,
     includes: ['Filter & Coil Foam Wash', 'Drain Pipe Unclogging', 'Gas Pressure Check'],
     accent: '#0284c7',
   },
@@ -59,6 +64,7 @@ const HOME_SERVICES: HomeServiceItem[] = [
     price: 399,
     duration: '40 mins',
     warranty: '30-Day Service Guarantee',
+    imageSrc: STUDIO_IMAGES.homeServiceRepair,
     includes: ['Membrane & Candle Cleaning', 'TDS Meter Testing', 'Leakage Seal Check'],
     accent: '#0d9488',
   },
@@ -69,6 +75,7 @@ const HOME_SERVICES: HomeServiceItem[] = [
     price: 249,
     duration: '30–60 mins',
     warranty: '30-Day Parts & Work Warranty',
+    imageSrc: STUDIO_IMAGES.homeServiceRepair,
     includes: ['Fault Diagnosis & Load Check', 'MCB / Regulator Replacement', 'Earthing Safety Check'],
     accent: '#d97706',
   },
@@ -79,6 +86,7 @@ const HOME_SERVICES: HomeServiceItem[] = [
     price: 299,
     duration: '45 mins',
     warranty: 'Zero Hidden Charges',
+    imageSrc: STUDIO_IMAGES.homeServiceAc,
     includes: ['Wall Drilling & Mounting', 'Wiring & Capacitor Check', 'Safety Testing'],
     accent: '#ea580c',
   },
@@ -89,6 +97,7 @@ const HOME_SERVICES: HomeServiceItem[] = [
     price: 249,
     duration: '45 mins',
     warranty: '30-Day Leak Warranty',
+    imageSrc: STUDIO_IMAGES.homeServiceRepair,
     includes: ['Washer & Cartridge Fix', 'Pipe Joint Sealing', 'Water Pressure Inspection'],
     accent: '#2563eb',
   },
@@ -99,6 +108,7 @@ const HOME_SERVICES: HomeServiceItem[] = [
     price: 349,
     duration: '45 mins',
     warranty: 'Clean Work Guarantee',
+    imageSrc: STUDIO_IMAGES.homeServiceRepair,
     includes: ['Mechanical Spiral Cleaning', 'Trap & Bend Flush', 'Odour Check'],
     accent: '#1d4ed8',
   },
@@ -109,6 +119,7 @@ const HOME_SERVICES: HomeServiceItem[] = [
     price: 699,
     duration: '75 mins',
     warranty: 'Fabric-Safe Herbal Foam',
+    imageSrc: STUDIO_IMAGES.homeServiceCleaning,
     includes: ['Dry Vacuum Dust Extraction', 'Stain & Odour Removal', '5-Seater Sofa Included'],
     accent: '#059669',
   },
@@ -119,6 +130,7 @@ const HOME_SERVICES: HomeServiceItem[] = [
     price: 899,
     duration: '90 mins',
     warranty: '2 Trained Cleaners',
+    imageSrc: STUDIO_IMAGES.homeServiceCleaning,
     includes: ['Hard-Water Stain & Tile Scrub', 'Exhaust & Chimney Exterior', 'Sanitization Finish'],
     accent: '#16a34a',
   },
@@ -129,6 +141,7 @@ const HOME_SERVICES: HomeServiceItem[] = [
     price: 349,
     duration: '50 mins',
     warranty: '30-Day Fitting Warranty',
+    imageSrc: STUDIO_IMAGES.homeServiceRepair,
     includes: ['Drawer Slider Alignment', 'Aldrop / Mortise Lock Fit', 'Door Planing'],
     accent: '#9333ea',
   },
@@ -172,17 +185,34 @@ export function HomeServiceDemoSite({ onSubmitToBot }: HomeServiceDemoSiteProps)
   const [activeCategory, setActiveCategory] = useState<ServiceCategory>('All');
   const [query, setQuery] = useState('');
   const [selectedIds, setSelectedIds] = useState<string[]>(['hs-ac-jet']);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
   const [locality, setLocality] = useState(LOCALITIES[0]);
   const [addressDetail, setAddressDetail] = useState('');
   const [visitDate, setVisitDate] = useState('');
   const [timeSlot, setTimeSlot] = useState(TIME_SLOTS[0]);
+  const [issuePhotoPreview, setIssuePhotoPreview] = useState('');
+  const [issuePhotoName, setIssuePhotoName] = useState('');
   const [toast, setToast] = useState('');
 
   function notify(message: string) {
     setToast(message);
     window.setTimeout(() => setToast((prev) => (prev === message ? '' : prev)), 2500);
+  }
+
+  function handleIssuePhotoUpload(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setIssuePhotoPreview(reader.result);
+        setIssuePhotoName(file.name);
+        notify(`Issue photo "${file.name}" attached`);
+      }
+    };
+    reader.readAsDataURL(file);
   }
 
   const filteredServices = useMemo(() => {
@@ -243,6 +273,7 @@ export function HomeServiceDemoSite({ onSubmitToBot }: HomeServiceDemoSiteProps)
       `• Time Slot: ${timeSlot}\n\n` +
       `*Selected Services:*\n${serviceLines}\n` +
       (expressFee > 0 ? `• Express 60-Min Visit: ₹${expressFee}\n` : '') +
+      (issuePhotoName ? `• Issue Photo Attached: ${issuePhotoName}\n` : '') +
       `*Estimated Total: ₹${totalAmount}*\n` +
       `_(Inspection fee ₹0 when service is availed)_`;
 
@@ -338,71 +369,91 @@ export function HomeServiceDemoSite({ onSubmitToBot }: HomeServiceDemoSiteProps)
             {filteredServices.map((svc) => {
               const Icon = getCategoryIcon(svc.category);
               const isAdded = selectedIds.includes(svc.id);
+              const imgFailed = failedImages[svc.id];
 
               return (
                 <article
                   key={svc.id}
-                  className={`flex flex-col justify-between rounded-2xl border bg-white p-4 transition ${
+                  className={`flex flex-col justify-between overflow-hidden rounded-2xl border bg-white transition ${
                     isAdded
                       ? 'border-teal-600 ring-2 ring-teal-500/25'
                       : 'border-slate-200 hover:border-slate-300'
                   }`}
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-2">
+                    {/* Real Photographic Service Visual Header */}
+                    <div className="relative flex h-28 flex-col justify-between overflow-hidden p-3 text-white">
+                      {!imgFailed ? (
+                        <img
+                          src={svc.imageSrc}
+                          alt={svc.name}
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedImages((prev) => ({ ...prev, [svc.id]: true }))
+                          }
+                          className="absolute inset-0 h-full w-full object-cover"
+                        />
+                      ) : (
                         <div
-                          className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-white"
+                          aria-hidden="true"
+                          className="absolute inset-0"
                           style={{ backgroundColor: svc.accent }}
-                        >
-                          <Icon className="h-4 w-4" aria-hidden="true" />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-[11px] font-semibold text-slate-500">
-                            {svc.category} · {svc.duration}
-                          </p>
-                          <h3 className="text-xs font-extrabold leading-snug text-[#0f172a]">
-                            {svc.name}
-                          </h3>
-                        </div>
+                        />
+                      )}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/20"
+                      />
+                      <div className="relative z-10 flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1 rounded bg-black/55 px-2 py-0.5 text-[10px] font-bold">
+                          <Icon className="h-3 w-3 text-amber-300" aria-hidden="true" />
+                          {svc.category}
+                        </span>
+                        <span className="rounded bg-amber-400 px-2 py-0.5 text-xs font-black text-[#0f172a] tabular-nums">
+                          ₹{svc.price}
+                        </span>
                       </div>
-                      <span className="shrink-0 text-sm font-black text-teal-700 tabular-nums">
-                        ₹{svc.price}
-                      </span>
+                      <p className="relative z-10 text-[11px] font-semibold text-teal-100">
+                        {svc.duration} · {svc.warranty}
+                      </p>
                     </div>
 
-                    <p className="mt-2.5 text-[11px] font-semibold text-amber-700">
-                      {svc.warranty}
-                    </p>
+                    <div className="p-3.5">
+                      <h3 className="text-xs font-extrabold leading-snug text-[#0f172a]">
+                        {svc.name}
+                      </h3>
 
-                    <ul className="mt-2 space-y-1 text-[11px] text-slate-600">
-                      {svc.includes.map((line) => (
-                        <li key={line}>• {line}</li>
-                      ))}
-                    </ul>
+                      <ul className="mt-2 space-y-1 text-[11px] text-slate-600">
+                        {svc.includes.map((line) => (
+                          <li key={line}>• {line}</li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => toggleService(svc)}
-                    className={`mt-3.5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition ${
-                      isAdded
-                        ? 'bg-teal-700 text-white hover:bg-teal-800'
-                        : 'border border-slate-300 bg-slate-50 text-[#0f172a] hover:bg-slate-100'
-                    }`}
-                  >
-                    {isAdded ? (
-                      <>
-                        <Check className="h-3.5 w-3.5" />
-                        <span>Selected (Click to Remove)</span>
-                      </>
-                    ) : (
-                      <>
-                        <Plus className="h-3.5 w-3.5" />
-                        <span>Add Service · ₹{svc.price}</span>
-                      </>
-                    )}
-                  </button>
+                  <div className="px-3.5 pb-3.5">
+                    <button
+                      type="button"
+                      onClick={() => toggleService(svc)}
+                      className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition ${
+                        isAdded
+                          ? 'bg-teal-700 text-white hover:bg-teal-800'
+                          : 'border border-slate-300 bg-slate-50 text-[#0f172a] hover:bg-slate-100'
+                      }`}
+                    >
+                      {isAdded ? (
+                        <>
+                          <Check className="h-3.5 w-3.5" />
+                          <span>Selected (Click to Remove)</span>
+                        </>
+                      ) : (
+                        <>
+                          <Plus className="h-3.5 w-3.5" />
+                          <span>Add Service · ₹{svc.price}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </article>
               );
             })}
@@ -467,7 +518,7 @@ export function HomeServiceDemoSite({ onSubmitToBot }: HomeServiceDemoSiteProps)
             )}
           </div>
 
-          {/* Slot & Address Booking Form */}
+          {/* Slot & Address Booking Form + Real Issue Photo Upload */}
           <div className="rounded-2xl border border-slate-200 bg-white p-4">
             <div className="mb-3 flex items-center gap-2">
               <Calendar className="h-4 w-4 text-teal-700" />
@@ -534,6 +585,48 @@ export function HomeServiceDemoSite({ onSubmitToBot }: HomeServiceDemoSiteProps)
                     ))}
                   </select>
                 </div>
+              </div>
+
+              {/* Real Issue / Appliance Photo Upload */}
+              <div className="rounded-xl border border-dashed border-teal-300 bg-teal-50/50 p-2.5">
+                <label className="flex cursor-pointer items-center justify-between gap-2 text-[11px] font-semibold text-slate-700">
+                  <span className="inline-flex items-center gap-1.5">
+                    <ImagePlus className="h-4 w-4 text-teal-700" />
+                    <span>Upload Appliance / Problem Photo (Optional)</span>
+                  </span>
+                  <span className="rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-teal-800 shadow-xs">
+                    Upload
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleIssuePhotoUpload}
+                    className="hidden"
+                  />
+                </label>
+                {issuePhotoPreview && (
+                  <div className="mt-2 flex items-center gap-2 rounded-lg bg-white p-1.5">
+                    <img
+                      src={issuePhotoPreview}
+                      alt={issuePhotoName}
+                      className="h-10 w-14 rounded object-cover"
+                    />
+                    <span className="min-w-0 flex-1 truncate text-[11px] text-slate-600">
+                      {issuePhotoName}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIssuePhotoPreview('');
+                        setIssuePhotoName('');
+                      }}
+                      aria-label="Remove issue photo"
+                      className="rounded p-1 text-slate-400 hover:text-rose-600"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                )}
               </div>
 
               <button

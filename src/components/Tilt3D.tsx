@@ -7,17 +7,20 @@ interface Tilt3DProps {
   scale?: number;
   perspective?: number;
   glare?: boolean;
+  liftZ?: number;
 }
 
 export function Tilt3D({
   children,
   className = '',
-  maxTilt = 6,
-  scale = 1.02,
-  perspective = 1000,
+  maxTilt = 8,
+  scale = 1.03,
+  perspective = 1100,
   glare = true,
+  liftZ = 18,
 }: Tilt3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [hovered, setHovered] = useState(false);
   const [transform, setTransform] = useState(
     `perspective(${perspective}px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0) scale3d(1, 1, 1)`
   );
@@ -42,13 +45,14 @@ export function Tilt3D({
     const rotateY = (px - 0.5) * (maxTilt * 2);
     const rotateX = (0.5 - py) * (maxTilt * 2);
 
+    setHovered(true);
     setTransform(
-      `perspective(${perspective}px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translate3d(0, -4px, 12px) scale3d(${scale}, ${scale}, ${scale})`
+      `perspective(${perspective}px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translate3d(0, -6px, ${liftZ}px) scale3d(${scale}, ${scale}, ${scale})`
     );
 
     if (glare) {
       setGlareStyle({
-        opacity: 0.18,
+        opacity: 0.24,
         x: px * 100,
         y: py * 100,
       });
@@ -56,6 +60,7 @@ export function Tilt3D({
   }
 
   function handleMouseLeave() {
+    setHovered(false);
     setTransform(
       `perspective(${perspective}px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0) scale3d(1, 1, 1)`
     );
@@ -71,10 +76,12 @@ export function Tilt3D({
       onMouseLeave={handleMouseLeave}
       style={{
         transform,
-        transition: 'transform 220ms cubic-bezier(0.16, 1, 0.3, 1)',
+        transition: hovered
+          ? 'transform 120ms cubic-bezier(0.16, 1, 0.3, 1)'
+          : 'transform 320ms cubic-bezier(0.16, 1, 0.3, 1)',
         transformStyle: 'preserve-3d',
       }}
-      className={`relative ${className}`}
+      className={`relative will-change-transform ${className}`}
     >
       {children}
 
@@ -84,8 +91,9 @@ export function Tilt3D({
           className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
           style={{
             opacity: glareStyle.opacity,
-            background: `radial-gradient(circle 280px at ${glareStyle.x}% ${glareStyle.y}%, rgba(255, 255, 255, 0.45), transparent 70%)`,
+            background: `radial-gradient(circle 320px at ${glareStyle.x}% ${glareStyle.y}%, rgba(255, 255, 255, 0.42), transparent 68%)`,
             mixBlendMode: 'overlay',
+            transform: 'translateZ(26px)',
           }}
         />
       )}

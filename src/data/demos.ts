@@ -1,3 +1,22 @@
+import heroAgencyImg from '../assets/images/indian_hero_agency_1797163425304.jpg';
+import aboutTeamImg from '../assets/images/indian_about_team_1797163423803.jpg';
+import restaurantImg from '../assets/images/indian_work_restaurant_1797163425050.jpg';
+import boutiqueImg from '../assets/images/indian_work_boutique_1797163425432.jpg';
+import retailImg from '../assets/images/indian_work_retail_1797163425665.jpg';
+import coachingImg from '../assets/images/indian_work_coaching_1797163426844.jpg';
+import realestateVillaImg from '../assets/images/indian_realestate_villa_1797428363033.jpg';
+import realestatePlotImg from '../assets/images/indian_realestate_plot_1797428366782.jpg';
+import realestateCommercialImg from '../assets/images/indian_realestate_commercial_1797428367120.jpg';
+import homeServiceAcImg from '../assets/images/indian_homeservice_ac_1797428366790.jpg';
+import homeServiceRepairImg from '../assets/images/indian_homeservice_electric_plumb_1797428367500.jpg';
+import homeServiceCleaningImg from '../assets/images/indian_homeservice_cleaning_1797428367806.jpg';
+import fitnessImg from '../assets/images/indian_work_fitness_1797428625409.jpg';
+import healthcareImg from '../assets/images/indian_work_healthcare_1797428625105.jpg';
+import salonImg from '../assets/images/indian_work_salon_1797428624211.jpg';
+import mobileImg from '../assets/images/indian_work_mobile_1797428626110.jpg';
+import bakeryImg from '../assets/images/indian_work_bakery_1797428625281.jpg';
+import automationImg from '../assets/images/indian_work_automation_1797428626585.jpg';
+
 export type Language = 'hi' | 'en';
 export type DemoCategory =
   | 'food'
@@ -38,7 +57,6 @@ export interface BusinessDemo {
   sampleItems: DemoSampleItem[];
   whatsappAutoReply: string;
   microSite?:
-    | 'weekendkitchen'
     | 'prakash'
     | 'xyzbasket'
     | 'vegetablehub'
@@ -125,14 +143,26 @@ export interface CaseHighlight {
   detail: string;
 }
 
-// Generated Indian-style visual assets
+// Bundled Indian-style visual assets (inlined cleanly into single-file build)
 export const STUDIO_IMAGES = {
-  heroAgency: '/src/assets/images/indian_hero_agency_1797163425304.jpg',
-  aboutTeam: '/src/assets/images/indian_about_team_1797163423803.jpg',
-  restaurant: '/src/assets/images/indian_work_restaurant_1797163425050.jpg',
-  boutique: '/src/assets/images/indian_work_boutique_1797163425432.jpg',
-  retail: '/src/assets/images/indian_work_retail_1797163425665.jpg',
-  coaching: '/src/assets/images/indian_work_coaching_1797163426844.jpg',
+  heroAgency: heroAgencyImg,
+  aboutTeam: aboutTeamImg,
+  restaurant: restaurantImg,
+  boutique: boutiqueImg,
+  retail: retailImg,
+  coaching: coachingImg,
+  realestateVilla: realestateVillaImg,
+  realestatePlot: realestatePlotImg,
+  realestateCommercial: realestateCommercialImg,
+  homeServiceAc: homeServiceAcImg,
+  homeServiceRepair: homeServiceRepairImg,
+  homeServiceCleaning: homeServiceCleaningImg,
+  fitness: fitnessImg,
+  healthcare: healthcareImg,
+  salon: salonImg,
+  mobile: mobileImg,
+  bakery: bakeryImg,
+  automation: automationImg,
 } as const;
 
 // Configure studio contact details here
@@ -176,32 +206,6 @@ export const CATEGORY_LABELS: Record<'all' | DemoCategory, string> = {
 };
 
 export const BUSINESS_DEMOS: BusinessDemo[] = [
-  {
-    id: 1,
-    category: 'food',
-    categoryLabel: 'Food · Tiffin · Grocery',
-    name: 'Weekend Kitchen',
-    business: 'Weekend Kitchen',
-    location: 'Kashipur, Uttarakhand',
-    tagline: 'हर दिन का खाना, वीकेंड का खास स्वाद · Food, Tiffin & Grocery Store',
-    desc: 'Food, Tiffin और Grocery टैब्स, 18 आइटम्स, सब-कैटेगरी फ़िल्टर, डिलीवरी/पिकअप चेकआउट, Demo Admin सेटिंग्स और WhatsApp ऑर्डर।',
-    features: ['Food · Tiffin · Grocery', 'Admin Settings', 'WhatsApp Checkout'],
-    accentColor: '#f28b35',
-    brandTheme: {
-      headerBg: '#173b2b',
-      buttonBg: '#f28b35',
-      accentText: '#ffd49b',
-    },
-    imageSrc: STUDIO_IMAGES.restaurant,
-    heroActionLabel: 'Order Weekend Menu',
-    microSite: 'weekendkitchen',
-    sampleItems: [
-      { title: 'घर वाली वेज थाली (दाल, सब्ज़ी, रोटी, चावल)', subtitle: 'Food · मेन कोर्स', priceOrMeta: '₹160' },
-      { title: 'वीकेंड फैमिली कॉम्बो (Serves 4)', subtitle: 'Food · वीकेंड स्पेशल', priceOrMeta: '₹499' },
-      { title: 'मंथली वेज टिफ़िन व ग्रोसरी पैक', subtitle: 'Tiffin & Grocery Combo', priceOrMeta: '₹90 – ₹599' },
-    ],
-    whatsappAutoReply: 'नमस्ते Weekend Kitchen में आपका स्वागत है! आज का Food मेन्यू, Tiffin प्लान या Grocery आइटम्स चुनकर सीधे ऑर्डर भेजें।',
-  },
   {
     id: 2,
     category: 'food',
@@ -607,7 +611,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#128c7e',
       accentText: '#25d366',
     },
-    imageSrc: STUDIO_IMAGES.retail,
+    imageSrc: STUDIO_IMAGES.automation,
     heroActionLabel: 'Open CRM Dashboard',
     microSite: 'vyaparwa',
     sampleItems: [
@@ -633,7 +637,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#087e8b',
       accentText: '#ff9f68',
     },
-    imageSrc: STUDIO_IMAGES.restaurant,
+    imageSrc: STUDIO_IMAGES.healthcare,
     heroActionLabel: 'Book Dental Visit',
     microSite: 'smilecare',
     sampleItems: [
@@ -659,7 +663,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#7c3aed',
       accentText: '#ede9fe',
     },
-    imageSrc: STUDIO_IMAGES.restaurant,
+    imageSrc: STUDIO_IMAGES.bakery,
     heroActionLabel: 'Book Party Order',
     microSite: 'partypilot',
     sampleItems: [
@@ -685,7 +689,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#C83E59',
       accentText: '#E5B25D',
     },
-    imageSrc: STUDIO_IMAGES.restaurant,
+    imageSrc: STUDIO_IMAGES.bakery,
     heroActionLabel: 'Open SaaS Suite',
     microSite: 'devidassbakery',
     sampleItems: [
@@ -711,7 +715,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#c98626',
       accentText: '#fef3c7',
     },
-    imageSrc: STUDIO_IMAGES.restaurant,
+    imageSrc: STUDIO_IMAGES.bakery,
     heroActionLabel: 'Launch AI Alert Agent',
     microSite: 'bakeryagent',
     sampleItems: [
@@ -737,7 +741,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#ff6b00',
       accentText: '#ff6b00',
     },
-    imageSrc: STUDIO_IMAGES.retail,
+    imageSrc: STUDIO_IMAGES.fitness,
     heroActionLabel: 'Join Herculis Gym',
     microSite: 'herculis',
     sampleItems: [
@@ -763,7 +767,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#d7a65b',
       accentText: '#fff8ed',
     },
-    imageSrc: STUDIO_IMAGES.restaurant,
+    imageSrc: STUDIO_IMAGES.bakery,
     heroActionLabel: 'Shop Bakery Store',
     microSite: 'devidassstore',
     sampleItems: [
@@ -789,7 +793,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#2563eb',
       accentText: '#94bfff',
     },
-    imageSrc: STUDIO_IMAGES.restaurant,
+    imageSrc: STUDIO_IMAGES.healthcare,
     heroActionLabel: 'Open Hospital ERP',
     microSite: 'primehospital',
     sampleItems: [
@@ -815,7 +819,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#e68eb9',
       accentText: '#e5bd7c',
     },
-    imageSrc: STUDIO_IMAGES.boutique,
+    imageSrc: STUDIO_IMAGES.salon,
     heroActionLabel: 'Book Salon Visit',
     microSite: 'glamourstudio',
     sampleItems: [
@@ -841,7 +845,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#FF6D00',
       accentText: '#ffd2ad',
     },
-    imageSrc: STUDIO_IMAGES.restaurant,
+    imageSrc: STUDIO_IMAGES.bakery,
     heroActionLabel: 'Chat with Bakery Bot',
     microSite: 'devidassbot',
     sampleItems: [
@@ -867,7 +871,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#2563eb',
       accentText: '#93c5fd',
     },
-    imageSrc: STUDIO_IMAGES.retail,
+    imageSrc: STUDIO_IMAGES.automation,
     heroActionLabel: 'Open Family Vault',
     microSite: 'parivarvault',
     sampleItems: [
@@ -893,7 +897,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#B83358',
       accentText: '#F5ECE2',
     },
-    imageSrc: STUDIO_IMAGES.restaurant,
+    imageSrc: STUDIO_IMAGES.bakery,
     heroActionLabel: 'Open CrumbFlow SaaS',
     microSite: 'crumbflow',
     sampleItems: [
@@ -945,7 +949,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#7c5cff',
       accentText: '#ff7eb3',
     },
-    imageSrc: STUDIO_IMAGES.retail,
+    imageSrc: STUDIO_IMAGES.automation,
     heroActionLabel: 'Design Business Card',
     microSite: 'cardmaker',
     sampleItems: [
@@ -971,7 +975,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#24aeb1',
       accentText: '#67e8f9',
     },
-    imageSrc: STUDIO_IMAGES.retail,
+    imageSrc: STUDIO_IMAGES.healthcare,
     heroActionLabel: 'Open Pharmacy Demo',
     microSite: 'madaanmedicose',
     sampleItems: [
@@ -997,7 +1001,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#fb641b',
       accentText: '#ffe500',
     },
-    imageSrc: STUDIO_IMAGES.retail,
+    imageSrc: STUDIO_IMAGES.mobile,
     heroActionLabel: 'Shop 5G Mobiles',
     microSite: 'newmanishmobile',
     sampleItems: [
@@ -1023,7 +1027,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#f59e0b',
       accentText: '#fde68a',
     },
-    imageSrc: STUDIO_IMAGES.retail,
+    imageSrc: STUDIO_IMAGES.realestateVilla,
     heroActionLabel: 'Explore Properties',
     microSite: 'realestate',
     sampleItems: [
@@ -1049,7 +1053,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#0f766e',
       accentText: '#fbbf24',
     },
-    imageSrc: STUDIO_IMAGES.retail,
+    imageSrc: STUDIO_IMAGES.homeServiceAc,
     heroActionLabel: 'Book Home Technician',
     microSite: 'homeservice',
     sampleItems: [
@@ -1233,6 +1237,7 @@ export const WORK_SHOWCASE: WorkShowcaseItem[] = [
     title: 'Local Gym & Studio',
     desc: 'Meta ads campaign structured for monthly membership leads and trial passes.',
     metric: 'Lead generation funnel',
+    imageSrc: STUDIO_IMAGES.fitness,
     accentGradient: 'linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #0284c7 100%)',
   },
   {
@@ -1250,6 +1255,7 @@ export const WORK_SHOWCASE: WorkShowcaseItem[] = [
     title: 'Property Listings',
     desc: 'High-intent landing page + Google Ads for local property site visits.',
     metric: 'Verified buyer leads',
+    imageSrc: STUDIO_IMAGES.realestateVilla,
     accentGradient: 'linear-gradient(135deg, #35100f 0%, #7c2d12 55%, #a16207 100%)',
   },
   {
@@ -1269,6 +1275,33 @@ export const WORK_SHOWCASE: WorkShowcaseItem[] = [
     metric: 'Batch demo bookings',
     imageSrc: STUDIO_IMAGES.coaching,
     accentGradient: 'linear-gradient(135deg, #10234d 0%, #174b91 55%, #ff7900 100%)',
+  },
+  {
+    id: 'healthcare',
+    sector: 'Healthcare',
+    title: 'Clinic, Hospital & Pharmacy',
+    desc: 'Appointment scheduling, prescription refill alerts and Google Maps local visibility.',
+    metric: 'OPD & refill bookings',
+    imageSrc: STUDIO_IMAGES.healthcare,
+    accentGradient: 'linear-gradient(135deg, #0f172a 0%, #0e7490 55%, #14b8a6 100%)',
+  },
+  {
+    id: 'salon',
+    sector: 'Salon & Spa',
+    title: 'GLAMOUR STUDIO · Unisex Salon',
+    desc: 'Luxury service menu, bridal packages and automated WhatsApp slot booking.',
+    metric: 'Weekend slot conversions',
+    imageSrc: STUDIO_IMAGES.salon,
+    accentGradient: 'linear-gradient(135deg, #17111d 0%, #9d174d 55%, #d97706 100%)',
+  },
+  {
+    id: 'homeservice',
+    sector: 'Home Services',
+    title: 'AC, Electrician & Cleaning Desk',
+    desc: 'Fixed-rate technician portal with 60-minute express arrival booking on WhatsApp.',
+    metric: 'Same-day home visits',
+    imageSrc: STUDIO_IMAGES.homeServiceAc,
+    accentGradient: 'linear-gradient(135deg, #0f172a 0%, #0f766e 55%, #f59e0b 100%)',
   },
 ];
 
@@ -1318,7 +1351,7 @@ export const CLIENT_PITCH_GUIDES: PitchGuideItem[] = [
       '“सर, Zomato/Swiggy को 25–30% कमीशन देने के बजाय आपकी अपनी डिजिटल मेन्यू वेबसाइट और WhatsApp ऑर्डरिंग सिस्टम होगा। कस्टमर लिंक खोलकर सीधे अपना केक, थाली या राशन लिस्ट चुनेंगे और पूरा ऑर्डर आपके WhatsApp पर 0% कमीशन के साथ आएगा।”',
     pitchEnglish:
       'Instead of paying 25–30% marketplace commission on every order, your customers browse your own digital menu and send confirmed orders straight to your WhatsApp with zero commission.',
-    recommendedDemoId: 1,
+    recommendedDemoId: 5,
     highlightBenefit: '0% Commission · Direct Repeat Customers',
   },
   {

@@ -1,4 +1,4 @@
-import { FormEvent, useMemo, useState } from 'react';
+import { ChangeEvent, FormEvent, useMemo, useState } from 'react';
 import {
   Bath,
   BedDouble,
@@ -7,12 +7,15 @@ import {
   Calendar,
   Check,
   Home,
+  ImagePlus,
   MapPin,
   Maximize2,
   Phone,
   Search,
   Send,
+  X,
 } from 'lucide-react';
+import { STUDIO_IMAGES } from '../data/demos';
 
 interface RealEstateDemoSiteProps {
   onSubmitToBot: (formattedMessage: string, customerName: string, summary: string) => void;
@@ -31,11 +34,12 @@ interface PropertyListing {
   beds: number;
   baths: number;
   badge: string;
+  imageSrc: string;
   gradient: [string, string];
   highlights: string[];
 }
 
-const LISTINGS: PropertyListing[] = [
+const INITIAL_LISTINGS: PropertyListing[] = [
   {
     id: 'prop-1',
     title: '3 BHK Independent Duplex Villa',
@@ -47,6 +51,7 @@ const LISTINGS: PropertyListing[] = [
     beds: 3,
     baths: 3,
     badge: 'RERA Approved · Ready to Move',
+    imageSrc: STUDIO_IMAGES.realestateVilla,
     gradient: ['#1e3a8a', '#2563eb'],
     highlights: ['Modular Kitchen', 'Car Parking', '24x7 Water & Gated Lane'],
   },
@@ -61,6 +66,7 @@ const LISTINGS: PropertyListing[] = [
     beds: 2,
     baths: 2,
     badge: 'Bank Loan Available',
+    imageSrc: STUDIO_IMAGES.realestateVilla,
     gradient: ['#0f766e', '#14b8a6'],
     highlights: ['Near Schools & Hospital', 'Balcony Park View', 'Lift & Security'],
   },
@@ -75,6 +81,7 @@ const LISTINGS: PropertyListing[] = [
     beds: 0,
     baths: 0,
     badge: '143 Registry Ready',
+    imageSrc: STUDIO_IMAGES.realestatePlot,
     gradient: ['#78350f', '#d97706'],
     highlights: ['30ft Wide Road', 'Electricity Pole', 'Immediate Possession'],
   },
@@ -89,6 +96,7 @@ const LISTINGS: PropertyListing[] = [
     beds: 0,
     baths: 1,
     badge: 'High Footfall Corner',
+    imageSrc: STUDIO_IMAGES.realestateCommercial,
     gradient: ['#312e81', '#6366f1'],
     highlights: ['20ft Frontage', 'Ideal for Clinic / Retail', 'Power Backup'],
   },
@@ -103,6 +111,7 @@ const LISTINGS: PropertyListing[] = [
     beds: 2,
     baths: 2,
     badge: 'Family / Working Pro',
+    imageSrc: STUDIO_IMAGES.realestateVilla,
     gradient: ['#064e3b', '#10b981'],
     highlights: ['Wardrobes & Fans', 'Two-Wheeler Parking', 'Peaceful Locality'],
   },
@@ -117,6 +126,7 @@ const LISTINGS: PropertyListing[] = [
     beds: 0,
     baths: 0,
     badge: 'Gated Township',
+    imageSrc: STUDIO_IMAGES.realestatePlot,
     gradient: ['#4c1d95', '#8b5cf6'],
     highlights: ['Clubhouse & Park', '24hr CCTV Gate', 'Easy EMI Plan'],
   },
@@ -125,9 +135,11 @@ const LISTINGS: PropertyListing[] = [
 const TYPES: ListingType[] = ['All', 'Buy Home', 'Plot / Land', 'Rent', 'Commercial'];
 
 export function RealEstateDemoSite({ onSubmitToBot }: RealEstateDemoSiteProps) {
+  const [listings, setListings] = useState<PropertyListing[]>(INITIAL_LISTINGS);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [filter, setFilter] = useState<ListingType>('All');
   const [query, setQuery] = useState('');
-  const [selectedProperty, setSelectedProperty] = useState<PropertyListing | null>(LISTINGS[0]);
+  const [selectedProperty, setSelectedProperty] = useState<PropertyListing | null>(INITIAL_LISTINGS[0]);
   const [toast, setToast] = useState('');
 
   // EMI Calculator State
@@ -140,15 +152,48 @@ export function RealEstateDemoSite({ onSubmitToBot }: RealEstateDemoSiteProps) {
   const [visitorPhone, setVisitorPhone] = useState('');
   const [visitDate, setVisitDate] = useState('');
   const [visitBudget, setVisitBudget] = useState('₹25L – ₹50L');
+  const [uploadedPhotoPreview, setUploadedPhotoPreview] = useState('');
+  const [uploadedPhotoName, setUploadedPhotoName] = useState('');
 
   function notify(msg: string) {
     setToast(msg);
     window.setTimeout(() => setToast((prev) => (prev === msg ? '' : prev)), 2600);
   }
 
+  function handleListingPhotoReplace(propId: string, e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        const resultUrl = reader.result;
+        setListings((prev) =>
+          prev.map((item) => (item.id === propId ? { ...item, imageSrc: resultUrl } : item))
+        );
+        setFailedImages((prev) => ({ ...prev, [propId]: false }));
+        notify(`Updated real photo for property card`);
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function handleInquiryPhotoUpload(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setUploadedPhotoPreview(reader.result);
+        setUploadedPhotoName(file.name);
+        notify(`Photo "${file.name}" attached`);
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return LISTINGS.filter(
+    return listings.filter(
       (item) =>
         (filter === 'All' || item.type === filter) &&
         (!q ||
@@ -156,7 +201,7 @@ export function RealEstateDemoSite({ onSubmitToBot }: RealEstateDemoSiteProps) {
           item.location.toLowerCase().includes(q) ||
           item.type.toLowerCase().includes(q))
     );
-  }, [filter, query]);
+  }, [listings, filter, query]);
 
   const monthlyEmi = useMemo(() => {
     const principal = loanAmountLakhs * 100000;
@@ -178,7 +223,8 @@ export function RealEstateDemoSite({ onSubmitToBot }: RealEstateDemoSiteProps) {
       `• Name: ${visitorName.trim()}\n` +
       `• Mobile: ${visitorPhone.trim()}\n` +
       `• Budget: ${visitBudget}\n` +
-      `• Preferred Visit Date: ${visitDate || 'This Weekend'}`;
+      `• Preferred Visit Date: ${visitDate || 'This Weekend'}` +
+      (uploadedPhotoName ? `\n• Attached Reference Photo: ${uploadedPhotoName}` : '');
     onSubmitToBot(msg, visitorName.trim(), propTitle);
     notify('Site visit request sent to WhatsApp!');
   }
@@ -228,7 +274,7 @@ export function RealEstateDemoSite({ onSubmitToBot }: RealEstateDemoSiteProps) {
           </a>
         </div>
 
-        {/* Search + Type Filter Pills */}
+        {/* Search + Type Filter */}
         <div className="mx-auto mt-4 flex max-w-5xl flex-col gap-2.5 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -246,7 +292,7 @@ export function RealEstateDemoSite({ onSubmitToBot }: RealEstateDemoSiteProps) {
                 key={t}
                 type="button"
                 onClick={() => setFilter(t)}
-                className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                className={`whitespace-nowrap shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                   filter === t
                     ? 'bg-amber-500 text-[#0f172a]'
                     : 'bg-white/10 text-white hover:bg-white/20'
@@ -275,6 +321,7 @@ export function RealEstateDemoSite({ onSubmitToBot }: RealEstateDemoSiteProps) {
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             {filtered.map((prop) => {
               const isSelected = selectedProperty?.id === prop.id;
+              const imgFailed = failedImages[prop.id];
               return (
                 <article
                   key={prop.id}
@@ -283,23 +330,56 @@ export function RealEstateDemoSite({ onSubmitToBot }: RealEstateDemoSiteProps) {
                   }`}
                 >
                   <div>
-                    <div
-                      style={{
-                        background: `linear-gradient(135deg, ${prop.gradient[0]}, ${prop.gradient[1]})`,
-                      }}
-                      className="relative flex h-28 flex-col justify-between p-3 text-white"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="rounded bg-black/35 px-2 py-0.5 text-[10px] font-bold">
+                    <div className="relative flex h-36 flex-col justify-between overflow-hidden p-3 text-white">
+                      {!imgFailed ? (
+                        <img
+                          src={prop.imageSrc}
+                          alt={prop.title}
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedImages((prev) => ({ ...prev, [prop.id]: true }))
+                          }
+                          className="absolute inset-0 h-full w-full object-cover"
+                        />
+                      ) : (
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0"
+                          style={{
+                            background: `linear-gradient(135deg, ${prop.gradient[0]}, ${prop.gradient[1]})`,
+                          }}
+                        />
+                      )}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/25"
+                      />
+
+                      <div className="relative z-10 flex items-center justify-between gap-2">
+                        <span className="rounded bg-black/55 px-2 py-0.5 text-[10px] font-bold">
                           {prop.type}
                         </span>
-                        <span className="rounded bg-amber-400 px-2 py-0.5 text-[10px] font-extrabold text-[#0f172a]">
-                          {prop.badge}
-                        </span>
+                        <label
+                          title="Upload custom real photo for this property"
+                          className="inline-flex cursor-pointer items-center gap-1 rounded bg-white/90 px-2 py-0.5 text-[10px] font-bold text-[#0f172a] shadow hover:bg-white"
+                        >
+                          <ImagePlus className="h-3 w-3 text-amber-600" />
+                          <span>Change Photo</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={(e) => handleListingPhotoReplace(prop.id, e)}
+                            className="hidden"
+                          />
+                        </label>
                       </div>
-                      <div className="flex items-end justify-between">
-                        <p className="text-base font-black tabular-nums">{prop.priceLabel}</p>
-                        <Home className="h-5 w-5 text-white/80" />
+
+                      <div className="relative z-10 flex items-end justify-between gap-2">
+                        <div>
+                          <p className="text-[10px] font-semibold text-amber-300">{prop.badge}</p>
+                          <p className="text-base font-black tabular-nums">{prop.priceLabel}</p>
+                        </div>
+                        <Home className="h-5 w-5 text-white/85" />
                       </div>
                     </div>
 
@@ -423,7 +503,7 @@ export function RealEstateDemoSite({ onSubmitToBot }: RealEstateDemoSiteProps) {
             </div>
           </div>
 
-          {/* Site Visit Scheduler Form */}
+          {/* Site Visit Scheduler Form + Real Photo Upload */}
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
             <div className="mb-2.5 flex items-center gap-2">
               <Calendar className="h-4 w-4 text-amber-600" />
@@ -468,6 +548,49 @@ export function RealEstateDemoSite({ onSubmitToBot }: RealEstateDemoSiteProps) {
                   className="w-full rounded-xl border border-slate-300 px-2.5 py-2"
                 />
               </div>
+
+              {/* Real Property / Reference Image Upload */}
+              <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-2.5">
+                <label className="flex cursor-pointer items-center justify-between gap-2 text-[11px] font-semibold text-slate-700">
+                  <span className="inline-flex items-center gap-1.5">
+                    <ImagePlus className="h-4 w-4 text-amber-600" />
+                    <span>Upload Property / Plot Photo (Optional)</span>
+                  </span>
+                  <span className="rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-[#0f172a] shadow-xs">
+                    Browse
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleInquiryPhotoUpload}
+                    className="hidden"
+                  />
+                </label>
+                {uploadedPhotoPreview && (
+                  <div className="mt-2 flex items-center gap-2 rounded-lg bg-white p-1.5">
+                    <img
+                      src={uploadedPhotoPreview}
+                      alt={uploadedPhotoName}
+                      className="h-10 w-14 rounded object-cover"
+                    />
+                    <span className="min-w-0 flex-1 truncate text-[11px] text-slate-600">
+                      {uploadedPhotoName}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setUploadedPhotoPreview('');
+                        setUploadedPhotoName('');
+                      }}
+                      aria-label="Remove uploaded photo"
+                      className="rounded p-1 text-slate-400 hover:text-rose-600"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                )}
+              </div>
+
               <button
                 type="submit"
                 className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-amber-500 py-2.5 font-extrabold text-[#0f172a] hover:bg-amber-400"

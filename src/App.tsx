@@ -107,7 +107,7 @@ export default function App() {
           onChangeLanguage={setLanguage}
           theme={theme}
           onChangeTheme={setTheme}
-          onOpenWhatsappBot={() => handleOpenDemoById(1, 'whatsapp')}
+          onOpenWhatsappBot={() => handleOpenDemoById(5, 'whatsapp')}
           onOpenPitchGuide={() => setPitchGuideOpen(true)}
         />
 
@@ -154,7 +154,7 @@ export default function App() {
         </section>
 
         <ServicesAndProcess language={language} />
-        <DemoShowcase onSelectDemo={(demo) => handleOpenDemo(demo, 'web')} />
+        <DemoShowcase theme={theme} onSelectDemo={(demo) => handleOpenDemo(demo, 'web')} />
         <AgencySections language={language} onSelectPlan={handleSelectPlan} />
         <ContactSection
           language={language}

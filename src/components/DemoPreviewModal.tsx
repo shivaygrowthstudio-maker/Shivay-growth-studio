@@ -20,7 +20,6 @@ import {
   getDemoQuickReplies,
   getDemoWebsiteUrl,
 } from '../data/demos';
-import { WeekendKitchenDemoSite } from './WeekendKitchenDemoSite';
 import { PrakashMartDemoSite } from './PrakashMartDemoSite';
 import { XYZBasketDemoSite } from './XYZBasketDemoSite';
 import { VegetableHubDemoSite } from './VegetableHubDemoSite';
@@ -396,8 +395,6 @@ export function DemoPreviewModal({
                   ? 'SmileCare Dental Clinic — Professional Care & WhatsApp Booking'
                   : demo.microSite === 'vyaparwa'
                   ? 'VyaparWA — WhatsApp Automation, CRM & Digital Catalogue'
-                  : demo.microSite === 'weekendkitchen'
-                  ? 'Weekend Kitchen — Food, Tiffin & Grocery + Admin Settings'
                   : demo.microSite === 'prakash'
                   ? 'Prakash Mart — Online Grocery & Combo Cart'
                   : demo.microSite === 'xyzbasket'
@@ -635,18 +632,6 @@ export function DemoPreviewModal({
                       appendBotExchange(
                         formatted,
                         `नमस्ते ${cName}! VyaparWA CRM में आपका अनुरोध (${summary}) प्राप्त हो गया है। WhatsApp ऑटोमेशन व लेजर अपडेट भेज दिया गया है।`
-                      );
-                    }}
-                  />
-                ) : demo.microSite === 'weekendkitchen' ? (
-                  <WeekendKitchenDemoSite
-                    onSubmitToBot={(formatted, cName, summary) => {
-                      setCustomPrefilledMsg(formatted);
-                      setFullSiteView(false);
-                      setMobilePanel('whatsapp');
-                      appendBotExchange(
-                        formatted,
-                        `नमस्ते ${cName}! Weekend Kitchen में आपका ऑर्डर (${summary}) प्राप्त हो गया है। उपलब्धता और डिलीवरी कन्फर्मेशन जल्द भेजा जाएगा।`
                       );
                     }}
                   />

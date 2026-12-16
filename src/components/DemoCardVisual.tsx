@@ -77,7 +77,7 @@ export function DemoCardVisual({ demo }: { demo: BusinessDemo }) {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <div className="relative flex h-48 flex-col justify-between overflow-hidden border-b border-[#e6d8bd] dark:border-white/10">
+    <div className="preserve-3d relative flex h-52 flex-col justify-between overflow-hidden border-b border-[#e6d8bd] dark:border-white/10">
       {/* Indian Photographic Backdrop or Rich Brand Fallback */}
       {!imgError ? (
         <img
@@ -85,7 +85,7 @@ export function DemoCardVisual({ demo }: { demo: BusinessDemo }) {
           alt={`${demo.name} showcase preview for ${demo.business}`}
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
         />
       ) : (
         <div
@@ -100,12 +100,12 @@ export function DemoCardVisual({ demo }: { demo: BusinessDemo }) {
       {/* Measured Gradient Contrast Scrim */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/30"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/30"
       />
 
-      {/* Top Brand-Colored Simulated Browser Bar */}
+      {/* Top Brand-Colored Simulated Browser Bar (3D Z-Layer) */}
       <div
-        className="relative z-10 flex items-center justify-between px-4 py-2 text-white shadow-sm"
+        className="card-depth-z-sm relative z-10 flex items-center justify-between px-4 py-2 text-white shadow-md"
         style={{ backgroundColor: demo.brandTheme.headerBg }}
       >
         <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -121,15 +121,18 @@ export function DemoCardVisual({ demo }: { demo: BusinessDemo }) {
         </span>
       </div>
 
-      {/* Center Architectural Focal Preview */}
-      <div className="relative z-10 flex items-center gap-3.5 px-4 py-2">
+      {/* Center Architectural Focal Preview (Elevated 3D Pop Layer) */}
+      <div className="preserve-3d relative z-10 flex items-center gap-3.5 px-4 py-2">
         <div
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/25 text-white shadow-lg transition-transform duration-200 group-hover:scale-105"
-          style={{ backgroundColor: demo.brandTheme.buttonBg }}
+          className="card-depth-z-lg grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-white/30 text-white shadow-2xl transition-transform duration-300 group-hover:scale-110"
+          style={{
+            backgroundColor: demo.brandTheme.buttonBg,
+            boxShadow: `0 12px 24px -6px rgba(0,0,0,0.65), 0 0 18px -2px ${demo.accentColor}88`,
+          }}
         >
           <Icon className="h-5 w-5" aria-hidden="true" />
         </div>
-        <div className="min-w-0 flex-1">
+        <div className="card-depth-z-md min-w-0 flex-1">
           <p className="line-clamp-1 text-xs font-semibold text-white">
             {demo.tagline}
           </p>
@@ -139,8 +142,8 @@ export function DemoCardVisual({ demo }: { demo: BusinessDemo }) {
         </div>
       </div>
 
-      {/* Bottom Action Bar */}
-      <div className="relative z-10 flex items-center justify-between px-4 pb-3.5 pt-1 text-[11px] text-white/85">
+      {/* Bottom Action Bar (3D Z-Layer) */}
+      <div className="card-depth-z-sm relative z-10 flex items-center justify-between px-4 pb-3.5 pt-1 text-[11px] text-white/90">
         <span>{demo.location}</span>
         <span
           className="font-semibold"
@@ -152,4 +155,3 @@ export function DemoCardVisual({ demo }: { demo: BusinessDemo }) {
     </div>
   );
 }
-
