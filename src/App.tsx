@@ -17,6 +17,7 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { DemoPreviewModal, ModalPanelView } from './components/DemoPreviewModal';
 import { PitchGuideModal } from './components/PitchGuideModal';
+import { LiveAgentBotWidget } from './components/LiveAgentBotWidget';
 
 export type ThemeMode = 'dark' | 'light';
 
