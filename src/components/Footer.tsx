@@ -57,7 +57,7 @@ export function Footer({
             </p>
 
             {/* Social Icons row */}
-            <div className="mt-4 flex items-center gap-2.5">
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
               <a
                 href={STUDIO_YOUTUBE}
                 target="_blank"

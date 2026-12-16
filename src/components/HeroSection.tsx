@@ -234,7 +234,7 @@ export function HeroSection({
               </a>
 
               {/* YouTube & Instagram handle chips */}
-              <div className="flex items-center gap-2 ml-auto">
+              <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
                 <a
                   href={STUDIO_YOUTUBE}
                   target="_blank"
@@ -344,31 +344,31 @@ export function HeroSection({
                     {activeTab === 'website' && (
                       <div className="space-y-3">
                         <div className="flex items-center justify-between text-xs text-[#6b5d50] dark:text-slate-400">
-                          <span>shivayheritage.in</span>
+                          <span>weekendkitchen.in</span>
                           <span>Mobile Ready</span>
                         </div>
                         <div className="rounded-lg border border-[#e6d8bd] bg-white p-3.5 dark:border-transparent dark:bg-[#111b33]">
                           <p className="font-display text-sm font-bold text-[#35100f] dark:text-white">
-                            Shivay Since 1964
+                            Weekend Kitchen
                           </p>
                           <p className="mt-1 text-xs text-[#6b5d50] dark:text-slate-400">
-                            Heritage Family Restaurant &amp; Table Booking · Kashipur
+                            Homemade Food, Tiffin &amp; Grocery · Kashipur
                           </p>
                           <div className="mt-3 grid grid-cols-2 gap-2">
                             <div className="rounded-md border border-[#e6d8bd] bg-[#faf5ec] p-2.5 dark:border-white/10 dark:bg-[#090f1d]">
                               <p className="text-xs font-semibold text-[#211715] dark:text-slate-200">
-                                शाही पनीर थाली स्पेशल
+                                घर वाली वेज थाली
                               </p>
                               <p className="mt-0.5 text-xs text-[#8a6016] tabular-nums dark:text-sky-400">
-                                ₹240 · Heritage Menu
+                                ₹160 · Thali
                               </p>
                             </div>
                             <div className="rounded-md border border-[#e6d8bd] bg-[#faf5ec] p-2.5 dark:border-white/10 dark:bg-[#090f1d]">
                               <p className="text-xs font-semibold text-[#211715] dark:text-slate-200">
-                                फ़ैमिली टेबल रिज़र्वेशन
+                                वीकेंड फैमिली कॉम्बो
                               </p>
                               <p className="mt-0.5 text-xs text-[#8a6016] tabular-nums dark:text-sky-400">
-                                Instant · WhatsApp
+                                ₹499 · Serves 4
                               </p>
                             </div>
                           </div>

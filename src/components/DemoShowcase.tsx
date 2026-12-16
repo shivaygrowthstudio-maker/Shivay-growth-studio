@@ -43,6 +43,7 @@ function getCtaLabel(demo: BusinessDemo): string {
   if (demo.microSite === 'partypilot') return 'Open PartyPilot Bakery Portal & Orders';
   if (demo.microSite === 'smilecare') return 'Open SmileCare Dental Clinic + Booking';
   if (demo.microSite === 'vyaparwa') return 'Open VyaparWA CRM & Bot Dashboard';
+  if (demo.microSite === 'weekendkitchen') return 'Open Food · Tiffin · Grocery Store';
   if (demo.microSite === 'prakash') return 'Open Grocery Store + Cart';
   if (demo.microSite === 'xyzbasket') return 'Open Online Basket + Checkout';
   if (demo.microSite === 'vegetablehub') return 'Open Vegetable Hub + Weight Cart';
@@ -207,12 +208,12 @@ export function DemoShowcase({ onSelectDemo, theme = 'dark' }: DemoShowcaseProps
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex w-full flex-wrap items-center gap-3 lg:w-auto">
             {/* 3D View Mode Switcher */}
             <div
               role="group"
               aria-label="3D View Mode"
-              className="inline-flex items-center rounded-xl border border-[#e6d8bd] bg-white p-1 dark:border-white/10 dark:bg-[#0d1426]"
+              className="flex max-w-full flex-wrap items-center gap-1 rounded-xl border border-[#e6d8bd] bg-white p-1 dark:border-white/10 dark:bg-[#0d1426]"
             >
               <button
                 type="button"
@@ -495,7 +496,7 @@ export function DemoShowcase({ onSelectDemo, theme = 'dark' }: DemoShowcaseProps
                 scale={1.03}
                 perspective={1100}
                 liftZ={22}
-                className="h-full"
+                className="h-full min-w-0"
               >
                 <article className="demo-card-3d-rim preserve-3d group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e6d8bd] bg-white transition-colors duration-200 hover:border-[#c9a45c] dark:border-white/10 dark:bg-[#0d1426] dark:hover:border-blue-400/50">
                   <button

@@ -57,6 +57,7 @@ export interface BusinessDemo {
   sampleItems: DemoSampleItem[];
   whatsappAutoReply: string;
   microSite?:
+    | 'weekendkitchen'
     | 'prakash'
     | 'xyzbasket'
     | 'vegetablehub'
@@ -206,6 +207,32 @@ export const CATEGORY_LABELS: Record<'all' | DemoCategory, string> = {
 };
 
 export const BUSINESS_DEMOS: BusinessDemo[] = [
+  {
+    id: 1,
+    category: 'food',
+    categoryLabel: 'Food · Tiffin · Grocery',
+    name: 'Weekend Kitchen',
+    business: 'Weekend Kitchen',
+    location: 'Kashipur, Uttarakhand',
+    tagline: 'हर दिन का खाना, वीकेंड का खास स्वाद · Food, Tiffin & Grocery Store',
+    desc: 'Food, Tiffin और Grocery टैब्स, 18 आइटम्स, सब-कैटेगरी फ़िल्टर, डिलीवरी/पिकअप चेकआउट, Demo Admin सेटिंग्स और WhatsApp ऑर्डर।',
+    features: ['Food · Tiffin · Grocery', 'Admin Settings', 'WhatsApp Checkout'],
+    accentColor: '#f28b35',
+    brandTheme: {
+      headerBg: '#173b2b',
+      buttonBg: '#f28b35',
+      accentText: '#ffd49b',
+    },
+    imageSrc: STUDIO_IMAGES.restaurant,
+    heroActionLabel: 'Order Weekend Menu',
+    microSite: 'weekendkitchen',
+    sampleItems: [
+      { title: 'घर वाली वेज थाली (दाल, सब्ज़ी, रोटी, चावल)', subtitle: 'Food · मेन कोर्स', priceOrMeta: '₹160' },
+      { title: 'वीकेंड फैमिली कॉम्बो (Serves 4)', subtitle: 'Food · वीकेंड स्पेशल', priceOrMeta: '₹499' },
+      { title: 'मंथली वेज टिफ़िन व ग्रोसरी पैक', subtitle: 'Tiffin & Grocery Combo', priceOrMeta: '₹90 – ₹599' },
+    ],
+    whatsappAutoReply: 'नमस्ते Weekend Kitchen में आपका स्वागत है! आज का Food मेन्यू, Tiffin प्लान या Grocery आइटम्स चुनकर सीधे ऑर्डर भेजें।',
+  },
   {
     id: 2,
     category: 'food',
@@ -1124,10 +1151,10 @@ export const AGENCY_SERVICES: AgencyServiceItem[] = [
 
 export const CASE_HIGHLIGHTS: CaseHighlight[] = [
   {
-    business: 'Weekend Kitchen',
-    category: 'Food, Tiffin & Grocery',
-    outcome: '0% Commission Direct Orders',
-    detail: 'Unified homemade meals, tiffin subscriptions, and grocery essentials with delivery/pickup checkout straight to WhatsApp.',
+    business: 'Shivay Since 1964',
+    category: 'Heritage Dining & Table Booking',
+    outcome: '0% Commission Direct Table & Takeaway Orders',
+    detail: 'Heritage restaurant showcase with digital menu, family table reservations, and direct WhatsApp takeaway checkout with zero commission.',
   },
   {
     business: 'Tiwari Ji Tiffin',
@@ -1351,7 +1378,7 @@ export const CLIENT_PITCH_GUIDES: PitchGuideItem[] = [
       '“सर, Zomato/Swiggy को 25–30% कमीशन देने के बजाय आपकी अपनी डिजिटल मेन्यू वेबसाइट और WhatsApp ऑर्डरिंग सिस्टम होगा। कस्टमर लिंक खोलकर सीधे अपना केक, थाली या राशन लिस्ट चुनेंगे और पूरा ऑर्डर आपके WhatsApp पर 0% कमीशन के साथ आएगा।”',
     pitchEnglish:
       'Instead of paying 25–30% marketplace commission on every order, your customers browse your own digital menu and send confirmed orders straight to your WhatsApp with zero commission.',
-    recommendedDemoId: 5,
+    recommendedDemoId: 15,
     highlightBenefit: '0% Commission · Direct Repeat Customers',
   },
   {

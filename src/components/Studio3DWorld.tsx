@@ -49,8 +49,8 @@ const HUBS_CONFIG: HubMetadata[] = [
     nameHi: 'फ़ूड, टिफ़िन व हेरिटेज डाइनिंग',
     desc: 'Kashipur Vegetable Hub, Prakash Mart, Shivay Heritage 1964 & FoodCosta',
     color: '#f97316',
-    demoId: 5,
-    sampleName: 'Shivay Heritage 1964',
+    demoId: 1,
+    sampleName: 'Weekend Kitchen',
     position: [7, 0, 0],
   },
   {
