@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, FormEvent } from 'react';
 import { Bot, MessageSquare, Send, X, Sparkles, User, Minimize2, Maximize2 } from 'lucide-react';
-import { buildWhatsAppUrl, WHATSAPP_NUMBER, STUDIO_PHONE_DISPLAY } from '../data/demos';
+import { buildWhatsAppUrl, STUDIO_PHONE_DISPLAY } from '../data/demos';
 
 interface Message {
   id: string;
@@ -10,7 +10,7 @@ interface Message {
 }
 
 export function LiveAgentBotWidget() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(true);
   const [isMinimized, setIsMinimized] = useState(false);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([
@@ -73,7 +73,7 @@ export function LiveAgentBotWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50">
+    <div className="fixed bottom-4 right-4 z-[9999] max-w-[calc(100vw-2rem)]">
       {!isOpen ? (
         <button
           type="button"
@@ -87,7 +87,7 @@ export function LiveAgentBotWidget() {
           </span>
         </button>
       ) : (
-        <div className="w-[340px] sm:w-[380px] overflow-hidden rounded-2xl border border-[#d9c39b] bg-white shadow-2xl dark:border-white/20 dark:bg-[#0b1120] flex flex-col transition-all">
+        <div className="w-[320px] sm:w-[370px] overflow-hidden rounded-2xl border-2 border-amber-500/60 bg-white shadow-2xl dark:border-blue-500/50 dark:bg-[#0b1120] flex flex-col transition-all">
           {/* Header */}
           <div className="bg-[#35100f] px-4 py-3 text-white flex items-center justify-between dark:bg-blue-600">
             <div className="flex items-center gap-2.5">
@@ -124,7 +124,7 @@ export function LiveAgentBotWidget() {
           {!isMinimized && (
             <>
               {/* Chat Body */}
-              <div className="h-[320px] overflow-y-auto p-3.5 space-y-3 bg-[#faf5ec] dark:bg-[#070b14]">
+              <div className="h-[280px] overflow-y-auto p-3.5 space-y-3 bg-[#faf5ec] dark:bg-[#070b14]">
                 {messages.map((msg) => (
                   <div
                     key={msg.id}
