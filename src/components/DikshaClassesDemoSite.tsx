@@ -4,15 +4,21 @@ import {
   BookOpen,
   CheckCircle2,
   Clock,
+  Compass,
   GraduationCap,
-  HelpCircle,
-  Lightbulb,
+  Instagram,
   MapPin,
   Phone,
+  QrCode,
   Send,
+  Sparkles,
+  Star,
+  Target,
+  TrendingUp,
+  UserCheck,
   Users,
 } from 'lucide-react';
-import { buildWhatsAppUrl, STUDIO_IMAGES } from '../data/demos';
+import { buildWhatsAppUrl } from '../data/demos';
 
 interface DikshaClassesDemoSiteProps {
   onSubmitToBot: (formattedMessage: string, studentName: string, className: string, batch: string) => void;
@@ -20,41 +26,48 @@ interface DikshaClassesDemoSiteProps {
 
 type SiteLang = 'hi' | 'en';
 
-const COURSES = [
+const BANNER_IMAGE_PATH = '/assets/aistudio/Screenshot_2026-12-17-01-26-57-697_com.google.android.apps.maps-edit_d84ac6fe.jpg';
+
+const BRANCHES = [
   {
-    id: 'c6-8',
-    defaultClass: 'Class 8',
-    title: 'Class 6–8',
-    hiDesc: 'Maths, Science, English और सभी प्रमुख विषय।',
-    enDesc: 'Maths, Science, English and all core foundation subjects.',
+    id: 'kashipur',
+    name: 'Kashipur Center',
+    nameHi: 'काशीपुर सेंटर',
+    address: 'Cheema Chauraha, Kashipur',
+    faculty: 'Arun Sir',
+    phones: ['9917243444', '7900260004'],
+    primaryPhone: '9917243444',
   },
   {
-    id: 'c9-10',
-    defaultClass: 'Class 10',
-    title: 'Class 9–10',
-    hiDesc: 'Concept Building, Board Preparation और Tests।',
-    enDesc: 'Concept building, Board exam preparation and weekly tests.',
+    id: 'jaspur',
+    name: 'Jaspur Khurd Center',
+    nameHi: 'जसपुर खुर्द सेंटर',
+    address: 'Behind SDM Court, Jaspur Khurd',
+    faculty: 'Mam / Sir',
+    phones: ['9412606782', '8698897799'],
+    primaryPhone: '9412606782',
   },
   {
-    id: 'c11-12',
-    defaultClass: 'Class 12',
-    title: 'Class 11–12',
-    hiDesc: 'Science, Commerce और विषय आधारित मार्गदर्शन।',
-    enDesc: 'Science, Commerce and subject-focused senior guidance.',
-  },
-  {
-    id: 'special',
-    defaultClass: 'Class 10',
-    title: 'Special Classes',
-    hiDesc: 'Revision, Doubt Sessions और Exam Preparation।',
-    enDesc: 'Focused revision, doubt sessions and exam preparation.',
+    id: 'rudrapur',
+    name: 'Rudrapur Center',
+    nameHi: 'रुद्रपुर सेंटर',
+    address: 'C-59/2, Alliance City-1, Rudrapur',
+    faculty: 'Kanchan Mam',
+    phones: ['6395740872', '8449892590'],
+    primaryPhone: '6395740872',
   },
 ];
 
+const BOARDS = [
+  { id: 'cbse', name: 'CBSE Board', badge: 'Class 6–12' },
+  { id: 'state', name: 'State Board (UK / UP)', badge: 'Board Top Prep' },
+  { id: 'nios', name: 'NIOS Board', badge: 'Study to Career' },
+];
+
 const BATCHES = [
-  { id: 'Morning', label: 'Morning', time: '7 AM – 9 AM', hiSub: 'सुबह का बैच', enSub: 'Morning Batch' },
-  { id: 'Afternoon', label: 'Afternoon', time: '12 PM – 2 PM', hiSub: 'दोपहर का बैच', enSub: 'Afternoon Batch' },
-  { id: 'Evening', label: 'Evening', time: '4 PM – 7 PM', hiSub: 'शाम का बैच', enSub: 'Evening Batch' },
+  { id: 'Morning', label: 'Morning', time: '7:00 AM – 9:00 AM', hiSub: 'सुबह का बैच', enSub: 'Morning Batch' },
+  { id: 'Afternoon', label: 'Afternoon', time: '12:00 PM – 2:00 PM', hiSub: 'दोपहर का बैच', enSub: 'Afternoon Batch' },
+  { id: 'Evening', label: 'Evening', time: '4:00 PM – 7:00 PM', hiSub: 'शाम का बैच', enSub: 'Evening Batch' },
 ];
 
 export function DikshaClassesDemoSite({ onSubmitToBot }: DikshaClassesDemoSiteProps) {
@@ -63,6 +76,8 @@ export function DikshaClassesDemoSite({ onSubmitToBot }: DikshaClassesDemoSitePr
 
   const [studentName, setStudentName] = useState('');
   const [phone, setPhone] = useState('');
+  const [selectedBranch, setSelectedBranch] = useState('kashipur');
+  const [selectedBoard, setSelectedBoard] = useState('CBSE Board');
   const [studentClass, setStudentClass] = useState('Class 10');
   const [subject, setSubject] = useState('All Subjects');
   const [timing, setTiming] = useState('Morning');
@@ -89,443 +104,507 @@ export function DikshaClassesDemoSite({ onSubmitToBot }: DikshaClassesDemoSitePr
       );
       return;
     }
-    if (!studentClass) {
-      setFormError(isHi ? 'कृपया कक्षा चुनें।' : 'Please select a class.');
-      return;
-    }
+
+    const branchObj = BRANCHES.find((b) => b.id === selectedBranch) ?? BRANCHES[0];
 
     setFormError('');
-    const formatted = `Diksha Classes - Admission Enquiry\nStudent: ${cleanName}\nMobile: ${cleanPhone}\nClass: ${studentClass}\nSubject: ${subject}\nBatch: ${timing}${
-      message.trim() ? `\nMessage: ${message.trim()}` : ''
+    const formatted = `DIKSHA CLASSES - Admission Enquiry\nStudent: ${cleanName}\nMobile: ${cleanPhone}\nBranch: ${branchObj.name} (${branchObj.address})\nFaculty Contact: ${branchObj.faculty} (${branchObj.primaryPhone})\nBoard: ${selectedBoard}\nClass: ${studentClass}\nSubject: ${subject}\nBatch: ${timing}${
+      message.trim() ? `\nNote: ${message.trim()}` : ''
     }`;
 
     setSubmittedMsg(formatted);
-    onSubmitToBot(formatted, cleanName, studentClass, timing);
+    onSubmitToBot(formatted, cleanName, `${selectedBoard} ${studentClass}`, timing);
   }
 
   return (
-    <div className="overflow-hidden bg-white text-[#26344d]">
-      {/* Header matching DIKSHA CLASSES navy + orange identity */}
-      <header className="flex flex-wrap items-center justify-between gap-3 bg-[#10234d] px-4 py-3 text-white">
-        <div className="font-display text-base font-extrabold tracking-tight">
-          DIKSHA <span className="text-[#ff7900]">CLASSES</span>
+    <div className="overflow-hidden bg-[#0c0d10] text-[#e8e9ed]">
+      {/* Sacred Shloka Bar */}
+      <div className="bg-gradient-to-r from-[#171408] via-[#2a220e] to-[#171408] border-b border-[#d4af37]/40 py-1.5 px-4 text-center">
+        <p className="font-serif text-xs sm:text-sm font-semibold tracking-wider text-[#f5d77f]">
+          ॐ असतो मा सद्गमय । तमसो मा ज्योतिर्गमय ।
+        </p>
+      </div>
+
+      {/* Brand Header */}
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#0f1117] px-4 py-3 text-white">
+        <div className="flex items-center gap-2.5">
+          <div className="grid h-9 w-9 place-items-center rounded-lg border border-[#d4af37] bg-black text-[#d4af37] font-serif font-black text-xs shadow-md">
+            DC
+          </div>
+          <div>
+            <div className="font-serif text-base sm:text-lg font-black tracking-wider text-[#f5d77f]">
+              DIKSHA <span className="text-white">CLASSES</span>
+            </div>
+            <p className="text-[10px] text-amber-300/80 font-mono tracking-tight">
+              EST. 1994 · Reg. UDYAM-UK-12-0052718
+            </p>
+          </div>
         </div>
 
-        <nav aria-label="Diksha Classes demo sections" className="hidden sm:flex items-center gap-4 text-xs text-white/90">
-          <a href="#dc-home" className="hover:text-[#ff9b37]">
-            {isHi ? 'होम' : 'Home'}
+        <nav aria-label="Diksha Classes sections" className="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-300">
+          <a href="#dc-official-card" className="hover:text-[#f5d77f]">
+            {isHi ? 'ऑफ़िशियल कार्ड' : 'Official Card'}
           </a>
-          <a href="#dc-about" className="hover:text-[#ff9b37]">
-            {isHi ? 'हमारे बारे में' : 'About'}
+          <a href="#dc-branches" className="hover:text-[#f5d77f]">
+            {isHi ? '3 सेंटर्स व फैकल्टी' : '3 Centers & Faculty'}
           </a>
-          <a href="#dc-courses" className="hover:text-[#ff9b37]">
-            {isHi ? 'कोर्स' : 'Courses'}
+          <a href="#dc-courses" className="hover:text-[#f5d77f]">
+            {isHi ? 'बोर्ड व कोर्स' : 'Courses & Boards'}
           </a>
-          <a href="#dc-batches" className="hover:text-[#ff9b37]">
-            {isHi ? 'बैच' : 'Batches'}
-          </a>
-          <a href="#dc-contact" className="hover:text-[#ff9b37]">
-            {isHi ? 'संपर्क' : 'Contact'}
+          <a href="#dc-enquiry" className="hover:text-[#f5d77f]">
+            {isHi ? 'एडमिशन फॉर्म' : 'Admission Form'}
           </a>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setSiteLang((prev) => (prev === 'hi' ? 'en' : 'hi'))}
-          className="rounded-md bg-[#ff7900] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#e56d00]"
-        >
-          {isHi ? 'English' : 'हिन्दी'}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSiteLang((prev) => (prev === 'hi' ? 'en' : 'hi'))}
+            className="rounded-md border border-[#d4af37]/60 bg-[#1e190b] px-3 py-1.5 text-xs font-bold text-[#f5d77f] transition-colors hover:bg-[#d4af37] hover:text-black"
+          >
+            {isHi ? 'English' : 'हिन्दी'}
+          </button>
+          <a
+            href="tel:9917243444"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-md bg-gradient-to-r from-amber-600 via-amber-500 to-[#d4af37] px-3 py-1.5 text-xs font-bold text-slate-950 shadow-md hover:scale-105 transition-transform"
+          >
+            <Phone className="h-3.5 w-3.5" />
+            <span>9917243444</span>
+          </a>
+        </div>
       </header>
 
-      {/* Hero Banner */}
-      <div
-        id="dc-home"
-        className="grid grid-cols-1 items-center gap-5 bg-gradient-to-br from-[#10234d] to-[#174b91] p-5 text-white sm:grid-cols-12 sm:p-6"
-      >
-        <div className="sm:col-span-7">
-          <p className="text-[11px] font-semibold tracking-wider text-[#ff9b37]">
-            Class 6 to 12 · Kashipur Coaching
-          </p>
-          <h3 className="mt-1.5 font-display text-2xl font-extrabold leading-tight sm:text-[28px]">
-            {isHi ? (
-              <>
-                मजबूत कॉन्सेप्ट्स,
-                <br />
-                <span className="text-[#ff9b37]">बेहतर भविष्य!</span>
-              </>
-            ) : (
-              <>
-                Strong Concepts,
-                <br />
-                <span className="text-[#ff9b37]">Brighter Future!</span>
-              </>
-            )}
-          </h3>
-          <p className="mt-2.5 text-xs leading-relaxed text-white/90 sm:text-sm">
-            {isHi
-              ? 'दीक्षा क्लासेस — मज़बूत कॉन्सेप्ट्स और व्यक्तिगत ध्यान। कक्षा 6 से 12 तक बेहतर शिक्षा और व्यक्तिगत मार्गदर्शन।'
-              : 'Diksha Classes — Strong concepts and personal attention. Quality coaching and individual guidance for Classes 6 to 12.'}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2.5">
-            <a
-              href="#dc-courses"
-              className="rounded-md bg-[#ff7900] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#e56d00]"
-            >
-              {isHi ? 'कोर्स देखें' : 'Explore Courses'}
-            </a>
-            <a
-              href="#dc-contact"
-              className="rounded-md bg-white px-4 py-2 text-xs font-bold text-[#10234d] transition-colors hover:bg-slate-100"
-            >
-              Admission Enquiry
-            </a>
+      {/* Official Banner Image Showcase Section */}
+      <section id="dc-official-card" className="p-4 sm:p-6 bg-gradient-to-b from-[#0f1117] to-[#141822]">
+        <div className="mx-auto max-w-4xl">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-0.5 text-[10px] font-bold text-amber-300 uppercase tracking-widest">
+                <Sparkles className="h-3 w-3" />
+                State · CBSE · NIOS Board Coaching
+              </span>
+              <h2 className="mt-1 font-serif text-xl sm:text-2xl font-black text-[#f5d77f]">
+                GUIDING EVERY STEP — STUDY TO CAREER
+              </h2>
+            </div>
+            <div className="flex items-center gap-1 text-amber-400 text-xs">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
+              ))}
+              <span className="ml-1 text-[11px] font-bold text-slate-200">5.0 Star Rating</span>
+            </div>
           </div>
-        </div>
 
-        <div className="sm:col-span-5">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/20 shadow-lg">
+          {/* Actual User Uploaded Banner Asset Display */}
+          <div className="relative overflow-hidden rounded-2xl border-2 border-[#d4af37]/70 shadow-2xl bg-black">
             {!imgError ? (
               <img
-                src={STUDIO_IMAGES.coaching}
-                alt="Diksha Classes smart classroom and coaching students"
-                referrerPolicy="no-referrer"
+                src={BANNER_IMAGE_PATH}
+                alt="Diksha Classes official card banner Kashipur Jaspur Khurd Rudrapur"
                 onError={() => setImgError(true)}
-                className="h-full w-full object-cover"
+                className="w-full h-auto object-contain transition-transform duration-500 hover:scale-[1.01]"
               />
             ) : (
-              <div
-                aria-hidden="true"
-                className="grid h-full w-full place-items-center bg-[#10234d] text-white"
-              >
-                <GraduationCap className="h-10 w-10 text-[#ff9b37]" aria-hidden="true" />
+              <div className="p-8 text-center bg-black border border-amber-500/30">
+                <GraduationCap className="h-12 w-12 mx-auto text-[#d4af37]" />
+                <h3 className="font-serif text-xl font-bold text-[#f5d77f] mt-2">DIKSHA CLASSES</h3>
+                <p className="text-xs text-slate-400">Guiding Every Step - Study to Career</p>
               </div>
             )}
           </div>
-        </div>
-      </div>
 
-      {/* About Us */}
-      <section id="dc-about" className="bg-[#f3f6fc] px-5 py-6 text-center">
-        <h4 className="font-display text-lg font-bold text-[#10234d]">
-          {isHi ? 'हमारे बारे में' : 'About Us'}
-        </h4>
-        <p className="mt-0.5 text-xs text-slate-500">
-          {isHi
-            ? 'सीखने का सही तरीका, सफलता की सही दिशा'
-            : 'The right way to learn, the right direction to succeed'}
-        </p>
-        <p className="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-[#26344d] sm:text-sm">
-          {isHi
-            ? 'हमारा उद्देश्य विद्यार्थियों की बुनियादी समझ मजबूत करना, नियमित अभ्यास कराना और हर विद्यार्थी को व्यक्तिगत ध्यान देना है।'
-            : "Our goal is to strengthen students' fundamentals, provide regular practice and ensure individual attention."}
-        </p>
-      </section>
-
-      {/* Courses Grid */}
-      <section id="dc-courses" className="px-5 py-6">
-        <div className="text-center">
-          <h4 className="font-display text-lg font-bold text-[#10234d]">
-            {isHi ? 'हमारे कोर्स' : 'Our Courses'}
-          </h4>
-          <p className="mt-0.5 text-xs text-slate-500">
-            {isHi
-              ? 'अपनी कक्षा के अनुसार कोर्स चुनें (क्लिक करके फॉर्म में भरें)'
-              : 'Select a course to pre-fill the admission enquiry form'}
-          </p>
-        </div>
-
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {COURSES.map((course) => {
-            const selected = studentClass === course.defaultClass;
-            return (
-              <button
-                key={course.id}
-                type="button"
-                onClick={() => setStudentClass(course.defaultClass)}
-                className={`rounded-xl border p-4 text-left transition-all ${
-                  selected
-                    ? 'border-[#ff7900] bg-orange-50/70 shadow-sm'
-                    : 'border-[#e9edf5] bg-white hover:border-[#174b91]'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <BookOpen className="h-5 w-5 text-[#ff7900]" aria-hidden="true" />
-                  {selected && (
-                    <span className="text-[10px] font-bold text-[#ff7900]">
-                      Selected
-                    </span>
-                  )}
-                </div>
-                <h5 className="mt-2 font-display text-sm font-bold text-[#174b91]">
-                  {course.title}
-                </h5>
-                <p className="mt-1 text-xs leading-relaxed text-[#26344d]">
-                  {isHi ? course.hiDesc : course.enDesc}
-                </p>
-              </button>
-            );
-          })}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
+            <span className="font-mono text-[11px] text-[#f5d77f]">
+              🏛️ Reg. No. UDYAM-UK-12-0052718 · Established 1994
+            </span>
+            <div className="flex items-center gap-4">
+              <span className="inline-flex items-center gap-1 text-pink-400">
+                <Instagram className="h-3.5 w-3.5" />
+                @dikshaclasses
+              </span>
+              <span className="inline-flex items-center gap-1 text-sky-400">
+                <QrCode className="h-3.5 w-3.5" />
+                QR Verified Address
+              </span>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Batch Timings */}
-      <section id="dc-batches" className="bg-[#10234d] px-5 py-6 text-white">
-        <div className="text-center">
-          <h4 className="font-display text-lg font-bold text-white">
-            {isHi ? 'बैच टाइमिंग' : 'Batch Timings'}
-          </h4>
-          <p className="mt-0.5 text-xs text-slate-300">
-            {isHi
-              ? 'अपनी सुविधा के अनुसार बैच चुनें'
-              : 'Choose a batch according to your convenience'}
-          </p>
-        </div>
+      {/* 3 Core Pillars (From official card) */}
+      <section className="border-y border-white/10 bg-[#0d0f14] px-4 py-8">
+        <div className="mx-auto max-w-4xl grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="rounded-xl border border-amber-500/30 bg-gradient-to-b from-[#1a160d] to-[#0f1118] p-4 text-center shadow-lg">
+            <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-amber-500/20 text-[#f5d77f] mb-3">
+              <Users className="h-6 w-6" />
+            </div>
+            <h4 className="font-serif text-sm font-bold uppercase tracking-wider text-[#f5d77f]">
+              EXPERT FACULTIES
+            </h4>
+            <p className="mt-1 text-xs text-slate-300 font-medium">
+              {isHi ? 'व्यक्तिगत ध्यान और अनुभवी मार्गदर्शन (Personalized Attention)' : 'Personalized Attention & Experienced Guidance'}
+            </p>
+          </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {BATCHES.map((b) => {
-            const active = timing === b.id;
-            return (
-              <button
-                key={b.id}
-                type="button"
-                onClick={() => setTiming(b.id)}
-                className={`rounded-xl border p-3.5 text-center transition-all ${
-                  active
-                    ? 'border-[#ff7900] bg-white ring-2 ring-[#ff7900]/40'
-                    : 'border-white/10 bg-white hover:border-[#ff9b37]'
-                }`}
-              >
-                <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-[#174b91]">
-                  <Clock className="h-3.5 w-3.5 text-[#ff7900]" aria-hidden="true" />
-                  <span>{b.label}</span>
-                </div>
-                <div className="mt-1.5 font-display text-base font-extrabold text-[#ff7900] tabular-nums">
-                  {b.time}
-                </div>
-                <p className="mt-0.5 text-[11px] text-[#26344d]">
-                  {isHi ? b.hiSub : b.enSub}
-                </p>
-              </button>
-            );
-          })}
+          <div className="rounded-xl border border-amber-500/30 bg-gradient-to-b from-[#1a160d] to-[#0f1118] p-4 text-center shadow-lg">
+            <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-amber-500/20 text-[#f5d77f] mb-3">
+              <TrendingUp className="h-6 w-6" />
+            </div>
+            <h4 className="font-serif text-sm font-bold uppercase tracking-wider text-[#f5d77f]">
+              PROVEN RESULTS
+            </h4>
+            <p className="mt-1 text-xs text-slate-300 font-medium">
+              {isHi ? 'आपकी सफलता हमारी प्राथमिकता (Your Success, Our Priority)' : 'Your Success, Our Priority'}
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-amber-500/30 bg-gradient-to-b from-[#1a160d] to-[#0f1118] p-4 text-center shadow-lg">
+            <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-amber-500/20 text-[#f5d77f] mb-3">
+              <Target className="h-6 w-6" />
+            </div>
+            <h4 className="font-serif text-sm font-bold uppercase tracking-wider text-[#f5d77f]">
+              CAREER FOCUSED
+            </h4>
+            <p className="mt-1 text-xs text-slate-300 font-medium">
+              {isHi ? 'मजबूत नींव, उज्ज्वल भविष्य (Strong Foundation, Bright Future)' : 'Strong Foundation, Bright Future'}
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Why Choose Diksha Classes */}
-      <section className="bg-[#f3f6fc] px-5 py-6">
-        <div className="text-center">
-          <h4 className="font-display text-lg font-bold text-[#10234d]">
-            {isHi ? 'दीक्षा क्लासेस क्यों चुनें?' : 'Why Choose Diksha Classes?'}
-          </h4>
-          <p className="mt-0.5 text-xs text-slate-500">
-            {isHi ? 'आपकी सफलता हमारी प्राथमिकता' : 'Your success is our priority'}
-          </p>
-        </div>
+      {/* 3 Centers & Direct Contact Numbers */}
+      <section id="dc-branches" className="px-4 py-8 sm:px-6">
+        <div className="mx-auto max-w-4xl">
+          <div className="text-center mb-6">
+            <span className="text-[11px] font-bold text-[#f5d77f] uppercase tracking-wider">
+              3 Official Branches Across Uttarakhand
+            </span>
+            <h3 className="mt-1 font-serif text-xl sm:text-2xl font-bold text-white">
+              {isHi ? 'हमारे 3 प्रमुख सेंटर्स और संपर्क सूत्र' : 'Our 3 Centers & Faculty Contacts'}
+            </h3>
+            <p className="mt-1 text-xs text-slate-400">
+              {isHi
+                ? 'काशीपुर, जसपुर खुर्द और रुद्रपुर में किसी भी सेंटर पर सीधे कॉल या WhatsApp करें'
+                : 'Directly call or WhatsApp any branch in Kashipur, Jaspur Khurd or Rudrapur'}
+            </p>
+          </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {[
-            { icon: Users, title: 'Personal Attention', desc: 'हर विद्यार्थी पर व्यक्तिगत ध्यान।' },
-            { icon: Lightbulb, title: 'Strong Concepts', desc: 'विषयों की बुनियादी समझ पर फोकस।' },
-            { icon: Award, title: 'Regular Tests', desc: 'नियमित अभ्यास और मूल्यांकन।' },
-            { icon: HelpCircle, title: 'Doubt Support', desc: 'सवाल पूछने और समझने का अवसर।' },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {BRANCHES.map((b) => (
               <div
-                key={item.title}
-                className="rounded-xl border border-[#e9edf5] bg-white p-3.5 text-center shadow-xs"
+                key={b.id}
+                className="rounded-2xl border border-amber-500/30 bg-[#12151f] p-5 shadow-lg flex flex-col justify-between"
               >
-                <Icon className="mx-auto h-5 w-5 text-[#ff7900]" aria-hidden="true" />
-                <h5 className="mt-2 font-display text-xs font-bold text-[#174b91]">
-                  {item.title}
-                </h5>
-                <p className="mt-1 text-[11px] leading-snug text-[#26344d]">
-                  {item.desc}
-                </p>
+                <div>
+                  <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+                    <h4 className="font-serif text-base font-bold text-[#f5d77f]">{b.name}</h4>
+                    <span className="grid h-7 w-7 place-items-center rounded-full bg-amber-500/20 text-amber-300">
+                      <MapPin className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+
+                  <p className="mt-3 text-xs text-slate-300 font-medium leading-relaxed">
+                    📍 {b.address}
+                  </p>
+
+                  <div className="mt-3 rounded-lg bg-black/40 border border-white/5 p-2.5">
+                    <p className="text-[11px] text-amber-400 font-bold flex items-center gap-1">
+                      <UserCheck className="h-3.5 w-3.5" />
+                      Faculty: {b.faculty}
+                    </p>
+                    <div className="mt-1.5 space-y-1">
+                      {b.phones.map((p) => (
+                        <a
+                          key={p}
+                          href={`tel:${p}`}
+                          className="flex items-center gap-1.5 text-xs text-slate-200 hover:text-[#f5d77f] font-mono"
+                        >
+                          <Phone className="h-3 w-3 text-emerald-400" />
+                          <span>{p}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-white/10 flex items-center gap-2">
+                  <a
+                    href={`tel:${b.primaryPhone}`}
+                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg bg-amber-500/20 border border-amber-500/40 py-2 text-xs font-bold text-amber-300 hover:bg-amber-500 hover:text-black transition-colors"
+                  >
+                    <Phone className="h-3 w-3" />
+                    <span>Call Now</span>
+                  </a>
+                  <a
+                    href={buildWhatsAppUrl(`Hello ${b.faculty} (Diksha Classes ${b.name}), I want admission info for Class 6-12.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg bg-[#128c4b] py-2 text-xs font-bold text-white hover:bg-[#0f7540] transition-colors"
+                  >
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
               </div>
-            );
-          })}
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Boards & Courses */}
+      <section id="dc-courses" className="border-t border-white/10 bg-[#0f1117] px-4 py-8 sm:px-6">
+        <div className="mx-auto max-w-4xl">
+          <div className="text-center mb-6">
+            <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#f5d77f]">
+              {isHi ? 'मान्यता प्राप्त बोर्ड और कक्षाएं' : 'Recognized Boards & Programs'}
+            </h3>
+            <p className="mt-1 text-xs text-slate-400">
+              State Board · CBSE Board · NIOS Board (Classes 6 to 12)
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+            {BOARDS.map((bd) => (
+              <div
+                key={bd.id}
+                className="rounded-xl border border-white/10 bg-[#161a24] p-4 text-center hover:border-amber-500/50 transition-colors"
+              >
+                <BookOpen className="h-5 w-5 mx-auto text-[#d4af37]" />
+                <h4 className="mt-2 font-serif text-sm font-bold text-white">{bd.name}</h4>
+                <span className="mt-1 inline-block rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-bold text-amber-300">
+                  {bd.badge}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* Batches Grid */}
+          <div className="rounded-2xl border border-amber-500/30 bg-[#131722] p-5">
+            <div className="flex items-center justify-between mb-4">
+              <h4 className="font-serif text-sm font-bold text-[#f5d77f] flex items-center gap-1.5">
+                <Clock className="h-4 w-4" />
+                {isHi ? 'बैच शेड्यूल (Batch Timings)' : 'Batch Schedule'}
+              </h4>
+              <span className="text-[11px] text-slate-400">Regular & Doubt Sessions</span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {BATCHES.map((b) => (
+                <div
+                  key={b.id}
+                  className="rounded-xl border border-white/10 bg-black/40 p-3.5 text-center"
+                >
+                  <p className="text-xs font-bold text-slate-300">{b.label}</p>
+                  <p className="mt-1 font-mono text-sm font-extrabold text-[#f5d77f]">{b.time}</p>
+                  <p className="mt-0.5 text-[10px] text-slate-400">{isHi ? b.hiSub : b.enSub}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Admission Enquiry Form */}
-      <section id="dc-contact" className="bg-[#eaf0fa] px-5 py-6">
-        <div className="text-center">
-          <h4 className="font-display text-lg font-bold text-[#10234d]">
-            Admission Enquiry Form
-          </h4>
-          <p className="mt-0.5 text-xs text-slate-600">
-            {isHi
-              ? 'आज ही जानकारी प्राप्त करें और कॉलबैक का अनुरोध करें।'
-              : 'Get information and request a callback today.'}
-          </p>
-        </div>
-
-        <form
-          onSubmit={handleFormSubmit}
-          className="mx-auto mt-4 max-w-lg space-y-3 rounded-xl bg-white p-4 shadow-md sm:p-5"
-        >
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <label htmlFor="dc-name" className="block text-xs font-bold text-[#26344d]">
-                Student Name / विद्यार्थी का नाम
-              </label>
-              <input
-                id="dc-name"
-                type="text"
-                required
-                value={studentName}
-                onChange={(e) => setStudentName(e.target.value)}
-                placeholder="Enter student name"
-                className="mt-1 w-full rounded-md border border-[#d7dfeb] px-3 py-2 text-xs text-[#26344d] focus:border-[#174b91] focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="dc-phone" className="block text-xs font-bold text-[#26344d]">
-                Mobile Number / मोबाइल नंबर
-              </label>
-              <input
-                id="dc-phone"
-                type="tel"
-                required
-                maxLength={10}
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="10 digit mobile number"
-                className="mt-1 w-full rounded-md border border-[#d7dfeb] px-3 py-2 text-xs text-[#26344d] focus:border-[#174b91] focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div>
-              <label htmlFor="dc-class" className="block text-xs font-bold text-[#26344d]">
-                Class / कक्षा
-              </label>
-              <select
-                id="dc-class"
-                value={studentClass}
-                onChange={(e) => setStudentClass(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#d7dfeb] bg-white px-2.5 py-2 text-xs text-[#26344d] focus:border-[#174b91] focus:outline-none"
-              >
-                <option value="Class 6">Class 6</option>
-                <option value="Class 7">Class 7</option>
-                <option value="Class 8">Class 8</option>
-                <option value="Class 9">Class 9</option>
-                <option value="Class 10">Class 10</option>
-                <option value="Class 11">Class 11</option>
-                <option value="Class 12">Class 12</option>
-              </select>
-            </div>
-
-            <div>
-              <label htmlFor="dc-subject" className="block text-xs font-bold text-[#26344d]">
-                Subject / विषय
-              </label>
-              <select
-                id="dc-subject"
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#d7dfeb] bg-white px-2.5 py-2 text-xs text-[#26344d] focus:border-[#174b91] focus:outline-none"
-              >
-                <option value="All Subjects">All Subjects</option>
-                <option value="Mathematics">Mathematics</option>
-                <option value="Science">Science</option>
-                <option value="Physics">Physics</option>
-                <option value="Chemistry">Chemistry</option>
-                <option value="Biology">Biology</option>
-                <option value="English">English</option>
-              </select>
-            </div>
-
-            <div>
-              <label htmlFor="dc-timing" className="block text-xs font-bold text-[#26344d]">
-                Preferred Batch
-              </label>
-              <select
-                id="dc-timing"
-                value={timing}
-                onChange={(e) => setTiming(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#d7dfeb] bg-white px-2.5 py-2 text-xs text-[#26344d] focus:border-[#174b91] focus:outline-none"
-              >
-                <option value="Morning">Morning (7–9 AM)</option>
-                <option value="Afternoon">Afternoon (12–2 PM)</option>
-                <option value="Evening">Evening (4–7 PM)</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label htmlFor="dc-message" className="block text-xs font-bold text-[#26344d]">
-              Message / अन्य जानकारी
-            </label>
-            <textarea
-              id="dc-message"
-              rows={2}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder="Your message"
-              className="mt-1 w-full rounded-md border border-[#d7dfeb] px-3 py-2 text-xs text-[#26344d] focus:border-[#174b91] focus:outline-none"
-            />
-          </div>
-
-          {formError && (
-            <p role="alert" className="text-xs font-semibold text-red-600">
-              {formError}
+      <section id="dc-enquiry" className="px-4 py-8 sm:px-6 bg-gradient-to-b from-[#0c0d10] to-[#141926]">
+        <div className="mx-auto max-w-2xl">
+          <div className="text-center mb-6">
+            <span className="text-[11px] font-bold text-[#f5d77f] uppercase tracking-wider">
+              Online Admission Desk
+            </span>
+            <h3 className="mt-1 font-serif text-xl sm:text-2xl font-bold text-white">
+              {isHi ? 'ऑनलाइन एडमिशन व डेमो क्लास इन्क्वायरी' : 'Online Admission & Free Demo Class'}
+            </h3>
+            <p className="mt-1 text-xs text-slate-400">
+              {isHi
+                ? 'फॉर्म भरें — यह सीधा हमारे WhatsApp बॉट और फैकल्टी तक पहुँचता है'
+                : 'Fill out this form — directly routed to our WhatsApp Bot and faculty'}
             </p>
-          )}
+          </div>
 
-          <button
-            type="submit"
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-[#ff7900] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#e56d00]"
+          <form
+            onSubmit={handleFormSubmit}
+            className="rounded-2xl border-2 border-amber-500/40 bg-[#10131d] p-5 sm:p-6 shadow-2xl space-y-4"
           >
-            <Send className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Submit Enquiry (Test in WhatsApp Bot)</span>
-          </button>
-
-          {submittedMsg && (
-            <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-950">
-              <div className="flex items-center gap-1.5 font-bold text-emerald-800">
-                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                <span>Enquiry Sent to WhatsApp Bot Simulator!</span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-300">
+                  Student Name / विद्यार्थी का नाम *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={studentName}
+                  onChange={(e) => setStudentName(e.target.value)}
+                  placeholder="e.g. Rahul Sharma"
+                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-[#d4af37] focus:outline-none"
+                />
               </div>
-              <a
-                href={buildWhatsAppUrl(submittedMsg)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1 font-bold text-[#10234d] underline"
-              >
-                Open on Real WhatsApp →
-              </a>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-300">
+                  Mobile Number / मोबाइल नंबर *
+                </label>
+                <input
+                  type="tel"
+                  required
+                  maxLength={10}
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="10-digit mobile number"
+                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-[#d4af37] focus:outline-none"
+                />
+              </div>
             </div>
-          )}
-        </form>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label className="block text-xs font-bold text-slate-300">
+                  Select Center / सेंटर *
+                </label>
+                <select
+                  value={selectedBranch}
+                  onChange={(e) => setSelectedBranch(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#171a24] px-3 py-2.5 text-xs text-white focus:border-[#d4af37] focus:outline-none"
+                >
+                  <option value="kashipur">Kashipur (Cheema Chauraha)</option>
+                  <option value="jaspur">Jaspur Khurd (Behind SDM Court)</option>
+                  <option value="rudrapur">Rudrapur (Alliance City-1)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-300">
+                  Board / बोर्ड *
+                </label>
+                <select
+                  value={selectedBoard}
+                  onChange={(e) => setSelectedBoard(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#171a24] px-3 py-2.5 text-xs text-white focus:border-[#d4af37] focus:outline-none"
+                >
+                  <option value="CBSE Board">CBSE Board</option>
+                  <option value="State Board">State Board</option>
+                  <option value="NIOS Board">NIOS Board</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-300">
+                  Class / कक्षा *
+                </label>
+                <select
+                  value={studentClass}
+                  onChange={(e) => setStudentClass(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#171a24] px-3 py-2.5 text-xs text-white focus:border-[#d4af37] focus:outline-none"
+                >
+                  <option value="Class 6">Class 6</option>
+                  <option value="Class 7">Class 7</option>
+                  <option value="Class 8">Class 8</option>
+                  <option value="Class 9">Class 9</option>
+                  <option value="Class 10">Class 10</option>
+                  <option value="Class 11">Class 11</option>
+                  <option value="Class 12">Class 12</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-bold text-slate-300">
+                  Subject Focus / विषय
+                </label>
+                <select
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#171a24] px-3 py-2.5 text-xs text-white focus:border-[#d4af37] focus:outline-none"
+                >
+                  <option value="All Subjects">All Subjects</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Science">Science (Physics/Chem/Bio)</option>
+                  <option value="Commerce">Commerce &amp; Accounts</option>
+                  <option value="English">English</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-300">
+                  Preferred Batch Timing
+                </label>
+                <select
+                  value={timing}
+                  onChange={(e) => setTiming(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#171a24] px-3 py-2.5 text-xs text-white focus:border-[#d4af37] focus:outline-none"
+                >
+                  <option value="Morning">Morning (7:00 AM – 9:00 AM)</option>
+                  <option value="Afternoon">Afternoon (12:00 PM – 2:00 PM)</option>
+                  <option value="Evening">Evening (4:00 PM – 7:00 PM)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-300">
+                Additional Note / कोई विशेष प्रश्न
+              </label>
+              <textarea
+                rows={2}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Ask about batch start date, fees structure, or demo class..."
+                className="mt-1.5 w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-[#d4af37] focus:outline-none"
+              />
+            </div>
+
+            {formError && (
+              <p role="alert" className="text-xs font-bold text-red-400">
+                {formError}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 via-amber-500 to-[#d4af37] py-3 text-xs sm:text-sm font-extrabold text-slate-950 shadow-xl hover:scale-[1.01] active:scale-95 transition-all"
+            >
+              <Send className="h-4 w-4" />
+              <span>Submit Admission Enquiry (Test in Bot)</span>
+            </button>
+
+            {submittedMsg && (
+              <div className="rounded-xl border border-emerald-500/40 bg-emerald-950/40 p-4 text-xs text-emerald-200">
+                <div className="flex items-center gap-1.5 font-bold text-emerald-300">
+                  <CheckCircle2 className="h-4 w-4" />
+                  <span>Enquiry Successfully Submitted &amp; Routed to Faculty!</span>
+                </div>
+                <p className="mt-1 text-[11px] text-slate-300">
+                  Sent to WhatsApp bot simulation. You can also chat directly on real WhatsApp:
+                </p>
+                <a
+                  href={buildWhatsAppUrl(submittedMsg)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex items-center gap-1 font-bold text-amber-300 underline"
+                >
+                  Send on Real WhatsApp to Faculty →
+                </a>
+              </div>
+            )}
+          </form>
+        </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#0b1836] px-4 py-5 text-center text-xs text-white">
-        <p className="font-display text-sm font-bold">
-          DIKSHA <span className="text-[#ff9b37]">CLASSES</span>
+      <footer className="border-t border-white/10 bg-[#090b10] px-4 py-6 text-center text-xs text-slate-400">
+        <p className="font-serif text-sm font-bold text-[#f5d77f]">
+          DIKSHA CLASSES · GUIDING EVERY STEP - STUDY TO CAREER
         </p>
-        <p className="mt-1 text-white/80">
-          {isHi
-            ? 'मजबूत कॉन्सेप्ट्स और व्यक्तिगत ध्यान'
-            : 'Strong concepts and personal attention'}
+        <p className="mt-1 text-[11px] text-slate-400">
+          State · CBSE · NIOS Board Coaching · Est. 1994 · Reg. UDYAM-UK-12-0052718
         </p>
-        <div className="mt-2 flex flex-wrap items-center justify-center gap-4 text-[11px] text-white/85">
-          <span className="inline-flex items-center gap-1">
-            <Phone className="h-3 w-3 text-[#ff9b37]" aria-hidden="true" />
-            Kashipur Coaching Desk
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <MapPin className="h-3 w-3 text-[#ff9b37]" aria-hidden="true" />
-            Kashipur, Uttarakhand
-          </span>
+        <div className="mt-3 flex flex-wrap justify-center gap-4 text-[11px] text-amber-300/80">
+          <span>Kashipur (Cheema Chauraha): 9917243444</span>
+          <span>Jaspur Khurd (SDM Court): 9412606782</span>
+          <span>Rudrapur (Alliance City-1): 6395740872</span>
         </div>
-        <p className="mt-2 text-[11px] text-white/60">
-          © 2026 Diksha Classes | Powered by Shivay Growth Studio
+        <p className="mt-3 text-[10px] text-slate-500">
+          Powered by Shivay Growth Studio — Digital Growth &amp; Interactive Web Systems for Kashipur
         </p>
       </footer>
     </div>

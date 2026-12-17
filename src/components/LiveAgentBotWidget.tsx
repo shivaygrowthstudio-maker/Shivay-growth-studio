@@ -9,8 +9,13 @@ interface Message {
   time: string;
 }
 
-export function LiveAgentBotWidget() {
-  const [isOpen, setIsOpen] = useState(true);
+interface LiveAgentBotWidgetProps {
+  forceOpen?: boolean;
+  onClose?: () => void;
+}
+
+export function LiveAgentBotWidget({ forceOpen, onClose }: LiveAgentBotWidgetProps = {}) {
+  const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([
@@ -23,6 +28,13 @@ export function LiveAgentBotWidget() {
   ]);
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (forceOpen) {
+      setIsOpen(true);
+      setIsMinimized(false);
+    }
+  }, [forceOpen]);
 
   useEffect(() => {
     if (isOpen && !isMinimized) {
@@ -56,6 +68,10 @@ export function LiveAgentBotWidget() {
         botReply = 'फूड और ग्रोसरी बिज़नेस के लिए हमारे पास Zomato जैसा 0% कमीशन डिजिटल मेन्यू और WhatsApp ऑर्डरिंग सिस्टम लाइव डेमो उपलब्ध हैं!';
       } else if (lower.includes('real estate') || lower.includes('property') || lower.includes('home') || lower.includes('flat')) {
         botReply = 'Real Estate & Housing के लिए हमारे पास 3D प्रॉपर्टी कैटलॉग, लाइव EMI कैलकुलेटर और फ्री साइट विज़िट बुकिंग पोर्टल उपलब्ध है।';
+      } else if (lower.includes('diksha') || lower.includes('coaching') || lower.includes('tution') || lower.includes('दीक्षा') || lower.includes('कोचिंग')) {
+        botReply = 'Diksha Classes (Est. 1994, Reg. UDYAM-UK-12-0052718) काशीपुर (Cheema Chauraha), जसपुर खुर्द और रुद्रपुर में State, CBSE व NIOS बोर्ड (Class 6-12) की प्रतिष्ठित कोचिंग है। अरुण सर: 9917243444, कंचन मैम: 6395740872। आप लाइव डेमो 9 में इसका पूरा पोर्टल देख सकते हैं!';
+      } else if (lower.includes('aanchal') || lower.includes('bridal') || lower.includes('lehenga') || lower.includes('लहंगा') || lower.includes('आंचल') || lower.includes('gown')) {
+        botReply = 'Aanchal — The Designer Bridal Gallery (Main Market, Kashipur) में एक्सक्लूसिव ब्राइडल लहंगे, इंडो-वेस्टर्न कॉकटेल गाउन और VIP 1-on-1 ट्रायल रूम उपलब्ध हैं। लाइव डेमो 7 में इसका पूरा ब्राइडल लुकबुक व ट्रायल अपॉइंटमेंट देखें!';
       } else if (lower.includes('contact') || lower.includes('phone') || lower.includes('whatsapp') || lower.includes('call')) {
         botReply = `आप सीधे हमारे WhatsApp Business (${STUDIO_PHONE_DISPLAY}) पर मैसेज कर सकते हैं या नीचे दिए गए बटन पर क्लिक कर सकते हैं!`;
       }
@@ -113,7 +129,10 @@ export function LiveAgentBotWidget() {
               </button>
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
+                onClick={() => {
+                  setIsOpen(false);
+                  onClose?.();
+                }}
                 className="rounded-lg p-1 text-white/80 hover:bg-white/10"
               >
                 <X className="h-4 w-4" />

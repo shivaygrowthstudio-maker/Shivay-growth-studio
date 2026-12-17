@@ -3,12 +3,19 @@ import {
   Calendar,
   Check,
   CheckCircle2,
+  Clock,
+  Crown,
+  Eye,
+  Heart,
+  MapPin,
+  Phone,
   Ruler,
   Scissors,
   Send,
   Sparkles,
+  Star,
 } from 'lucide-react';
-import { buildWhatsAppUrl, STUDIO_IMAGES } from '../data/demos';
+import { buildWhatsAppUrl } from '../data/demos';
 
 interface AanchalBoutiqueDemoSiteProps {
   onSubmitToBot: (
@@ -19,79 +26,89 @@ interface AanchalBoutiqueDemoSiteProps {
 }
 
 type SiteLang = 'hi' | 'en';
-type BoutiqueFilter = 'all' | 'bridal' | 'festive' | 'custom';
+type BridalFilter = 'all' | 'bridal' | 'gowns' | 'festive' | 'bespoke';
+
+const STOREFRONT_IMG =
+  '/assets/aistudio/Screenshot_2026-12-17-01-38-11-893_com.google.android.apps.maps-edit_8eeb51e1.jpg';
 
 interface LookbookItem {
   id: string;
-  category: Exclude<BoutiqueFilter, 'all'>;
+  category: Exclude<BridalFilter, 'all'>;
   hiName: string;
   enName: string;
   hiNote: string;
   enNote: string;
   priceLabel: string;
   leadTime: string;
+  tag: string;
 }
 
-const LOOKBOOK: LookbookItem[] = [
+const BRIDAL_LOOKBOOK: LookbookItem[] = [
   {
-    id: 'bridal-lehenga',
+    id: 'royal-crimson-lehenga',
     category: 'bridal',
-    hiName: 'हैंडक्राफ्टेड जरदोजी ब्राइडल लहंगा',
-    enName: 'Handcrafted Zardosi Bridal Lehenga',
-    hiNote: 'कस्टम ब्राइडल मेज़रमेंट, डबल दुपट्टा और 1-on-1 स्टाइलिंग।',
-    enNote: 'Custom bridal measurements, double dupatta & 1-on-1 styling.',
-    priceLabel: '₹18,500+',
-    leadTime: '14 Days Custom',
+    hiName: 'रॉयल जरदोजी ब्राइडल लहंगा (रेड & गोल्ड)',
+    enName: 'Royal Crimson Zardozi Bridal Lehenga',
+    hiNote: 'हैवी वेलवेट फ्लेयर, डबल दुपट्टा, हैंड-एम्ब्रॉयडरी और 1-on-1 ब्राइडल ट्रायल।',
+    enNote: 'Heavy velvet flare, double dupatta, intricate hand-zardozi & 1-on-1 bridal trial.',
+    priceLabel: '₹28,500+',
+    leadTime: '15 Days Custom',
+    tag: 'Signature Bridal',
   },
   {
-    id: 'festive-anarkali',
-    category: 'festive',
-    hiName: 'रेशम एम्ब्रॉयडर्ड अनारकली सूट',
-    enName: 'Resham Embroidered Anarkali',
-    hiNote: 'संगीत, मेहंदी और रिसेप्शन के लिए परफेक्ट — 48 घंटे में अल्टरेशन।',
-    enNote: 'Ideal for Sangeet & Mehndi · Ready-to-alter in 48 hours.',
-    priceLabel: '₹4,800',
-    leadTime: 'Ready / 48h Alter',
+    id: 'champagne-cocktail-gown',
+    category: 'gowns',
+    hiName: 'शैम्पेन & आइवरी डिज़ाइनर कॉकटेल गाउन',
+    enName: 'Champagne & Ivory Designer Cocktail Gown',
+    hiNote: 'इंडो-वेस्टर्न ड्रेप, हैंडक्राफ्टेड सीक्विन्स और रिसेप्शन व संगीत के लिए परफेक्ट।',
+    enNote: 'Indo-Western silhouette with handcrafted shimmer, ideal for Sangeet & Reception.',
+    priceLabel: '₹14,500+',
+    leadTime: '7 Days Alteration',
+    tag: 'Trending Couture',
   },
   {
-    id: 'designer-blouse',
-    category: 'custom',
-    hiName: 'कस्टम डिज़ाइनर ब्लाउज़ व साड़ी ड्रेप',
-    enName: 'Custom Designer Blouse & Draping',
-    hiNote: 'ट्रेंडी बैक-नेक, मिरर वर्क व परफेक्ट फिटिंग स्टिचिंग।',
-    enNote: 'Bespoke back-neck patterns, mirror work & tailored fit.',
-    priceLabel: '₹1,650+',
-    leadTime: '5 Days Stitch',
-  },
-  {
-    id: 'velvet-gown',
+    id: 'pastel-rose-lehenga',
     category: 'bridal',
-    hiName: 'इंडो-वेस्टर्न कॉकटेल गाउन',
-    enName: 'Indo-Western Cocktail Gown',
-    hiNote: 'रॉ सिल्क व वेलवेट फिनिश में कस्टम कलर विकल्प।',
-    enNote: 'Custom shades available in raw silk & fine velvet finish.',
-    priceLabel: '₹9,200',
+    hiName: 'पेस्टल रोज़ गोल्ड हेरिटेज लहंगा',
+    enName: 'Pastel Rose Gold Heritage Lehenga',
+    hiNote: 'डे-वेडिंग व रीसेंट ट्रेंड्स के लिए लाइटवेट रॉयल सिल्क व गोटा वर्क।',
+    enNote: 'Lightweight royal silk & gota work designed for modern day-wedding ceremonies.',
+    priceLabel: '₹22,000+',
     leadTime: '10 Days Custom',
+    tag: 'Day Bride Edit',
   },
   {
-    id: 'pastel-sharara',
+    id: 'velvet-anarkali-suit',
     category: 'festive',
-    hiName: 'पेस्टल गोटा-पट्टी शरारा सेट',
-    enName: 'Pastel Gota-Patti Sharara Set',
-    hiNote: 'हल्दी व डे-फंक्शन के लिए लाइटवेट और एलिगेंट डिज़ाइन।',
-    enNote: 'Lightweight & festive silhouette for Haldi and day ceremonies.',
-    priceLabel: '₹5,400',
-    leadTime: 'Ready in Store',
+    hiName: 'रेशम एम्ब्रॉयडर्ड हेवी अनारकली सूट',
+    enName: 'Resham Embroidered Heavy Anarkali Suit',
+    hiNote: 'मुग़ल फ्लेयर, एंटीक ज़री बॉर्डर और 48 घंटे में रेडी-टू-अल्टर फिटिंग।',
+    enNote: 'Royal Mughlai flare with antique zari borders; ready to alter in 48 hours.',
+    priceLabel: '₹6,800',
+    leadTime: 'Ready / 48h Alter',
+    tag: 'Festive Favorite',
   },
   {
-    id: 'mother-daughter',
-    category: 'custom',
-    hiName: 'माँ-बेटी ट्विनिंग एथनिक सेट',
-    enName: 'Mother–Daughter Custom Twinning',
-    hiNote: 'फैब्रिक चॉइस से लेकर फाइनल ट्रायल तक पूरी कस्टमाइजेशन।',
-    enNote: 'End-to-end fabric selection & coordinated custom tailoring.',
+    id: 'bespoke-designer-blouse',
+    category: 'bespoke',
+    hiName: 'कस्टम डिज़ाइनर ब्लाउज़ व डोरी लटकन',
+    enName: 'Bespoke Designer Blouse & Latkan Work',
+    hiNote: 'ट्रेंडी बैक-नेक कट्स, मिरर वर्क, पैडेड कप्स व एक्यूरेट बॉडी फिटिंग।',
+    enNote: 'Custom back-neck cuts, mirror accents, padded structuring & precision fitting.',
+    priceLabel: '₹2,200+',
+    leadTime: '5 Days Stitch',
+    tag: 'Bespoke Tailoring',
+  },
+  {
+    id: 'trousseau-curated-set',
+    category: 'festive',
+    hiName: 'ब्राइडल ट्रूसो व मेहंदी ट्विनिंग सेट',
+    enName: 'Bridal Trousseau & Mehendi Coord Set',
+    hiNote: 'हल्दी, मेहंदी और फेरों के लिए पूरा मैचिंग ब्राइडल वार्डरोब कलेक्शन।',
+    enNote: 'Complete coordinated bridal wardrobe for Haldi, Mehendi & Ring Ceremony.',
     priceLabel: 'By Consult',
-    leadTime: '7–10 Days',
+    leadTime: '7–12 Days',
+    tag: 'Full Trousseau',
   },
 ];
 
@@ -99,34 +116,34 @@ export function AanchalBoutiqueDemoSite({
   onSubmitToBot,
 }: AanchalBoutiqueDemoSiteProps) {
   const [siteLang, setSiteLang] = useState<SiteLang>('hi');
-  const [heroImgError, setHeroImgError] = useState(false);
-  const [filter, setFilter] = useState<BoutiqueFilter>('all');
-  const [selectedOutfit, setSelectedOutfit] = useState(LOOKBOOK[0].enName);
-  const [stitchMode, setStitchMode] = useState<'ready' | 'custom'>('custom');
+  const [filter, setFilter] = useState<BridalFilter>('all');
+  const [selectedOutfit, setSelectedOutfit] = useState(BRIDAL_LOOKBOOK[0].enName);
+  const [trialSlot, setTrialSlot] = useState('Evening (5:00 PM – 8:00 PM)');
 
   const [clientName, setClientName] = useState('');
   const [phone, setPhone] = useState('');
-  const [visitDate, setVisitDate] = useState('');
-  const [measurements, setMeasurements] = useState('');
+  const [weddingDate, setWeddingDate] = useState('');
+  const [occasionNote, setOccasionNote] = useState('');
   const [formError, setFormError] = useState('');
   const [submittedMsg, setSubmittedMsg] = useState('');
+  const [imgError, setImgError] = useState(false);
 
   const isHi = siteLang === 'hi';
 
-  const filteredLookbook = useMemo(() => {
-    if (filter === 'all') return LOOKBOOK;
-    return LOOKBOOK.filter((item) => item.category === filter);
+  const filteredItems = useMemo(() => {
+    if (filter === 'all') return BRIDAL_LOOKBOOK;
+    return BRIDAL_LOOKBOOK.filter((item) => item.category === filter);
   }, [filter]);
 
-  function handleSelectDesign(designName: string) {
-    setSelectedOutfit(designName);
-    const el = document.getElementById('ab-booking');
+  function handleSelectOutfit(outfitName: string) {
+    setSelectedOutfit(outfitName);
+    const el = document.getElementById('aanchal-booking');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 
-  function handleBookingSubmit(e: FormEvent) {
+  function handleFormSubmit(e: FormEvent) {
     e.preventDefault();
     const cleanName = clientName.trim();
     const cleanPhone = phone.trim();
@@ -145,437 +162,475 @@ export function AanchalBoutiqueDemoSite({
     }
 
     setFormError('');
-    const stitchText =
-      stitchMode === 'custom' ? 'Custom Measurements & Stitching' : 'Ready Size Alteration';
-    const formatted = `Aanchal Designer Boutique - Fitting & Order\nClient: ${cleanName}\nMobile: ${cleanPhone}\nDesign: ${selectedOutfit}\nTailoring: ${stitchText}${
-      visitDate ? `\nPreferred Date: ${visitDate}` : ''
-    }${measurements.trim() ? `\nNotes: ${measurements.trim()}` : ''}`;
+    const formatted = `AANCHAL - The Designer Bridal Gallery (Kashipur)\nClient: ${cleanName}\nMobile: ${cleanPhone}\nDesign Selection: ${selectedOutfit}\nVIP Trial Slot: ${trialSlot}${
+      weddingDate ? `\nWedding/Function Date: ${weddingDate}` : ''
+    }${occasionNote.trim() ? `\nColor/Preference: ${occasionNote.trim()}` : ''}`;
 
     setSubmittedMsg(formatted);
     onSubmitToBot(formatted, cleanName, selectedOutfit);
   }
 
   return (
-    <div className="overflow-hidden bg-[#fdf9f6] text-[#3a1620]">
-      {/* Sticky Boutique Header */}
-      <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 bg-[#6b1224] px-4 py-3 text-white shadow-sm">
-        <div className="flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-[#fde68a]" aria-hidden="true" />
+    <div className="overflow-hidden bg-[#0a0b0e] text-[#f1f2f6]">
+      {/* Top Luxe Accent Strip */}
+      <div className="bg-gradient-to-r from-[#1f040b] via-[#3d0816] to-[#1f040b] border-b border-rose-500/30 py-1 px-4 text-center">
+        <p className="text-[11px] sm:text-xs font-semibold text-rose-200 tracking-wider flex items-center justify-center gap-1.5">
+          <Sparkles className="h-3 w-3 text-rose-400" />
+          <span>Kashipur's Premier Destination for Bridal Lehengas &amp; Designer Gowns</span>
+          <Sparkles className="h-3 w-3 text-rose-400" />
+        </p>
+      </div>
+
+      {/* Main Luxury Storefront Navigation */}
+      <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#0f1015]/95 px-4 py-3.5 backdrop-blur-md">
+        <div className="flex items-center gap-3">
+          {/* Stylized Magenta Flower Logo */}
+          <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-pink-600 to-rose-700 text-white shadow-lg ring-1 ring-pink-400/50">
+            <span className="text-xl">🌸</span>
+          </div>
+
           <div>
-            <p className="font-display text-sm font-extrabold tracking-wide text-[#fde68a]">
-              AANCHAL BOUTIQUE
-            </p>
-            <p className="text-[10px] text-rose-100">
-              {isHi ? 'ब्राइडल व कस्टम डिज़ाइनर स्टूडियो' : 'Bridal & Bespoke Tailoring Studio'}
+            <div className="flex items-baseline gap-1.5">
+              <span className="font-serif text-2xl font-black lowercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-rose-400 to-pink-300 drop-shadow-[0_0_12px_rgba(244,63,94,0.4)]">
+                aanchal
+              </span>
+            </div>
+            <p className="font-serif italic text-[11px] text-slate-200 tracking-wide">
+              The Designer Bridal Gallery
             </p>
           </div>
         </div>
 
         <nav
-          aria-label="Aanchal Boutique sections"
-          className="hidden sm:flex items-center gap-4 text-xs text-rose-100"
+          aria-label="Aanchal Gallery sections"
+          className="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-300"
         >
-          <a href="#ab-lookbook" className="hover:text-[#fde68a]">
-            {isHi ? 'लुकबुक' : 'Lookbook'}
+          <a href="#ag-storefront" className="hover:text-rose-400 transition-colors">
+            {isHi ? 'गैलरी शोरूम' : 'Showroom'}
           </a>
-          <a href="#ab-stitching" className="hover:text-[#fde68a]">
-            {isHi ? 'स्टिचिंग' : 'Tailoring'}
+          <a href="#ag-lookbook" className="hover:text-rose-400 transition-colors">
+            {isHi ? 'ब्राइडल लुकबुक' : 'Bridal Lookbook'}
           </a>
-          <a href="#ab-booking" className="hover:text-[#fde68a]">
-            {isHi ? 'अपॉइंटमेंट' : 'Book Fitting'}
+          <a href="#ag-experience" className="hover:text-rose-400 transition-colors">
+            {isHi ? 'VIP अनुभव' : 'VIP Experience'}
+          </a>
+          <a href="#aanchal-booking" className="hover:text-rose-400 transition-colors">
+            {isHi ? 'ट्रायल स्लॉट बुक करें' : 'Book Trial Slot'}
           </a>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setSiteLang((prev) => (prev === 'hi' ? 'en' : 'hi'))}
-          className="rounded-lg border border-[#fde68a]/60 px-2.5 py-1 text-xs font-semibold text-[#fde68a] transition-colors hover:bg-white/10"
-        >
-          {isHi ? 'EN' : 'हिंदी'}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSiteLang((prev) => (prev === 'hi' ? 'en' : 'hi'))}
+            className="rounded-lg border border-rose-500/40 bg-rose-950/40 px-2.5 py-1.5 text-xs font-bold text-rose-300 hover:bg-rose-900/60 transition-colors"
+          >
+            {isHi ? 'English' : 'हिन्दी'}
+          </button>
+          <a
+            href="#aanchal-booking"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-rose-600 to-pink-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-md hover:scale-105 active:scale-95 transition-all"
+          >
+            <Crown className="h-3.5 w-3.5" />
+            <span>{isHi ? 'VIP ट्रायल' : 'VIP Trial'}</span>
+          </a>
+        </div>
       </header>
 
-      {/* Boutique Hero */}
-      <section className="relative overflow-hidden bg-[#6b1224] px-4 py-8 text-white sm:px-6">
-        {!heroImgError && (
-          <img
-            src={STUDIO_IMAGES.boutique}
-            alt="Aanchal Designer Boutique bridal lehenga and Indian silk craftsmanship"
-            referrerPolicy="no-referrer"
-            onError={() => setHeroImgError(true)}
-            className="absolute inset-0 h-full w-full object-cover opacity-35"
-          />
-        )}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#500a19]/95 via-[#6b1224]/85 to-[#9f1239]/70"
-        />
+      {/* Hero Storefront Display Section */}
+      <section id="ag-storefront" className="p-4 sm:p-6 bg-gradient-to-b from-[#0f1015] to-[#141520]">
+        <div className="mx-auto max-w-5xl">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-500/10 px-3 py-0.5 text-[10px] font-bold text-rose-300 uppercase tracking-widest">
+                <Crown className="h-3 w-3 text-rose-400" />
+                Couture · Bridal · Trousseau Gallery
+              </span>
+              <h1 className="mt-1 font-serif text-2xl sm:text-3xl font-extrabold text-white">
+                THE DESIGNER BRIDAL GALLERY
+              </h1>
+            </div>
+            <div className="flex items-center gap-1 text-amber-400 text-xs">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
+              ))}
+              <span className="ml-1 text-[11px] font-bold text-slate-200">5.0 Star Gallery</span>
+            </div>
+          </div>
 
-        <div className="relative z-10 max-w-lg">
-          <p className="text-[11px] font-semibold tracking-wider text-[#fde68a]">
-            {isHi ? 'ब्राइडल कलेक्शन · कस्टम फिटिंग' : 'BRIDAL ATELIER · BESPOKE FIT'}
-          </p>
-          <h1 className="mt-1.5 font-display text-2xl font-extrabold leading-tight sm:text-3xl">
-            {isHi
-              ? 'हर खास मौके के लिए परफेक्ट डिज़ाइनर फिट'
-              : 'Handcrafted Elegance, Tailored to Your Fit'}
-          </h1>
-          <p className="mt-2 text-xs leading-relaxed text-rose-100">
-            {isHi
-              ? 'लहंगा, अनारकली व कस्टम ब्लाउज़ डिज़ाइन चुनें और सीधे बुटीक ट्रायल व मेज़रमेंट अपॉइंटमेंट बुक करें।'
-              : 'Explore bespoke lehengas, festive Anarkalis, and book a 1-on-1 designer fitting directly on WhatsApp.'}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2.5">
-            <a
-              href="#ab-booking"
-              className="rounded-lg bg-[#fde68a] px-4 py-2 text-xs font-bold text-[#500a19] transition-colors hover:bg-[#fcd34d]"
-            >
-              {isHi ? '1-on-1 फिटिंग बुक करें' : 'Book Designer Fitting'}
-            </a>
-            <a
-              href="#ab-lookbook"
-              className="rounded-lg border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20"
-            >
-              {isHi ? 'लुकबुक देखें' : 'View Lookbook'}
-            </a>
+          {/* Actual User Storefront Photo Embedded */}
+          <div className="relative overflow-hidden rounded-2xl border-2 border-rose-500/50 bg-black shadow-2xl group">
+            {!imgError ? (
+              <img
+                src={STOREFRONT_IMG}
+                alt="Aanchal The Designer Bridal Gallery Kashipur storefront with illuminated lehengas and chandeliers"
+                onError={() => setImgError(true)}
+                className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.01]"
+              />
+            ) : (
+              <div className="p-12 text-center bg-black border border-rose-500/30">
+                <Crown className="h-12 w-12 mx-auto text-rose-400" />
+                <h3 className="font-serif text-xl font-bold text-rose-300 mt-2">
+                  aanchal — The Designer Bridal Gallery
+                </h3>
+                <p className="text-xs text-slate-400">Kashipur, Uttarakhand</p>
+              </div>
+            )}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
+            <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex flex-wrap items-end justify-between gap-3 text-white">
+              <div>
+                <p className="font-serif text-lg sm:text-xl font-bold text-rose-200">
+                  Exclusive Grand Bridal Showroom
+                </p>
+                <p className="text-xs text-slate-300 flex items-center gap-1 mt-0.5">
+                  <MapPin className="h-3.5 w-3.5 text-rose-400" />
+                  Main Market, Kashipur · Mon–Sun (10:30 AM – 8:30 PM)
+                </p>
+              </div>
+              <a
+                href="#aanchal-booking"
+                className="rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-lg hover:scale-105 active:scale-95 transition-all"
+              >
+                {isHi ? 'अपॉइंटमेंट व ट्रायल बुक करें →' : 'Book Fitting & Trial →'}
+              </a>
+            </div>
+          </div>
+
+          {/* 4 Feature Highlights */}
+          <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {[
+              { icon: Crown, label: 'VIP Bridal Suite', sub: 'Chandelier Trial Room' },
+              { icon: Sparkles, label: 'Handcrafted Zardozi', sub: 'Pure Silk & Velvet' },
+              { icon: Scissors, label: 'Bespoke Alterations', sub: '48h Express Finishing' },
+              { icon: Heart, label: '1-on-1 Stylist', sub: 'Trousseau Consultation' },
+            ].map((f) => {
+              const Icon = f.icon;
+              return (
+                <div
+                  key={f.label}
+                  className="rounded-xl border border-white/10 bg-[#12131b] p-3 text-center shadow-md hover:border-rose-500/40 transition-colors"
+                >
+                  <Icon className="h-5 w-5 mx-auto text-rose-400" />
+                  <p className="mt-1.5 text-xs font-bold text-white">{f.label}</p>
+                  <p className="text-[10px] text-slate-400">{f.sub}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* Lookbook Gallery */}
-      <section id="ab-lookbook" className="px-4 py-6 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="font-display text-lg font-bold text-[#6b1224]">
-              {isHi ? 'डिज़ाइनर लुकबुक' : 'Curated Lookbook'}
-            </h2>
-            <p className="text-[11px] text-[#7a4b57]">
-              {isHi
-                ? 'किसी भी डिज़ाइन पर क्लिक करके फिटिंग बुक करें'
-                : 'Select any silhouette to book a boutique trial or custom stitch'}
-            </p>
-          </div>
+      <section id="ag-lookbook" className="px-4 py-8 sm:px-6 border-t border-white/10 bg-[#0c0d12]">
+        <div className="mx-auto max-w-5xl">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <span className="text-[11px] font-bold text-rose-400 uppercase tracking-wider">
+                Exquisite Bridal &amp; Festive Silhouettes
+              </span>
+              <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-bold text-white">
+                {isHi ? 'डिज़ाइनर ब्राइडल लुकबुक' : 'Curated Designer Lookbook'}
+              </h2>
+              <p className="text-xs text-slate-400">
+                {isHi
+                  ? 'अपनी पसंद का लहंगा या गाउन चुनें और सीधे ट्रायल व फिटिंग के लिए स्लॉट बुक करें'
+                  : 'Select any bridal silhouette to reserve a dedicated trial slot with our stylist'}
+              </p>
+            </div>
 
-          <div
-            role="tablist"
-            aria-label="Boutique lookbook categories"
-            className="flex flex-wrap gap-1 rounded-lg border border-[#edd5dc] bg-white p-1"
-          >
-            {(
-              [
-                { id: 'all', hi: 'सभी', en: 'All' },
-                { id: 'bridal', hi: 'ब्राइडल', en: 'Bridal' },
-                { id: 'festive', hi: 'फेस्टिव', en: 'Festive' },
-                { id: 'custom', hi: 'कस्टम', en: 'Custom' },
-              ] as const
-            ).map((tab) => (
-              <button
-                key={tab.id}
-                role="tab"
-                aria-selected={filter === tab.id}
-                type="button"
-                onClick={() => setFilter(tab.id)}
-                className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                  filter === tab.id
-                    ? 'bg-[#6b1224] text-[#fde68a]'
-                    : 'text-[#6b1224] hover:bg-rose-50'
-                }`}
-              >
-                {isHi ? tab.hi : tab.en}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
-          {filteredLookbook.map((item) => {
-            const isSelected = selectedOutfit === item.enName;
-            return (
-              <div
-                key={item.id}
-                className={`flex flex-col justify-between rounded-xl border p-4 transition-all ${
-                  isSelected
-                    ? 'border-[#be123c] bg-rose-50/70 shadow-sm'
-                    : 'border-[#edd5dc] bg-white'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between text-[11px] text-[#8f4c5d]">
-                    <span className="font-semibold">{item.leadTime}</span>
-                    <span className="font-display font-extrabold text-[#6b1224] tabular-nums">
-                      {item.priceLabel}
-                    </span>
-                  </div>
-                  <h3 className="mt-1.5 font-display text-sm font-bold text-[#500a19]">
-                    {isHi ? item.hiName : item.enName}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#6b4852]">
-                    {isHi ? item.hiNote : item.enNote}
-                  </p>
-                </div>
-
+            <div
+              role="tablist"
+              aria-label="Bridal lookbook categories"
+              className="flex flex-wrap gap-1 rounded-xl border border-white/10 bg-[#141520] p-1 text-xs"
+            >
+              {(
+                [
+                  { id: 'all', hi: 'सभी', en: 'All' },
+                  { id: 'bridal', hi: 'ब्राइडल', en: 'Bridal' },
+                  { id: 'gowns', hi: 'गाउन', en: 'Gowns' },
+                  { id: 'festive', hi: 'फेस्टिव', en: 'Festive' },
+                  { id: 'bespoke', hi: 'कस्टम', en: 'Bespoke' },
+                ] as const
+              ).map((tab) => (
                 <button
+                  key={tab.id}
+                  role="tab"
+                  aria-selected={filter === tab.id}
                   type="button"
-                  onClick={() => handleSelectDesign(item.enName)}
-                  className={`mt-3.5 w-full rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
-                    isSelected
-                      ? 'bg-[#6b1224] text-[#fde68a]'
-                      : 'bg-[#be123c] text-white hover:bg-[#9f1239]'
+                  onClick={() => setFilter(tab.id)}
+                  className={`rounded-lg px-3 py-1.5 font-semibold transition-colors ${
+                    filter === tab.id
+                      ? 'bg-gradient-to-r from-pink-600 to-rose-600 text-white font-bold shadow-xs'
+                      : 'text-slate-300 hover:text-white'
                   }`}
                 >
-                  {isSelected
-                    ? isHi
-                      ? 'चयनित ✓ · अपॉइंटमेंट लें'
-                      : 'Selected ✓ · Book Slot'
-                    : isHi
-                      ? 'यह डिज़ाइन चुनें'
-                      : 'Select Design'}
+                  {isHi ? tab.hi : tab.en}
                 </button>
-              </div>
-            );
-          })}
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            {filteredItems.map((item) => {
+              const isSelected = selectedOutfit === item.enName;
+              return (
+                <div
+                  key={item.id}
+                  className={`flex flex-col justify-between rounded-2xl border p-4.5 transition-all shadow-lg ${
+                    isSelected
+                      ? 'border-rose-500 bg-rose-950/20 ring-1 ring-rose-500/50'
+                      : 'border-white/10 bg-[#12131b] hover:border-rose-500/40'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between text-xs mb-2">
+                      <span className="rounded-full bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 text-[10px] font-bold text-rose-300">
+                        {item.tag}
+                      </span>
+                      <span className="font-serif font-bold text-rose-300 tabular-nums">
+                        {item.priceLabel}
+                      </span>
+                    </div>
+
+                    <h3 className="font-serif text-sm font-bold text-white leading-snug">
+                      {isHi ? item.hiName : item.enName}
+                    </h3>
+                    <p className="mt-1.5 text-xs text-slate-300 leading-relaxed font-normal">
+                      {isHi ? item.hiNote : item.enNote}
+                    </p>
+
+                    <div className="mt-3 flex items-center gap-1.5 text-[11px] text-amber-300 font-medium">
+                      <Clock className="h-3 w-3" />
+                      <span>{item.leadTime}</span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handleSelectOutfit(item.enName)}
+                    className={`mt-4 w-full rounded-xl py-2.5 text-xs font-bold transition-all shadow-md ${
+                      isSelected
+                        ? 'bg-rose-600 text-white ring-2 ring-rose-400'
+                        : 'bg-gradient-to-r from-pink-600/90 to-rose-600/90 text-white hover:from-pink-600 hover:to-rose-600'
+                    }`}
+                  >
+                    {isSelected
+                      ? isHi
+                        ? 'चयनित ✓ · ट्रायल स्लॉट बुक करें'
+                        : 'Selected ✓ · Book Trial'
+                      : isHi
+                        ? 'यह डिज़ाइन चुनें'
+                        : 'Select Design'}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* Stitching & Appointment Form */}
+      {/* VIP Booking Form */}
       <section
-        id="ab-stitching"
-        className="border-t border-[#edd5dc] bg-white px-4 py-6 sm:px-6"
+        id="aanchal-booking"
+        className="px-4 py-8 sm:px-6 border-t border-white/10 bg-gradient-to-b from-[#0a0b0e] via-[#120a10] to-[#0a0b0e]"
       >
-        <div id="ab-booking" className="grid grid-cols-1 gap-5 md:grid-cols-12">
-          <div className="flex flex-col justify-between rounded-2xl bg-[#6b1224] p-5 text-white md:col-span-5">
+        <div className="mx-auto max-w-4xl grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+          {/* Left Info Column */}
+          <div className="md:col-span-5 rounded-2xl border border-rose-500/40 bg-gradient-to-b from-[#240812] to-[#120509] p-5 sm:p-6 flex flex-col justify-between shadow-xl">
             <div>
-              <p className="text-[11px] font-bold tracking-wider text-[#fde68a]">
-                {isHi ? 'कस्टम टेलरिंग प्रोसेस' : 'BESPOKE PROCESS'}
-              </p>
-              <h2 className="mt-1.5 font-display text-lg font-bold">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-300 uppercase tracking-widest">
+                <Crown className="h-3.5 w-3.5 text-rose-400" />
+                Exclusive VIP Experience
+              </span>
+              <h3 className="mt-2 font-serif text-xl font-bold text-white leading-tight">
                 {isHi
-                  ? '3 आसान स्टेप्स में परफेक्ट फिटिंग'
-                  : '3 Simple Steps to Your Perfect Fit'}
-              </h2>
+                  ? 'पर्सनल ब्राइडल स्टाइलिंग व ट्रायल सेशन'
+                  : 'Personal Bridal Styling & Trial Session'}
+              </h3>
+              <p className="mt-2 text-xs text-rose-100/90 leading-relaxed">
+                {isHi
+                  ? 'हमारे काशीपुर शोरूम में 1-on-1 VIP ट्रायल रूम आरक्षित करें। मास्टर टेलर्स द्वारा सटीक मेज़रमेंट और तुरंत अल्टरेशन।'
+                  : 'Reserve a private trial room at our Kashipur gallery with specialized bridal styling and express custom tailoring.'}
+              </p>
 
-              <ul className="mt-4 space-y-3 text-xs text-rose-100">
-                <li className="flex items-start gap-2.5">
-                  <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#fde68a]" aria-hidden="true" />
+              <div className="mt-5 space-y-3 text-xs text-rose-200">
+                <div className="flex items-start gap-2">
+                  <Check className="h-4 w-4 shrink-0 text-rose-400 mt-0.5" />
                   <span>
-                    <strong className="text-white">01. Fabric &amp; Silhouette:</strong>{' '}
-                    {isHi
-                      ? 'लुकबुक से डिज़ाइन व फैब्रिक चुनें।'
-                      : 'Choose silhouette, shade & embroidery.'}
+                    <strong>Private Trial Suite:</strong> Chandelier ambiance, family seating
                   </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Ruler className="mt-0.5 h-4 w-4 shrink-0 text-[#fde68a]" aria-hidden="true" />
+                </div>
+                <div className="flex items-start gap-2">
+                  <Check className="h-4 w-4 shrink-0 text-rose-400 mt-0.5" />
                   <span>
-                    <strong className="text-white">02. Exact Measurement:</strong>{' '}
-                    {isHi
-                      ? 'बुटीक में या WhatsApp पर नाप भेजें।'
-                      : 'In-boutique measurement or share notes.'}
+                    <strong>Direct Designer Advice:</strong> Fabric, color matching &amp; dupattas
                   </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Scissors className="mt-0.5 h-4 w-4 shrink-0 text-[#fde68a]" aria-hidden="true" />
+                </div>
+                <div className="flex items-start gap-2">
+                  <Check className="h-4 w-4 shrink-0 text-rose-400 mt-0.5" />
                   <span>
-                    <strong className="text-white">03. Trial &amp; Finishing:</strong>{' '}
-                    {isHi
-                      ? 'फाइनल ट्रायल के साथ समय पर डिलीवरी।'
-                      : 'Dedicated fitting trial before final handover.'}
+                    <strong>WhatsApp Connected:</strong> Instant confirmation &amp; digital lookbook
                   </span>
-                </li>
-              </ul>
+                </div>
+              </div>
             </div>
 
-            <div className="mt-5 border-t border-white/15 pt-3 text-[11px] text-rose-100">
-              <Check className="mr-1 inline h-3.5 w-3.5 text-[#fde68a]" aria-hidden="true" />
-              Kashipur Studio · Mon–Sat, 11 AM – 7:30 PM
+            <div className="mt-6 border-t border-rose-500/20 pt-4 text-xs text-rose-200/80">
+              <p className="flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 text-rose-400" />
+                Main Market, Kashipur, Uttarakhand
+              </p>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#edd5dc] bg-[#fdf9f6] p-5 md:col-span-7">
-            <h3 className="font-display text-base font-bold text-[#500a19]">
-              {isHi
-                ? 'फिटिंग / कस्टम ऑर्डर बुक करें'
-                : 'Book Fitting / Custom Order'}
-            </h3>
+          {/* Right Form Column */}
+          <div className="md:col-span-7 rounded-2xl border border-white/10 bg-[#12131b] p-5 sm:p-6 shadow-2xl">
+            <h4 className="font-serif text-base font-bold text-white flex items-center justify-between">
+              <span>{isHi ? 'ब्राइडल अपॉइंटमेंट फॉर्म' : 'Bridal Appointment Form'}</span>
+              <span className="text-[11px] font-sans font-semibold text-rose-400">
+                Fast Confirmation
+              </span>
+            </h4>
 
-            <form onSubmit={handleBookingSubmit} noValidate className="mt-3 space-y-3">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <form onSubmit={handleFormSubmit} className="mt-4 space-y-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label
-                    htmlFor="ab-name"
-                    className="mb-1 block text-[11px] font-bold text-[#6b1224]"
-                  >
-                    {isHi ? 'आपका नाम *' : 'Your Name *'}
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
+                    Client / Bride Name *
                   </label>
                   <input
-                    id="ab-name"
                     type="text"
+                    required
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
-                    placeholder={isHi ? 'पूरा नाम लिखें' : 'Enter full name'}
-                    className="w-full rounded-lg border border-[#edd5dc] bg-white px-3 py-2 text-xs focus:border-[#be123c] focus:outline-none"
+                    placeholder="Enter bride's name"
+                    className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-rose-500 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="ab-phone"
-                    className="mb-1 block text-[11px] font-bold text-[#6b1224]"
-                  >
-                    {isHi ? 'मोबाइल नंबर *' : 'Mobile Number *'}
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
+                    Mobile Number *
                   </label>
                   <input
-                    id="ab-phone"
                     type="tel"
-                    inputMode="numeric"
+                    required
                     maxLength={10}
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="10-digit mobile number"
-                    className="w-full rounded-lg border border-[#edd5dc] bg-white px-3 py-2 text-xs focus:border-[#be123c] focus:outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-rose-500 focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="ab-outfit"
-                    className="mb-1 block text-[11px] font-bold text-[#6b1224]"
-                  >
-                    {isHi ? 'चयनित डिज़ाइन' : 'Selected Design'}
-                  </label>
-                  <select
-                    id="ab-outfit"
-                    value={selectedOutfit}
-                    onChange={(e) => setSelectedOutfit(e.target.value)}
-                    className="w-full rounded-lg border border-[#edd5dc] bg-white px-3 py-2 text-xs focus:border-[#be123c] focus:outline-none"
-                  >
-                    {LOOKBOOK.map((item) => (
-                      <option key={item.id} value={item.enName}>
-                        {isHi ? item.hiName : item.enName} ({item.priceLabel})
-                      </option>
-                    ))}
-                  </select>
-                </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-300 mb-1">
+                  Selected Outfit / डिज़ाइन
+                </label>
+                <select
+                  value={selectedOutfit}
+                  onChange={(e) => setSelectedOutfit(e.target.value)}
+                  className="w-full rounded-xl border border-white/15 bg-[#171a24] px-3 py-2.5 text-xs text-white focus:border-rose-500 focus:outline-none"
+                >
+                  {BRIDAL_LOOKBOOK.map((item) => (
+                    <option key={item.id} value={item.enName}>
+                      {item.enName} ({item.priceLabel})
+                    </option>
+                  ))}
+                </select>
+              </div>
 
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label
-                    htmlFor="ab-date"
-                    className="mb-1 block text-[11px] font-bold text-[#6b1224]"
-                  >
-                    <Calendar className="mr-1 inline h-3 w-3" aria-hidden="true" />
-                    {isHi ? 'विज़िट की तारीख' : 'Preferred Visit Date'}
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
+                    <Calendar className="inline h-3 w-3 mr-1 text-rose-400" />
+                    Wedding / Function Date
                   </label>
                   <input
-                    id="ab-date"
                     type="date"
-                    value={visitDate}
-                    onChange={(e) => setVisitDate(e.target.value)}
-                    className="w-full rounded-lg border border-[#edd5dc] bg-white px-3 py-2 text-xs focus:border-[#be123c] focus:outline-none"
+                    value={weddingDate}
+                    onChange={(e) => setWeddingDate(e.target.value)}
+                    className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2.5 text-xs text-white focus:border-rose-500 focus:outline-none"
                   />
                 </div>
-              </div>
 
-              <div>
-                <span className="mb-1 block text-[11px] font-bold text-[#6b1224]">
-                  {isHi ? 'स्टिचिंग विकल्प' : 'Tailoring Option'}
-                </span>
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setStitchMode('custom')}
-                    className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
-                      stitchMode === 'custom'
-                        ? 'border-[#6b1224] bg-[#6b1224] text-[#fde68a]'
-                        : 'border-[#edd5dc] bg-white text-[#6b1224]'
-                    }`}
+                <div>
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
+                    <Clock className="inline h-3 w-3 mr-1 text-rose-400" />
+                    Preferred Trial Slot
+                  </label>
+                  <select
+                    value={trialSlot}
+                    onChange={(e) => setTrialSlot(e.target.value)}
+                    className="w-full rounded-xl border border-white/15 bg-[#171a24] px-3 py-2.5 text-xs text-white focus:border-rose-500 focus:outline-none"
                   >
-                    {isHi ? 'कस्टम मेज़रमेंट' : 'Custom Tailoring'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setStitchMode('ready')}
-                    className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
-                      stitchMode === 'ready'
-                        ? 'border-[#6b1224] bg-[#6b1224] text-[#fde68a]'
-                        : 'border-[#edd5dc] bg-white text-[#6b1224]'
-                    }`}
-                  >
-                    {isHi ? 'रेडी + अल्टरेशन' : 'Ready + Alteration'}
-                  </button>
+                    <option value="Morning (11:00 AM – 2:00 PM)">Morning (11:00 AM – 2:00 PM)</option>
+                    <option value="Afternoon (2:00 PM – 5:00 PM)">Afternoon (2:00 PM – 5:00 PM)</option>
+                    <option value="Evening (5:00 PM – 8:00 PM)">Evening (5:00 PM – 8:00 PM)</option>
+                  </select>
                 </div>
               </div>
 
               <div>
-                <label
-                  htmlFor="ab-notes"
-                  className="mb-1 block text-[11px] font-bold text-[#6b1224]"
-                >
-                  {isHi ? 'कलर / फंक्शन नोट्स' : 'Colour / Occasion Notes'}
+                <label className="block text-xs font-bold text-slate-300 mb-1">
+                  Color Preference / Occasion Note
                 </label>
                 <input
-                  id="ab-notes"
                   type="text"
-                  value={measurements}
-                  onChange={(e) => setMeasurements(e.target.value)}
-                  placeholder={
-                    isHi
-                      ? 'जैसे: मेहंदी के लिए, मरून या पेस्टल ग्रीन...'
-                      : 'e.g. For Mehndi function, pastel shade preferred'
-                  }
-                  className="w-full rounded-lg border border-[#edd5dc] bg-white px-3 py-2 text-xs focus:border-[#be123c] focus:outline-none"
+                  value={occasionNote}
+                  onChange={(e) => setOccasionNote(e.target.value)}
+                  placeholder="e.g. Need Maroon & Gold velvet for main wedding night, custom blouse"
+                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-rose-500 focus:outline-none"
                 />
               </div>
 
               {formError && (
-                <p
-                  role="alert"
-                  className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700"
-                >
+                <p role="alert" className="text-xs font-bold text-rose-400">
                   {formError}
                 </p>
               )}
 
+              <button
+                type="submit"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-600 via-rose-600 to-pink-500 py-3 text-xs sm:text-sm font-extrabold text-white shadow-xl hover:scale-[1.01] active:scale-95 transition-all"
+              >
+                <Send className="h-4 w-4" />
+                <span>{isHi ? 'VIP ट्रायल अपॉइंटमेंट भेजें' : 'Confirm Trial via WhatsApp'}</span>
+              </button>
+
               {submittedMsg && (
-                <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-2.5 text-xs text-emerald-900">
-                  <div className="flex items-center gap-1.5 font-bold">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-                    <span>
-                      {isHi
-                        ? 'अपॉइंटमेंट अनुरोध WhatsApp बॉट में भेज दिया गया!'
-                        : 'Fitting request synced to WhatsApp Bot!'}
-                    </span>
+                <div className="rounded-xl border border-emerald-500/40 bg-emerald-950/40 p-3.5 text-xs text-emerald-200">
+                  <div className="flex items-center gap-1.5 font-bold text-emerald-300">
+                    <CheckCircle2 className="h-4 w-4" />
+                    <span>Booking Sent to WhatsApp Bot Simulation!</span>
                   </div>
                   <a
                     href={buildWhatsAppUrl(submittedMsg)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1.5 inline-block font-bold text-[#6b1224] underline"
+                    className="mt-2 inline-flex items-center gap-1 font-bold text-rose-300 underline"
                   >
-                    Open on Real WhatsApp →
+                    Open on Real WhatsApp to Gallery Manager →
                   </a>
                 </div>
               )}
-
-              <button
-                type="submit"
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#be123c] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#9f1239]"
-              >
-                <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>
-                  {isHi ? 'WhatsApp पर अपॉइंटमेंट बुक करें' : 'Book Appointment via WhatsApp'}
-                </span>
-              </button>
             </form>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#500a19] px-4 py-4 text-center text-[11px] text-rose-200">
-        Aanchal Designer Boutique · Kashipur · Demo by{' '}
-        <strong className="text-[#fde68a]">Shivay Growth Studio</strong>
+      <footer className="border-t border-white/10 bg-[#07080b] px-4 py-6 text-center text-xs text-slate-400">
+        <p className="font-serif text-sm font-bold text-rose-300">
+          aanchal — The Designer Bridal Gallery · Kashipur
+        </p>
+        <p className="mt-1 text-[11px] text-slate-400">
+          Bridal Lehengas · Indo-Western Cocktail Gowns · Bespoke Tailoring &amp; Trousseau
+        </p>
+        <p className="mt-3 text-[10px] text-slate-500">
+          Powered by Shivay Growth Studio — Digital Growth &amp; Interactive Web Systems for Kashipur
+        </p>
       </footer>
     </div>
   );

@@ -37,6 +37,7 @@ export default function App() {
   const [requestedDemoName, setRequestedDemoName] = useState<string>('');
   const [selectedPlan, setSelectedPlan] = useState<PricingPlan | null>(null);
   const [is3dFullscreen, setIs3dFullscreen] = useState(false);
+  const [agentBotOpen, setAgentBotOpen] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -100,7 +101,7 @@ export default function App() {
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-transparent text-[#211715] transition-colors duration-200 dark:text-slate-100">
       <Spatial3DCanvas theme={theme} />
-      <Navbar language={language} />
+      <Navbar language={language} onOpenAgentBot={() => setAgentBotOpen(true)} />
 
       <main>
         <HeroSection
@@ -110,6 +111,7 @@ export default function App() {
           onChangeTheme={setTheme}
           onOpenWhatsappBot={() => handleOpenDemoById(15, 'whatsapp')}
           onOpenPitchGuide={() => setPitchGuideOpen(true)}
+          onOpenAgentBot={() => setAgentBotOpen(true)}
         />
 
         {/* 3D WebApp Interactive Studio */}
@@ -183,6 +185,11 @@ export default function App() {
         language={language}
         onClose={() => setPitchGuideOpen(false)}
         onOpenDemoById={(id) => handleOpenDemoById(id, 'web')}
+      />
+
+      <LiveAgentBotWidget
+        forceOpen={agentBotOpen}
+        onClose={() => setAgentBotOpen(false)}
       />
     </div>
   );

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Box, Instagram, Menu, X, Youtube } from 'lucide-react';
+import { ArrowUpRight, Bot, Box, Instagram, Menu, X, Youtube } from 'lucide-react';
 import {
   Language,
   STUDIO_INSTAGRAM,
@@ -10,6 +10,7 @@ import {
 
 interface NavbarProps {
   language: Language;
+  onOpenAgentBot?: () => void;
 }
 
 const NAV_ITEMS: { hi: string; en: string; href: string }[] = [
@@ -21,7 +22,7 @@ const NAV_ITEMS: { hi: string; en: string; href: string }[] = [
   { hi: 'संपर्क', en: 'Contact', href: '#contact' },
 ];
 
-export function Navbar({ language }: NavbarProps) {
+export function Navbar({ language, onOpenAgentBot }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -30,15 +31,15 @@ export function Navbar({ language }: NavbarProps) {
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#home"
-          className="flex items-center gap-2.5 whitespace-nowrap shrink-0 text-base font-bold tracking-tight text-[#35100f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#35100f] dark:text-white dark:focus-visible:outline-blue-500"
+          className="flex items-center gap-2 whitespace-nowrap shrink-0 text-sm sm:text-base font-bold tracking-tight text-[#35100f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#35100f] dark:text-white dark:focus-visible:outline-blue-500"
         >
           <span
             aria-hidden="true"
-            className="grid h-8 w-8 place-items-center rounded-lg bg-[#35100f] text-sm font-extrabold text-[#f1d89b] dark:bg-blue-600 dark:text-white"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#35100f] text-sm font-extrabold text-[#f1d89b] dark:bg-blue-600 dark:text-white"
           >
             S
           </span>
-          <span className="font-display">Shivay Growth Studio</span>
+          <span className="font-display truncate max-w-[140px] sm:max-w-none">Shivay Growth Studio</span>
         </a>
 
         {/* Zone 2: 6 concise single-line text links */}
@@ -55,13 +56,24 @@ export function Navbar({ language }: NavbarProps) {
         </nav>
 
         {/* Zone 3: Social Icons & primary action */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
+          {/* Live AI Agent Button right in Navbar */}
+          <button
+            type="button"
+            onClick={onOpenAgentBot}
+            className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg bg-gradient-to-r from-purple-700 via-indigo-600 to-blue-600 px-3 py-1.5 text-xs font-bold text-white shadow-md hover:opacity-95 transition-all"
+          >
+            <Bot className="h-4 w-4 animate-bounce" />
+            <span>{language === 'hi' ? 'AI बॉट' : 'AI Bot'}</span>
+            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+          </button>
+
           <a
             href={STUDIO_YOUTUBE}
             target="_blank"
             rel="noopener noreferrer"
             title={`YouTube: ${STUDIO_YOUTUBE_HANDLE}`}
-            className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#e6d8bd] bg-white text-red-600 hover:bg-rose-50 transition-colors dark:border-white/10 dark:bg-[#0d1426] dark:hover:bg-white/10"
+            className="hidden lg:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#e6d8bd] bg-white text-red-600 hover:bg-rose-50 transition-colors dark:border-white/10 dark:bg-[#0d1426] dark:hover:bg-white/10"
           >
             <Youtube className="h-4 w-4" />
           </a>
@@ -71,7 +83,7 @@ export function Navbar({ language }: NavbarProps) {
             target="_blank"
             rel="noopener noreferrer"
             title={`Instagram: ${STUDIO_INSTAGRAM_HANDLE}`}
-            className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#e6d8bd] bg-white text-pink-600 hover:bg-pink-50 transition-colors dark:border-white/10 dark:bg-[#0d1426] dark:hover:bg-white/10"
+            className="hidden lg:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#e6d8bd] bg-white text-pink-600 hover:bg-pink-50 transition-colors dark:border-white/10 dark:bg-[#0d1426] dark:hover:bg-white/10"
           >
             <Instagram className="h-4 w-4" />
           </a>
@@ -102,7 +114,22 @@ export function Navbar({ language }: NavbarProps) {
           aria-label="Mobile"
           className="border-t border-[#e6d8bd] bg-white px-4 py-4 md:hidden dark:border-white/10 dark:bg-[#0b1120]"
         >
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenAgentBot?.();
+              }}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-purple-700 via-indigo-600 to-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-md"
+            >
+              <Bot className="h-4 w-4 animate-bounce" />
+              <span>{language === 'hi' ? '🤖 AI एजेंट से लाइव बात करें' : '🤖 Live AI Agent Chat'}</span>
+              <span className="rounded-full bg-emerald-400 px-1.5 py-0.5 text-[9px] font-extrabold text-slate-900">
+                LIVE
+              </span>
+            </button>
+
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
@@ -116,7 +143,7 @@ export function Navbar({ language }: NavbarProps) {
             <a
               href="#contact"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#35100f] px-4 py-2.5 text-sm font-semibold text-[#f5dfb1] dark:bg-blue-600 dark:text-white"
+              className="mt-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#35100f] px-4 py-2.5 text-sm font-semibold text-[#f5dfb1] dark:bg-blue-600 dark:text-white"
             >
               <span>{language === 'hi' ? 'फ्री कंसल्टेशन' : 'Free Consultation'}</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

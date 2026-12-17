@@ -50,7 +50,7 @@ function getCtaLabel(demo: BusinessDemo): string {
   if (demo.microSite === 'tiwaritiffin') return 'Open Tiffin Portal + Kitchen Stats';
   if (demo.microSite === 'shivayheritage') return 'Open Heritage Site + Table Booking';
   if (demo.microSite === 'rajendra') return 'Open Saree Store + Cart';
-  if (demo.microSite === 'aanchal') return 'Open Boutique Lookbook + Booking';
+  if (demo.microSite === 'aanchal') return 'Open Bridal Gallery + Fitting Booking';
   if (demo.microSite === 'newlook') return 'Open Lifestyle Store + Bag';
   if (demo.microSite === 'diksha') return 'Open Full Coaching Site + Bot';
   if (demo.microSite === 'disha') return 'Open Free Counselling Site + Bot';

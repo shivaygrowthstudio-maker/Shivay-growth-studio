@@ -412,7 +412,7 @@ export function DemoPreviewModal({
                             : demo.microSite === 'rajendra'
                   ? 'Rajendra Saree Emporium — Saree Catalogue & Cart'
                   : demo.microSite === 'aanchal'
-                    ? 'Aanchal Boutique — Lookbook & Fitting Appointment'
+                    ? 'Aanchal — The Designer Bridal Gallery & VIP Fitting'
                     : demo.microSite === 'newlook'
                       ? 'NEW LOOK — Fashion Storefront, Bag & Lookbook'
                       : demo.microSite === 'diksha'
@@ -751,7 +751,7 @@ export function DemoPreviewModal({
                       setMobilePanel('whatsapp');
                       appendBotExchange(
                         formatted,
-                        `नमस्ते ${cName}! Aanchal Designer Boutique में "${outfit}" के लिए आपका फिटिंग अपॉइंटमेंट व स्टिचिंग अनुरोध दर्ज हो गया है।`
+                        `नमस्ते ${cName}! Aanchal — The Designer Bridal Gallery में "${outfit}" के लिए आपका VIP ट्रायल व फिटिंग अनुरोध प्राप्त हो गया है। हमारी ब्राइडल कंसल्टेंट टीम आपसे जल्द संपर्क करेगी।`
                       );
                     }}
                   />
