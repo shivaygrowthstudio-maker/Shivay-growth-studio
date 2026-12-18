@@ -202,7 +202,7 @@ export function DikshaClassesDemoSite({ onSubmitToBot }: DikshaClassesDemoSitePr
                 src={BANNER_IMAGE_PATH}
                 alt="Diksha Classes official card banner Kashipur Jaspur Khurd Rudrapur"
                 onError={() => setImgError(true)}
-                className="w-full h-auto object-contain transition-transform duration-500 hover:scale-[1.01]"
+                className="m-0 block h-auto w-full max-w-full p-0"
               />
             ) : (
               <div className="p-8 text-center bg-black border border-amber-500/30">

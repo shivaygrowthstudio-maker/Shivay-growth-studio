@@ -15,7 +15,7 @@ import {
   Users,
   Utensils,
 } from 'lucide-react';
-import { buildWhatsAppUrl, WHATSAPP_NUMBER } from '../data/demos';
+import { buildWhatsAppUrl, STUDIO_IMAGES, WHATSAPP_NUMBER } from '../data/demos';
 
 interface TiwariTiffinDemoSiteProps {
   onSubmitToBot: (
@@ -422,7 +422,7 @@ export function TiwariTiffinDemoSite({ onSubmitToBot }: TiwariTiffinDemoSiteProp
   return (
     <div className="relative bg-[#f3f6f3] text-[#26372e]">
       {/* Forest Green Header */}
-      <header className="rounded-b-3xl bg-gradient-to-br from-[#173f32] to-[#245943] px-4 py-4 text-white">
+      <header className="bg-gradient-to-br from-[#173f32] to-[#245943] px-4 py-4 text-white">
         <div className="flex items-center justify-between gap-2">
           <div>
             <h1 className="flex items-center gap-2 font-display text-lg font-extrabold sm:text-xl">
@@ -449,6 +449,17 @@ export function TiwariTiffinDemoSite({ onSubmitToBot }: TiwariTiffinDemoSiteProp
           </button>
         </div>
       </header>
+
+      {/* Official Tiwari Ji Tiffin Banner */}
+      <div className="relative m-0 w-full overflow-hidden border-b border-[#dce3dd] bg-white p-0">
+        <img
+          src={STUDIO_IMAGES.tiwariTiffinBanner}
+          alt="Tiwari Ji Tiffin — Ghar Ka Swad, Har Din"
+          loading="lazy"
+          decoding="async"
+          className="m-0 block h-auto w-full max-w-full p-0"
+        />
+      </div>
 
       {/* Sticky 7-Tab Navigation */}
       <nav

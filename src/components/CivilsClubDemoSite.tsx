@@ -182,6 +182,17 @@ export function CivilsClubDemoSite({ onSubmitToBot }: CivilsClubDemoSiteProps) {
         <a href="#cc-faq" className="hover:text-[#d6ad60]">FAQ</a>
       </nav>
 
+      {/* Official The Civils Club Banner */}
+      <div className="relative m-0 w-full overflow-hidden border-b border-[#d6ad60]/30 bg-[#0d1f35] p-0">
+        <img
+          src={STUDIO_IMAGES.civilsClubBanner}
+          alt="The Civils Club — Building Better Together"
+          loading="lazy"
+          decoding="async"
+          className="m-0 block h-auto w-full max-w-full p-0"
+        />
+      </div>
+
       {/* Hero */}
       <div id="cc-home" className="relative overflow-hidden px-5 py-9 text-center text-white">
         {!imgError ? (

@@ -365,7 +365,7 @@ export function DemoShowcase({ onSelectDemo, theme = 'dark' }: DemoShowcaseProps
                   );
                 }
               }}
-              className="stage-perspective-3d relative z-10 flex h-[355px] items-center justify-center px-4 py-6 touch-pan-y sm:h-[395px]"
+              className="stage-perspective-3d relative z-10 flex min-h-[480px] items-center justify-center px-4 py-10 touch-pan-y sm:min-h-[680px]"
             >
               {coverflowCards.map(({ offset, idx, demo }) => {
                 const isCenter = offset === 0;

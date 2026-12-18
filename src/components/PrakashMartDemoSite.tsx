@@ -242,6 +242,17 @@ export function PrakashMartDemoSite({ onSubmitToBot }: PrakashMartDemoSiteProps)
         </button>
       </header>
 
+      {/* Official Prakash Mart Grocery Storefront Banner */}
+      <div className="relative m-0 w-full overflow-hidden border-b border-[#dce8de] bg-white p-0">
+        <img
+          src={STUDIO_IMAGES.prakashMartBanner}
+          alt="Prakash Mart Grocery — Quality, Variety, Value Neighborhood Store"
+          loading="lazy"
+          decoding="async"
+          className="m-0 block h-auto w-full max-w-full p-0"
+        />
+      </div>
+
       {/* Hero Banner */}
       <div className="mx-3 mt-3 overflow-hidden rounded-2xl bg-gradient-to-br from-[#12572f] to-[#279b58] p-5 text-white sm:mx-4">
         <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-12">

@@ -28,7 +28,7 @@ interface AanchalBoutiqueDemoSiteProps {
 type SiteLang = 'hi' | 'en';
 type BridalFilter = 'all' | 'bridal' | 'gowns' | 'festive' | 'bespoke';
 
-const STOREFRONT_IMG = STUDIO_IMAGES.boutique;
+const STOREFRONT_IMG = STUDIO_IMAGES.aanchalStorefront;
 
 interface LookbookItem {
   id: string;
@@ -264,7 +264,7 @@ export function AanchalBoutiqueDemoSite({
                 src={STOREFRONT_IMG}
                 alt="Aanchal The Designer Bridal Gallery Kashipur storefront with illuminated lehengas and chandeliers"
                 onError={() => setImgError(true)}
-                className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.01]"
+                className="m-0 block h-auto w-full max-w-full p-0"
               />
             ) : (
               <div className="p-12 text-center bg-black border border-rose-500/30">

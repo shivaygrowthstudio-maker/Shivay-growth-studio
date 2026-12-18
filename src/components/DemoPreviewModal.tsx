@@ -354,16 +354,16 @@ export function DemoPreviewModal({
         </div>
 
         {/* Split Body: Left Website Preview + Right WhatsApp Bot Simulator */}
-        <div className="grid flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-12 lg:overflow-hidden">
+        <div className="grid flex-1 min-w-0 grid-cols-1 overflow-y-auto overflow-x-hidden lg:grid-cols-12 lg:overflow-hidden">
           {/* LEFT PANEL: Interactive Website / Store Preview */}
           <div
             className={`${
               fullSiteView
                 ? 'lg:col-span-12'
                 : 'lg:col-span-7 lg:border-r lg:border-[#e6d8bd] lg:dark:border-white/10'
-            } lg:block lg:overflow-y-auto ${
+            } min-w-0 lg:block lg:overflow-y-auto ${
               mobilePanel === 'web' ? 'block' : 'hidden'
-            } bg-[#faf5ec] p-4 sm:p-5 dark:bg-[#070b14]`}
+            } bg-[#faf5ec] p-3 sm:p-5 dark:bg-[#070b14]`}
           >
             <div className="mb-3 flex items-center justify-between gap-2">
               <span className="text-xs font-bold tracking-wider text-[#8a6016] dark:text-sky-400">
@@ -433,9 +433,9 @@ export function DemoPreviewModal({
             </div>
 
             {/* Simulated Browser Frame */}
-            <div className="flex justify-center">
+            <div className="flex w-full min-w-0 justify-center">
               <div
-                className={`w-full overflow-hidden rounded-xl border border-[#e6d8bd] bg-white shadow-lg transition-all duration-200 dark:border-white/10 dark:bg-[#0b1120] ${
+                className={`w-full min-w-0 overflow-hidden rounded-xl border border-[#e6d8bd] bg-white shadow-lg transition-all duration-200 dark:border-white/10 dark:bg-[#0b1120] ${
                   viewportMode === 'mobile' ? 'max-w-xs' : 'max-w-full'
                 }`}
               >

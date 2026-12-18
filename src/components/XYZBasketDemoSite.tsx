@@ -262,6 +262,17 @@ export function XYZBasketDemoSite({ onSubmitToBot }: XYZBasketDemoSiteProps) {
         </div>
       </header>
 
+      {/* Official XYZ Basket 16:9 Banner */}
+      <div className="relative m-0 w-full overflow-hidden border-b border-[#e5ebe6] bg-white p-0">
+        <img
+          src={STUDIO_IMAGES.xyzBasketBanner}
+          alt="XYZ Basket — Everyday Fresh Deal Up to 50% Off · Order Now +91-95682 74189"
+          loading="lazy"
+          decoding="async"
+          className="m-0 block h-auto w-full max-w-full p-0"
+        />
+      </div>
+
       {/* Hero Banner */}
       <div className="mx-3 mt-3 overflow-hidden rounded-2xl bg-gradient-to-br from-[#14532d] to-[#238449] p-5 text-white sm:mx-4">
         <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-12">

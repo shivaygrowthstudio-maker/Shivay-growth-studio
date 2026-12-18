@@ -355,6 +355,17 @@ export function NewLookFashionDemoSite({
         </div>
       </header>
 
+      {/* Official NEW LOOK Fashion Banner */}
+      <div className="relative m-0 w-full overflow-hidden border-b border-[#f1dce4] bg-white p-0">
+        <img
+          src={STUDIO_IMAGES.newLookBanner}
+          alt="New Look Fashion — Be You, Be Bold, Be New"
+          loading="lazy"
+          decoding="async"
+          className="m-0 block h-auto w-full max-w-full p-0"
+        />
+      </div>
+
       {/* Editorial Hero */}
       <section
         id="nl-home"

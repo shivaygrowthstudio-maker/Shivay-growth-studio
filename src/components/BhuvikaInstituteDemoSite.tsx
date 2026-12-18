@@ -170,6 +170,17 @@ export function BhuvikaInstituteDemoSite({
         </button>
       </header>
 
+      {/* Official Bhuvika Institute Banner */}
+      <div className="relative m-0 w-full overflow-hidden border-b border-[#d7deea] bg-white p-0">
+        <img
+          src={STUDIO_IMAGES.bhuvikaInstituteBanner}
+          alt="Bhuvika Institute — Learn, Grow, Lead"
+          loading="lazy"
+          decoding="async"
+          className="m-0 block h-auto w-full max-w-full p-0"
+        />
+      </div>
+
       {/* Hero Section */}
       <section id="bi-home" className="relative overflow-hidden bg-[#101d3a] px-5 py-10 text-center text-white">
         {!heroImgError ? (

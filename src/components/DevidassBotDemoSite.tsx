@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { MessageCircle, Send, X } from 'lucide-react';
+import { STUDIO_IMAGES } from '../data/demos';
 
 interface DevidassBotDemoSiteProps {
   onSubmitToBot: (formattedMessage: string, customerName: string, summary: string) => void;
@@ -184,6 +185,17 @@ export function DevidassBotDemoSite({ onSubmitToBot }: DevidassBotDemoSiteProps)
           </button>
         </div>
       </header>
+
+      {/* Official Devidass Cake Assistant Banner */}
+      <div className="relative m-0 w-full overflow-hidden border-b border-[#e8edf4] bg-white p-0">
+        <img
+          src={STUDIO_IMAGES.devidassCakeAssistantBanner}
+          alt="Devidass Cake Assistant — Better Cakes, Sweeter Memories"
+          loading="lazy"
+          decoding="async"
+          className="m-0 block h-auto w-full max-w-full p-0"
+        />
+      </div>
 
       {/* Hero */}
       <section

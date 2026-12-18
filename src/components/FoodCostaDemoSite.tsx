@@ -366,11 +366,11 @@ export function FoodCostaDemoSite({ onSubmitToBot }: FoodCostaDemoSiteProps) {
                 </a>
               </div>
             </div>
-            <div className="relative h-52 overflow-hidden md:col-span-5 md:h-full md:min-h-[260px]">
+            <div className="relative m-0 w-full overflow-hidden p-0 md:col-span-5 md:self-center">
               <img
                 src={STUDIO_IMAGES.foodcostaStorefront}
                 alt="FoodCosta Kashipur Official Storefront — Shakes Pizza Maggi Burger"
-                className="h-full w-full object-cover"
+                className="m-0 block h-auto w-full max-w-full p-0"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-3 text-[11px] font-bold text-[#fde047]">
                 Official Kashipur Café Storefront · Open Daily

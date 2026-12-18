@@ -155,7 +155,11 @@ export default function App() {
 
         <ServicesAndProcess language={language} />
         <DemoShowcase theme={theme} onSelectDemo={(demo) => handleOpenDemo(demo, 'web')} />
-        <AgencySections language={language} onSelectPlan={handleSelectPlan} />
+        <AgencySections
+          language={language}
+          onSelectPlan={handleSelectPlan}
+          onOpenDemoById={(id) => handleOpenDemoById(id, 'web')}
+        />
         <ContactSection
           language={language}
           preselectedDemoName={requestedDemoName}

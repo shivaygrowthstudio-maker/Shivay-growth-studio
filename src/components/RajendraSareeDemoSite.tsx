@@ -255,6 +255,17 @@ export function RajendraSareeDemoSite({ onSubmitToBot }: RajendraSareeDemoSitePr
         </button>
       </header>
 
+      {/* Official Rajendra Saree Emporium Banner */}
+      <div className="relative m-0 w-full overflow-hidden border-b border-[#e4d4d9] bg-white p-0">
+        <img
+          src={STUDIO_IMAGES.rajendraSareeBanner}
+          alt="Rajendra Saree Emporium — Tradition, Quality, Elegance for Every Occasion"
+          loading="lazy"
+          decoding="async"
+          className="m-0 block h-auto w-full max-w-full p-0"
+        />
+      </div>
+
       {/* Hero Section */}
       <section
         id="rs-home"

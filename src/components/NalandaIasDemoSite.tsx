@@ -407,11 +407,11 @@ export function NalandaIasDemoSite({ onSubmitToBot }: NalandaIasDemoSiteProps) {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border-2 border-[#fde047]/60 bg-white shadow-xl md:col-span-6">
+          <div className="m-0 overflow-hidden rounded-2xl border-2 border-[#fde047]/60 bg-white p-0 shadow-xl md:col-span-6">
             <img
               src={STUDIO_IMAGES.nalandaBanner}
               alt="Nalanda IAS Kashipur Official Banner — V.K. Shukla & Abhishek Bhardwaj"
-              className="h-56 w-full object-cover sm:h-64"
+              className="m-0 block h-auto w-full max-w-full p-0"
             />
           </div>
         </div>

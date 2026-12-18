@@ -18,7 +18,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { buildWhatsAppUrl } from '../data/demos';
+import { buildWhatsAppUrl, STUDIO_IMAGES } from '../data/demos';
 
 interface HerculisGymDemoSiteProps {
   onSubmitToBot: (
@@ -406,6 +406,17 @@ export function HerculisGymDemoSite({ onSubmitToBot }: HerculisGymDemoSiteProps)
           </div>
         )}
       </header>
+
+      {/* Official Herculis Gym Banner */}
+      <div className="relative m-0 w-full overflow-hidden border-b border-[#252a3b] bg-[#090b18] p-0">
+        <img
+          src={STUDIO_IMAGES.herculisGymBanner}
+          alt="Herculis Gym — Discipline Builds Legacy"
+          loading="lazy"
+          decoding="async"
+          className="m-0 block h-auto w-full max-w-full p-0"
+        />
+      </div>
 
       {/* Hero Section */}
       <section

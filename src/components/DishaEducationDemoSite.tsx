@@ -235,6 +235,17 @@ export function DishaEducationDemoSite({ onSubmitToBot }: DishaEducationDemoSite
         </button>
       </header>
 
+      {/* Official Disha Education Banner */}
+      <div className="relative m-0 w-full overflow-hidden border-b border-[#dce9df] bg-white p-0">
+        <img
+          src={STUDIO_IMAGES.dishaEducationBanner}
+          alt="Disha Education — Learn, Grow, Achieve"
+          loading="lazy"
+          decoding="async"
+          className="m-0 block h-auto w-full max-w-full p-0"
+        />
+      </div>
+
       {/* Hero Section */}
       <section
         id="de-home"

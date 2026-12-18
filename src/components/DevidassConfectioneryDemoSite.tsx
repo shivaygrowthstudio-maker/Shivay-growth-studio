@@ -14,6 +14,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { STUDIO_IMAGES } from '../data/demos';
 
 interface DevidassConfectioneryDemoSiteProps {
   onSubmitToBot: (formattedMessage: string, customerName: string, summary: string) => void;
@@ -690,6 +691,17 @@ export function DevidassConfectioneryDemoSite({
         {/* HOME PAGE */}
         {page === 'home' && (
           <div>
+            {/* Official Storefront Photo: Devidass Confectionery & Bakers */}
+            <div className="relative m-0 w-full overflow-hidden border-b border-[#d7a65b]/30 p-0">
+              <img
+                src={STUDIO_IMAGES.devidassStorefront}
+                alt="Devidass Confectionery & Bakers — Bake the world a better place storefront"
+                loading="lazy"
+                decoding="async"
+                className="m-0 block h-auto w-full max-w-full p-0"
+              />
+            </div>
+
             {/* Hero */}
             <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 md:grid-cols-2 md:py-14">
               <div>

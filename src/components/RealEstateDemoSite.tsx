@@ -307,11 +307,11 @@ export function RealEstateDemoSite({ onSubmitToBot }: RealEstateDemoSiteProps) {
 
       {/* Official Storefront Showcase Banner */}
       <div className="mx-auto max-w-5xl px-4 pt-4 sm:px-5">
-        <div className="relative overflow-hidden rounded-2xl border-2 border-[#1e3a8a]/30 bg-[#0b1329] shadow-lg">
+        <div className="relative m-0 overflow-hidden rounded-2xl border-2 border-[#1e3a8a]/30 bg-[#0b1329] p-0 shadow-lg">
           <img
             src={STUDIO_IMAGES.realestateStorefront}
             alt="Property and Plot Listing Buy Sell Rent storefront office in Kashipur"
-            className="h-52 w-full object-cover object-center sm:h-64"
+            className="m-0 block h-auto w-full max-w-full p-0"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-2 p-4 text-white">

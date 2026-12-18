@@ -21,6 +21,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { STUDIO_IMAGES } from '../data/demos';
 
 interface PrimeHospitalDemoSiteProps {
   onSubmitToBot: (formattedMessage: string, customerName: string, summary: string) => void;
@@ -989,6 +990,17 @@ export function PrimeHospitalDemoSite({ onSubmitToBot }: PrimeHospitalDemoSitePr
           {/* DASHBOARD */}
           {page === 'dashboard' && (
             <div>
+              {/* Official Prime Hospital Banner */}
+              <div className="mb-4 overflow-hidden rounded-xl border border-slate-200 bg-white p-0 shadow-xs">
+                <img
+                  src={STUDIO_IMAGES.primeHospitalBanner}
+                  alt="Prime Hospital — Compassion Today, Healthier Tomorrow"
+                  loading="lazy"
+                  decoding="async"
+                  className="m-0 block h-auto w-full max-w-full p-0"
+                />
+              </div>
+
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h1 className="text-xl font-bold text-[#172554]">Hospital Dashboard</h1>

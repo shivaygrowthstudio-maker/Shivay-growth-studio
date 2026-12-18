@@ -9,6 +9,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { STUDIO_IMAGES } from '../data/demos';
 
 interface GlamourSalonDemoSiteProps {
   onSubmitToBot: (formattedMessage: string, customerName: string, summary: string) => void;
@@ -310,6 +311,17 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
           ))}
         </div>
       )}
+
+      {/* Official GLAMOUR STUDIO Banner */}
+      <div className="relative m-0 w-full overflow-hidden border-b border-white/15 bg-[#120d17] p-0">
+        <img
+          src={STUDIO_IMAGES.glamourStudioBanner}
+          alt="Glamour Studio — Be Bold, Be You, Be Glamorous"
+          loading="lazy"
+          decoding="async"
+          className="m-0 block h-auto w-full max-w-full p-0"
+        />
+      </div>
 
       {/* HERO */}
       <div

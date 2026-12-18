@@ -945,6 +945,15 @@ export function HeroSection({
                           <span>Mobile Ready</span>
                         </div>
                         <div className="rounded-lg border border-[#e6d8bd] bg-white p-3.5 dark:border-transparent dark:bg-[#111b33]">
+                          <div className="mb-2.5 overflow-hidden rounded-lg border border-[#e6d8bd] dark:border-white/10">
+                            <img
+                              src={STUDIO_IMAGES.weekendKitchenBanner}
+                              alt="Weekend Kitchen banner preview"
+                              loading="lazy"
+                              decoding="async"
+                              className="aspect-video w-full bg-[#121c17] object-contain"
+                            />
+                          </div>
                           <p className="font-display text-sm font-bold text-[#35100f] dark:text-white">
                             Weekend Kitchen
                           </p>

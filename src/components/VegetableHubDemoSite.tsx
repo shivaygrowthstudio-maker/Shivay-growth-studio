@@ -14,7 +14,7 @@ import {
   Sunrise,
   Trash2,
 } from 'lucide-react';
-import { buildWhatsAppUrl } from '../data/demos';
+import { buildWhatsAppUrl, STUDIO_IMAGES } from '../data/demos';
 
 interface VegetableHubDemoSiteProps {
   onSubmitToBot: (
@@ -193,7 +193,7 @@ export function VegetableHubDemoSite({ onSubmitToBot }: VegetableHubDemoSiteProp
   return (
     <div className="bg-[#f5f8f5] text-[#1d3025]">
       {/* Gradient Green Top Header + Search Hero */}
-      <header className="rounded-b-3xl bg-gradient-to-br from-[#0c6335] to-[#21a45b] px-4 pt-4 pb-6 text-white shadow-sm sm:px-5">
+      <header className="bg-gradient-to-br from-[#0c6335] to-[#21a45b] px-4 pt-4 pb-6 text-white shadow-sm sm:px-5">
         <div className="flex items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-1.5 font-display text-lg font-black tracking-tight sm:text-xl">
@@ -243,6 +243,17 @@ export function VegetableHubDemoSite({ onSubmitToBot }: VegetableHubDemoSiteProp
           </div>
         </div>
       </header>
+
+      {/* Official Kashipur Vegetable Hub Banner */}
+      <div className="relative m-0 w-full overflow-hidden border-b border-[#d5e3d8] bg-white p-0">
+        <img
+          src={STUDIO_IMAGES.vegetableHubBanner}
+          alt="Kashipur Vegetable Hub — Best food and vegetable delivery service provider"
+          loading="lazy"
+          decoding="async"
+          className="m-0 block h-auto w-full max-w-full p-0"
+        />
+      </div>
 
       {/* Main Storefront Content */}
       <main className="mx-auto max-w-3xl px-4 py-4">

@@ -9,6 +9,7 @@ import {
   Store,
   MessageSquare,
 } from 'lucide-react';
+import { STUDIO_IMAGES } from '../data/demos';
 
 interface WeekendKitchenItem {
   id: string;
@@ -103,9 +104,9 @@ export function WeekendKitchenDemoSite({
   };
 
   return (
-    <div className="bg-[#faf5ec] text-[#211715] min-h-[560px] dark:bg-[#070b14] dark:text-slate-100 flex flex-col font-sans">
+    <div className="bg-[#faf5ec] text-[#211715] min-h-[560px] w-full min-w-0 overflow-x-hidden dark:bg-[#070b14] dark:text-slate-100 flex flex-col font-sans">
       {/* Top Banner */}
-      <div className="bg-[#173b2b] text-[#ffd49b] px-4 py-3 flex items-center justify-between border-b border-[#245943]">
+      <div className="bg-[#173b2b] text-[#ffd49b] px-3 sm:px-4 py-3 flex items-center justify-between gap-2 border-b border-[#245943]">
         <div className="flex items-center gap-2">
           <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#f28b35] text-[#173b2b] font-bold">
             W
@@ -120,6 +121,17 @@ export function WeekendKitchenDemoSite({
             🟢 Live Store
           </span>
         </div>
+      </div>
+
+      {/* Promotional Hero Banner */}
+      <div className="relative m-0 w-full overflow-hidden border-b border-[#e6d8bd] p-0 dark:border-white/10">
+        <img
+          src={STUDIO_IMAGES.weekendKitchenBanner}
+          alt="Weekend Kitchen — Cook, Eat, Enjoy: Easy Recipes, Healthy Dishes, Special Treats, Quick Snacks"
+          loading="lazy"
+          decoding="async"
+          className="m-0 block h-auto w-full max-w-full p-0"
+        />
       </div>
 
       {/* Tabs */}
@@ -177,6 +189,30 @@ export function WeekendKitchenDemoSite({
                 </div>
               </div>
             ))}
+
+            {/* Official Menu Flyer: Weekend Kitchen by Ivaan */}
+            <div className="md:col-span-2 overflow-hidden rounded-xl border border-[#e6d8bd] bg-white shadow-xs dark:border-white/10 dark:bg-[#111b33]">
+              <div className="relative m-0 w-full overflow-hidden border-b border-[#e6d8bd] p-0 dark:border-white/10">
+                <img
+                  src={STUDIO_IMAGES.weekendKitchenIvaan}
+                  alt="Weekend Kitchen by Ivaan — Homemade Food Made with Love Menu Flyer"
+                  loading="lazy"
+                  decoding="async"
+                  className="m-0 block h-auto w-full max-w-full p-0"
+                />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs">
+                <span className="font-display font-bold text-[#35100f] dark:text-white">
+                  Weekend Kitchen by Ivaan · Homemade Food Menu
+                </span>
+                <a
+                  href="tel:9873418744"
+                  className="font-bold text-[#f28b35] hover:underline"
+                >
+                  Order Now: 9873418744
+                </a>
+              </div>
+            </div>
           </div>
         ) : (
           <div className="space-y-4">

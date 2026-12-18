@@ -203,6 +203,17 @@ export function ShivayHeritageDemoSite({
         </div>
       </header>
 
+      {/* Official Shivay Since 1964 Banner */}
+      <div className="relative m-0 w-full overflow-hidden border-b border-[#c9a45c]/30 bg-[#0d0706] p-0">
+        <img
+          src={STUDIO_IMAGES.shivayHeritageBanner}
+          alt="Shivay Since 1964 Heritage Restaurant Emblem"
+          loading="lazy"
+          decoding="async"
+          className="m-0 block h-auto w-full max-w-full p-0"
+        />
+      </div>
+
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-[#190706] px-5 py-12 text-white sm:py-16">
         {!heroImgErr ? (

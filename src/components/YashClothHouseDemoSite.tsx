@@ -9,6 +9,7 @@ import {
   Sparkles,
   Store,
 } from 'lucide-react';
+import { STUDIO_IMAGES } from '../data/demos';
 
 interface ClothItem {
   id: string;
@@ -131,21 +132,32 @@ export function YashClothHouseDemoSite({
   };
 
   return (
-    <div className="bg-[#fffdf8] text-[#211715] min-h-[580px] dark:bg-[#070b14] dark:text-slate-100 flex flex-col font-sans">
+    <div className="bg-[#fffdf8] text-[#211715] min-h-[580px] w-full min-w-0 overflow-x-hidden dark:bg-[#070b14] dark:text-slate-100 flex flex-col font-sans">
       {/* Top Banner */}
-      <div className="bg-[#6b1d1a] text-[#f5dfb1] px-4 py-3 flex items-center justify-between border-b border-[#8a2522]">
+      <div className="bg-[#6b1d1a] text-[#f5dfb1] px-3 sm:px-4 py-3 flex items-center justify-between gap-2 border-b border-[#8a2522]">
         <div className="flex items-center gap-2">
           <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#c9a45c] text-[#1a0b0a] font-bold">
             Y
           </span>
           <div>
             <h4 className="font-display text-sm font-bold text-white">Yash Cloth House</h4>
-            <p className="text-[11px] text-[#f5dfb1]/80">Front of Vaishali Colony, Sugar Factory Road, Kashipur</p>
+            <p className="text-[11px] text-[#f5dfb1]/80">Sugar Factory Road, Vaishali Colony, Kashipur · 6397610587</p>
           </div>
         </div>
-        <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300 border border-emerald-500/30">
+        <span className="shrink-0 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300 border border-emerald-500/30">
           ✨ Live Showroom
         </span>
+      </div>
+
+      {/* Official Storefront Promotional Banner */}
+      <div className="relative m-0 w-full overflow-hidden border-b border-[#e6d8bd] p-0 dark:border-white/10">
+        <img
+          src={STUDIO_IMAGES.yashClothBanner}
+          alt="Yash Cloth House — Fashion for Everyone Always: Men's Wear, Women's Wear, Kids Wear, Fabrics & Stitching Available"
+          loading="lazy"
+          decoding="async"
+          className="m-0 block h-auto w-full max-w-full p-0"
+        />
       </div>
 
       {/* Tabs */}

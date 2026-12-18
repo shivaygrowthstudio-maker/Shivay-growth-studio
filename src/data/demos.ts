@@ -20,6 +20,27 @@ import dikshaBannerImg from '../assets/images/diksha_classes_banner.jpg';
 import realestateStorefrontImg from '../assets/images/realestate_property_storefront.jpg';
 import foodcostaStorefrontImg from '../assets/images/foodcosta_kashipur_storefront.jpg';
 import nalandaBannerImg from '../assets/images/nalanda_ias_kashipur_banner.jpg';
+import weekendKitchenBannerImg from '../assets/images/weekend_kitchen_banner.jpg';
+import yashClothBannerImg from '../assets/images/yash_cloth_house_banner.jpg';
+import aanchalStorefrontImg from '../assets/images/aanchal_bridal_storefront.jpg';
+import vegetableHubBannerImg from '../assets/images/kashipur_vegetable_hub_banner.jpg';
+import weekendKitchenIvaanImg from '../assets/images/weekend_kitchen_ivaan_flyer.jpg';
+import xyzBasketBannerImg from '../assets/images/xyz_basket_banner.jpg';
+import devidassStorefrontImg from '../assets/images/devidass_storefront.jpg';
+import newLookBannerImg from '../assets/images/new_look_fashion_banner.jpg';
+import shivayHeritageBannerImg from '../assets/images/shivay_since_1964_banner.jpg';
+import tiwariTiffinBannerImg from '../assets/images/tiwari_ji_tiffin_banner.jpg';
+import rajendraSareeBannerImg from '../assets/images/rajendra_saree_emporium_banner.jpg';
+import prakashMartBannerImg from '../assets/images/prakash_mart_grocery_banner.jpg';
+import herculisGymBannerImg from '../assets/images/herculis_gym_banner.jpg';
+import civilsClubBannerImg from '../assets/images/the_civils_club_banner.jpg';
+import devidassSaasBannerImg from '../assets/images/devidass_bakery_saas_banner.jpg';
+import glamourStudioBannerImg from '../assets/images/glamour_studio_banner.jpg';
+import primeHospitalBannerImg from '../assets/images/prime_hospital_banner.jpg';
+import devidassCakeAssistantBannerImg from '../assets/images/devidass_cake_assistant_banner.jpg';
+import dishaEducationBannerImg from '../assets/images/disha_education_banner.jpg';
+import bhuvikaInstituteBannerImg from '../assets/images/bhuvika_institute_banner.jpg';
+import onlineLearningBannerImg from '../assets/images/online_learning_banner.jpg';
 
 export type Language = 'hi' | 'en';
 export type DemoCategory =
@@ -173,6 +194,27 @@ export const STUDIO_IMAGES = {
   realestateStorefront: realestateStorefrontImg,
   foodcostaStorefront: foodcostaStorefrontImg,
   nalandaBanner: nalandaBannerImg,
+  weekendKitchenBanner: weekendKitchenBannerImg,
+  yashClothBanner: yashClothBannerImg,
+  aanchalStorefront: aanchalStorefrontImg,
+  vegetableHubBanner: vegetableHubBannerImg,
+  weekendKitchenIvaan: weekendKitchenIvaanImg,
+  xyzBasketBanner: xyzBasketBannerImg,
+  devidassStorefront: devidassStorefrontImg,
+  newLookBanner: newLookBannerImg,
+  shivayHeritageBanner: shivayHeritageBannerImg,
+  tiwariTiffinBanner: tiwariTiffinBannerImg,
+  rajendraSareeBanner: rajendraSareeBannerImg,
+  prakashMartBanner: prakashMartBannerImg,
+  herculisGymBanner: herculisGymBannerImg,
+  civilsClubBanner: civilsClubBannerImg,
+  devidassSaasBanner: devidassSaasBannerImg,
+  glamourStudioBanner: glamourStudioBannerImg,
+  primeHospitalBanner: primeHospitalBannerImg,
+  devidassCakeAssistantBanner: devidassCakeAssistantBannerImg,
+  dishaEducationBanner: dishaEducationBannerImg,
+  bhuvikaInstituteBanner: bhuvikaInstituteBannerImg,
+  onlineLearningBanner: onlineLearningBannerImg,
 } as const;
 
 // Configure studio contact details here
@@ -232,7 +274,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#f28b35',
       accentText: '#ffd49b',
     },
-    imageSrc: STUDIO_IMAGES.restaurant,
+    imageSrc: STUDIO_IMAGES.weekendKitchenBanner,
     heroActionLabel: 'Order Weekend Menu',
     microSite: 'weekendkitchen',
     sampleItems: [
@@ -258,7 +300,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#168447',
       accentText: '#ffce69',
     },
-    imageSrc: STUDIO_IMAGES.retail,
+    imageSrc: STUDIO_IMAGES.vegetableHubBanner,
     heroActionLabel: 'Order Fresh Stock',
     microSite: 'vegetablehub',
     sampleItems: [
@@ -284,7 +326,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#168b45',
       accentText: '#ffd166',
     },
-    imageSrc: STUDIO_IMAGES.retail,
+    imageSrc: STUDIO_IMAGES.prakashMartBanner,
     heroActionLabel: 'Shop Groceries',
     microSite: 'prakash',
     sampleItems: [
@@ -310,7 +352,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#245943',
       accentText: '#ed9145',
     },
-    imageSrc: STUDIO_IMAGES.restaurant,
+    imageSrc: STUDIO_IMAGES.tiwariTiffinBanner,
     heroActionLabel: 'Open Tiffin Admin',
     microSite: 'tiwaritiffin',
     sampleItems: [
@@ -336,7 +378,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#f97316',
       accentText: '#fed7aa',
     },
-    imageSrc: STUDIO_IMAGES.retail,
+    imageSrc: STUDIO_IMAGES.xyzBasketBanner,
     heroActionLabel: 'Shop Basket',
     microSite: 'xyzbasket',
     sampleItems: [
@@ -362,7 +404,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#551b19',
       accentText: '#f1d89b',
     },
-    imageSrc: STUDIO_IMAGES.restaurant,
+    imageSrc: STUDIO_IMAGES.shivayHeritageBanner,
     heroActionLabel: 'Reserve Heritage Table',
     microSite: 'shivayheritage',
     sampleItems: [
@@ -414,7 +456,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#9b315c',
       accentText: '#fde68a',
     },
-    imageSrc: STUDIO_IMAGES.boutique,
+    imageSrc: STUDIO_IMAGES.rajendraSareeBanner,
     heroActionLabel: 'Explore Collection',
     microSite: 'rajendra',
     sampleItems: [
@@ -440,7 +482,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#e11d48',
       accentText: '#fda4af',
     },
-    imageSrc: STUDIO_IMAGES.boutique,
+    imageSrc: STUDIO_IMAGES.aanchalStorefront,
     heroActionLabel: 'Book Bridal Fitting',
     microSite: 'aanchal',
     sampleItems: [
@@ -466,7 +508,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#c66c8c',
       accentText: '#f7dce5',
     },
-    imageSrc: STUDIO_IMAGES.boutique,
+    imageSrc: STUDIO_IMAGES.newLookBanner,
     heroActionLabel: 'Shop Now',
     microSite: 'newlook',
     sampleItems: [
@@ -518,7 +560,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#087443',
       accentText: '#ffad33',
     },
-    imageSrc: STUDIO_IMAGES.coaching,
+    imageSrc: STUDIO_IMAGES.dishaEducationBanner,
     heroActionLabel: 'Book Free Counselling',
     microSite: 'disha',
     sampleItems: [
@@ -544,7 +586,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#19396d',
       accentText: '#e6b84a',
     },
-    imageSrc: STUDIO_IMAGES.coaching,
+    imageSrc: STUDIO_IMAGES.bhuvikaInstituteBanner,
     heroActionLabel: 'Apply Now',
     microSite: 'bhuvika',
     sampleItems: [
@@ -570,7 +612,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#7e22ce',
       accentText: '#fde68a',
     },
-    imageSrc: STUDIO_IMAGES.coaching,
+    imageSrc: STUDIO_IMAGES.onlineLearningBanner,
     heroActionLabel: 'Explore Courses',
     sampleItems: [
       { title: 'Complete Spoken English Track', subtitle: '45 Recorded + Live Practice', priceOrMeta: '₹1,499' },
@@ -621,7 +663,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#173f5f',
       accentText: '#d6ad60',
     },
-    imageSrc: STUDIO_IMAGES.coaching,
+    imageSrc: STUDIO_IMAGES.civilsClubBanner,
     heroActionLabel: 'Apply for Admission',
     microSite: 'civils',
     sampleItems: [
@@ -725,7 +767,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#C83E59',
       accentText: '#E5B25D',
     },
-    imageSrc: STUDIO_IMAGES.bakery,
+    imageSrc: STUDIO_IMAGES.devidassSaasBanner,
     heroActionLabel: 'Open SaaS Suite',
     microSite: 'devidassbakery',
     sampleItems: [
@@ -777,7 +819,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#ff6b00',
       accentText: '#ff6b00',
     },
-    imageSrc: STUDIO_IMAGES.fitness,
+    imageSrc: STUDIO_IMAGES.herculisGymBanner,
     heroActionLabel: 'Join Herculis Gym',
     microSite: 'herculis',
     sampleItems: [
@@ -803,7 +845,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#d7a65b',
       accentText: '#fff8ed',
     },
-    imageSrc: STUDIO_IMAGES.bakery,
+    imageSrc: STUDIO_IMAGES.devidassStorefront,
     heroActionLabel: 'Shop Bakery Store',
     microSite: 'devidassstore',
     sampleItems: [
@@ -829,7 +871,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#2563eb',
       accentText: '#94bfff',
     },
-    imageSrc: STUDIO_IMAGES.healthcare,
+    imageSrc: STUDIO_IMAGES.primeHospitalBanner,
     heroActionLabel: 'Open Hospital ERP',
     microSite: 'primehospital',
     sampleItems: [
@@ -855,7 +897,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#e68eb9',
       accentText: '#e5bd7c',
     },
-    imageSrc: STUDIO_IMAGES.salon,
+    imageSrc: STUDIO_IMAGES.glamourStudioBanner,
     heroActionLabel: 'Book Salon Visit',
     microSite: 'glamourstudio',
     sampleItems: [
@@ -881,7 +923,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#FF6D00',
       accentText: '#ffd2ad',
     },
-    imageSrc: STUDIO_IMAGES.bakery,
+    imageSrc: STUDIO_IMAGES.devidassCakeAssistantBanner,
     heroActionLabel: 'Chat with Bakery Bot',
     microSite: 'devidassbot',
     sampleItems: [
@@ -1115,7 +1157,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#6b1d1a',
       accentText: '#f5dfb1',
     },
-    imageSrc: STUDIO_IMAGES.boutique,
+    imageSrc: STUDIO_IMAGES.yashClothBanner,
     heroActionLabel: 'Explore Yash Cloth',
     microSite: 'yashcloth',
     sampleItems: [

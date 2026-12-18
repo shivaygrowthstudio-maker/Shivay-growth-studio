@@ -20,7 +20,7 @@ import {
   Truck,
   User,
 } from 'lucide-react';
-import { buildWhatsAppUrl } from '../data/demos';
+import { buildWhatsAppUrl, STUDIO_IMAGES } from '../data/demos';
 
 interface DevidassBakerySuiteDemoSiteProps {
   onSubmitToBot: (
@@ -456,6 +456,17 @@ export function DevidassBakerySuiteDemoSite({
       {/* ===================================================================== */}
       {activeView === 'customer' && (
         <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6">
+          {/* Official Devidass Bakery SaaS Banner */}
+          <div className="mb-6 overflow-hidden rounded-2xl border border-[#e6d8bd] bg-white p-0 shadow-md">
+            <img
+              src={STUDIO_IMAGES.devidassSaasBanner}
+              alt="Devidass Bakery SaaS — Grow Your Bakery Dashboard Showcase"
+              loading="lazy"
+              decoding="async"
+              className="m-0 block h-auto w-full max-w-full p-0"
+            />
+          </div>
+
           {/* Hero Storefront Banner */}
           <div className="relative mb-6 overflow-hidden rounded-3xl bg-gradient-to-r from-[#2C1810] via-[#432818] to-[#882035] p-6 text-white shadow-lg sm:p-8">
             <div className="relative z-10 max-w-2xl">
