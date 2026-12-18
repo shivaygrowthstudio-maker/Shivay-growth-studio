@@ -50,6 +50,16 @@ import serviceWhatsappImg from '../assets/images/service_whatsapp.jpg';
 import serviceBrandingImg from '../assets/images/service_branding.jpg';
 import serviceContentReelsImg from '../assets/images/service_content_reels.jpg';
 import serviceReportingImg from '../assets/images/service_reporting.jpg';
+import chromapadBannerImg from '../assets/images/chromapad_studio_banner.jpg';
+import madaanMedicoseBannerImg from '../assets/images/madaan_medicose_banner.jpg';
+import propertyPlotListingBannerImg from '../assets/images/property_plot_listing_banner.jpg';
+import newManishMobileBannerImg from '../assets/images/new_manish_mobile_banner.jpg';
+import vyaparwaBannerImg from '../assets/images/vyaparwa_banner.jpg';
+import shivayHomecareBannerImg from '../assets/images/shivay_homecare_banner.jpg';
+import partypilotBannerImg from '../assets/images/partypilot_cake_bouquet_banner.jpg';
+import businessCardMakerBannerImg from '../assets/images/business_card_maker_banner.jpg';
+import parivarVaultBannerImg from '../assets/images/parivarvault_banner.jpg';
+import devidassAiAlertAgentBannerImg from '../assets/images/devidass_ai_alert_agent_banner.jpg';
 
 export type Language = 'hi' | 'en';
 export type DemoCategory =
@@ -233,6 +243,16 @@ export const STUDIO_IMAGES = {
   serviceBranding: serviceBrandingImg,
   serviceContentReels: serviceContentReelsImg,
   serviceReporting: serviceReportingImg,
+  chromapadBanner: chromapadBannerImg,
+  madaanMedicoseBanner: madaanMedicoseBannerImg,
+  propertyPlotListingBanner: propertyPlotListingBannerImg,
+  newManishMobileBanner: newManishMobileBannerImg,
+  vyaparwaBanner: vyaparwaBannerImg,
+  shivayHomecareBanner: shivayHomecareBannerImg,
+  partypilotBanner: partypilotBannerImg,
+  businessCardMakerBanner: businessCardMakerBannerImg,
+  parivarVaultBanner: parivarVaultBannerImg,
+  devidassAiAlertAgentBanner: devidassAiAlertAgentBannerImg,
 } as const;
 
 // Configure studio contact details here
@@ -707,7 +727,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#128c7e',
       accentText: '#25d366',
     },
-    imageSrc: STUDIO_IMAGES.automation,
+    imageSrc: STUDIO_IMAGES.vyaparwaBanner,
     heroActionLabel: 'Open CRM Dashboard',
     microSite: 'vyaparwa',
     sampleItems: [
@@ -759,7 +779,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#7c3aed',
       accentText: '#ede9fe',
     },
-    imageSrc: STUDIO_IMAGES.bakery,
+    imageSrc: STUDIO_IMAGES.partypilotBanner,
     heroActionLabel: 'Book Party Order',
     microSite: 'partypilot',
     sampleItems: [
@@ -811,7 +831,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#c98626',
       accentText: '#fef3c7',
     },
-    imageSrc: STUDIO_IMAGES.bakery,
+    imageSrc: STUDIO_IMAGES.devidassAiAlertAgentBanner,
     heroActionLabel: 'Launch AI Alert Agent',
     microSite: 'bakeryagent',
     sampleItems: [
@@ -967,7 +987,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#2563eb',
       accentText: '#93c5fd',
     },
-    imageSrc: STUDIO_IMAGES.automation,
+    imageSrc: STUDIO_IMAGES.parivarVaultBanner,
     heroActionLabel: 'Open Family Vault',
     microSite: 'parivarvault',
     sampleItems: [
@@ -1019,7 +1039,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#ec4899',
       accentText: '#fde047',
     },
-    imageSrc: STUDIO_IMAGES.coaching,
+    imageSrc: STUDIO_IMAGES.chromapadBanner,
     heroActionLabel: 'Open ChromaPad Studio',
     microSite: 'chromapad',
     sampleItems: [
@@ -1045,7 +1065,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#7c5cff',
       accentText: '#ff7eb3',
     },
-    imageSrc: STUDIO_IMAGES.automation,
+    imageSrc: STUDIO_IMAGES.businessCardMakerBanner,
     heroActionLabel: 'Design Business Card',
     microSite: 'cardmaker',
     sampleItems: [
@@ -1071,7 +1091,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#24aeb1',
       accentText: '#67e8f9',
     },
-    imageSrc: STUDIO_IMAGES.healthcare,
+    imageSrc: STUDIO_IMAGES.madaanMedicoseBanner,
     heroActionLabel: 'Open Pharmacy Demo',
     microSite: 'madaanmedicose',
     sampleItems: [
@@ -1097,7 +1117,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#fb641b',
       accentText: '#ffe500',
     },
-    imageSrc: STUDIO_IMAGES.mobile,
+    imageSrc: STUDIO_IMAGES.newManishMobileBanner,
     heroActionLabel: 'Shop 5G Mobiles',
     microSite: 'newmanishmobile',
     sampleItems: [
@@ -1123,7 +1143,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#1e3a8a',
       accentText: '#93c5fd',
     },
-    imageSrc: STUDIO_IMAGES.realestateStorefront,
+    imageSrc: STUDIO_IMAGES.propertyPlotListingBanner,
     heroActionLabel: 'Explore Properties',
     microSite: 'realestate',
     sampleItems: [
@@ -1149,7 +1169,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       buttonBg: '#0f766e',
       accentText: '#fbbf24',
     },
-    imageSrc: STUDIO_IMAGES.homeServiceAc,
+    imageSrc: STUDIO_IMAGES.shivayHomecareBanner,
     heroActionLabel: 'Book Home Technician',
     microSite: 'homeservice',
     sampleItems: [

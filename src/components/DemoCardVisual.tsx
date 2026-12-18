@@ -100,6 +100,15 @@ export function DemoCardVisual({ demo }: { demo: BusinessDemo }) {
     demo.microSite === 'devidassbot' ||
     demo.microSite === 'disha' ||
     demo.microSite === 'bhuvika' ||
+    demo.microSite === 'chromapad' ||
+    demo.microSite === 'madaanmedicose' ||
+    demo.microSite === 'newmanishmobile' ||
+    demo.microSite === 'vyaparwa' ||
+    demo.microSite === 'homeservice' ||
+    demo.microSite === 'partypilot' ||
+    demo.microSite === 'cardmaker' ||
+    demo.microSite === 'parivarvault' ||
+    demo.microSite === 'bakeryagent' ||
     demo.id === 12;
 
   return (
