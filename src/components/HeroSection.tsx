@@ -253,6 +253,7 @@ export function HeroSection({
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [speakingMsgId, setSpeakingMsgId] = useState<string | null>(null);
   const [isListening, setIsListening] = useState(false);
+  const [isAgentThinking, setIsAgentThinking] = useState(false);
   const [voiceStatusNote, setVoiceStatusNote] = useState<string | null>(null);
   const [agentMessages, setAgentMessages] = useState<{ id: string; sender: 'bot' | 'user'; text: string }[]>([
     {
@@ -376,19 +377,51 @@ export function HeroSection({
     }
   }, [activeTab, isListening]);
 
-  function handleSendHeroAgent(overrideText?: string, forceSpeak?: boolean) {
+  async function handleSendHeroAgent(overrideText?: string, forceSpeak?: boolean) {
     const textToSend = (overrideText ?? agentInput).trim();
-    if (!textToSend) return;
+    if (!textToSend || isAgentThinking) return;
 
     setVoiceStatusNote(null);
     const now = Date.now();
     const userMsg = { id: `u-${now}`, sender: 'user' as const, text: textToSend };
-    const reply = buildVoiceAgentReply(textToSend);
-    const botId = `b-${now + 1}`;
-    const botMsg = { id: botId, sender: 'bot' as const, text: reply };
+    const recentHistory = agentMessages
+      .slice(-6)
+      .map((m) => ({ sender: m.sender, text: m.text }));
 
-    setAgentMessages((prev) => [...prev, userMsg, botMsg]);
+    setAgentMessages((prev) => [...prev, userMsg]);
     setAgentInput('');
+    setIsAgentThinking(true);
+
+    let reply = '';
+    try {
+      const response = await fetch('/api/voice-chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: textToSend,
+          language,
+          history: recentHistory,
+        }),
+      });
+
+      if (response.ok) {
+        const data = (await response.json()) as { reply?: string };
+        if (typeof data.reply === 'string' && data.reply.trim()) {
+          reply = data.reply.trim();
+        }
+      }
+    } catch {
+      // Fallback to instant local studio reply when offline or static hosting is used
+    }
+
+    if (!reply) {
+      reply = buildVoiceAgentReply(textToSend);
+    }
+
+    const botId = `b-${Date.now()}`;
+    const botMsg = { id: botId, sender: 'bot' as const, text: reply };
+    setAgentMessages((prev) => [...prev, botMsg]);
+    setIsAgentThinking(false);
 
     if (forceSpeak ?? voiceEnabled) {
       speakText(reply, botId);
@@ -845,6 +878,21 @@ export function HeroSection({
                               </div>
                             );
                           })}
+                          {isAgentThinking && (
+                            <div className="flex items-center gap-1.5 justify-start">
+                              <div className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#35100f] text-[10px] font-bold text-[#f5dfb1] dark:bg-blue-600 dark:text-white">
+                                AI
+                              </div>
+                              <div className="rounded-xl rounded-bl-none border border-[#e6d8bd] bg-white px-3 py-2 text-xs text-[#6b5d50] shadow-xs dark:border-white/10 dark:bg-[#111b33] dark:text-slate-300">
+                                <span className="inline-flex items-center gap-1.5">
+                                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#8a6016] dark:bg-sky-400" />
+                                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#8a6016] [animation-delay:120ms] dark:bg-sky-400" />
+                                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#8a6016] [animation-delay:240ms] dark:bg-sky-400" />
+                                  <span className="ml-1">जवाब तैयार हो रहा है...</span>
+                                </span>
+                              </div>
+                            </div>
+                          )}
                         </div>
 
                         {voiceStatusNote && (
@@ -920,8 +968,9 @@ export function HeroSection({
                           />
                           <button
                             type="submit"
+                            disabled={isAgentThinking}
                             aria-label="Send to AI Agent"
-                            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#35100f] text-[#f5dfb1] shadow-xs hover:bg-[#4d1816] dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500"
+                            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#35100f] text-[#f5dfb1] shadow-xs hover:bg-[#4d1816] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500"
                           >
                             <Send className="h-3.5 w-3.5" />
                           </button>
