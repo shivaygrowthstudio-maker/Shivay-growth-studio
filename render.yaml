@@ -2,7 +2,7 @@ services:
   - type: web
     name: shivay-growth-studio
     runtime: static
-    buildCommand: npm install --include=dev && npm run build
+    buildCommand: npm install --include=dev --legacy-peer-deps && npm run build
     staticPublishPath: ./dist
     envVars:
       - key: NODE_VERSION
