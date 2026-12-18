@@ -12,15 +12,15 @@ interface ServicesAndProcessProps {
 }
 
 const SERVICE_IMAGES: Record<string, string> = {
-  '01': STUDIO_IMAGES.boutique,
-  '02': STUDIO_IMAGES.retail,
-  '03': STUDIO_IMAGES.automation,
-  '04': STUDIO_IMAGES.realestateVilla,
-  '05': STUDIO_IMAGES.heroAgency,
-  '06': STUDIO_IMAGES.bakery,
-  '07': STUDIO_IMAGES.salon,
-  '08': STUDIO_IMAGES.fitness,
-  '09': STUDIO_IMAGES.coaching,
+  '01': STUDIO_IMAGES.serviceSocialMedia,
+  '02': STUDIO_IMAGES.serviceMetaAds,
+  '03': STUDIO_IMAGES.serviceGoogleAdsSeo,
+  '04': STUDIO_IMAGES.serviceGbp,
+  '05': STUDIO_IMAGES.serviceWebsiteDev,
+  '06': STUDIO_IMAGES.serviceWhatsapp,
+  '07': STUDIO_IMAGES.serviceBranding,
+  '08': STUDIO_IMAGES.serviceContentReels,
+  '09': STUDIO_IMAGES.serviceReporting,
 };
 
 export function ServicesAndProcess({ language }: ServicesAndProcessProps) {
@@ -50,7 +50,7 @@ export function ServicesAndProcess({ language }: ServicesAndProcessProps) {
 
           <div className="stage-perspective-3d mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {AGENCY_SERVICES.map((service) => {
-              const serviceImg = SERVICE_IMAGES[service.number] ?? STUDIO_IMAGES.heroAgency;
+              const serviceImg = SERVICE_IMAGES[service.number] ?? STUDIO_IMAGES.serviceWebsiteDev;
               return (
                 <Tilt3D
                   key={service.number}
@@ -61,34 +61,27 @@ export function ServicesAndProcess({ language }: ServicesAndProcessProps) {
                 >
                   <article className="demo-card-3d-rim preserve-3d group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#e6d8bd] bg-white hover:border-[#c9a45c] dark:border-white/10 dark:bg-[#0d1426] dark:hover:border-blue-500/40">
                     <div>
-                      {/* 3D Photographic Service Header */}
-                      <div className="preserve-3d relative h-36 w-full overflow-hidden border-b border-[#e6d8bd] dark:border-white/10">
+                      {/* Full-Width Uncropped Service Header */}
+                      <div className="preserve-3d relative m-0 w-full overflow-hidden border-b border-[#e6d8bd] p-0 dark:border-white/10">
                         <img
                           src={serviceImg}
                           alt={service.title}
                           loading="lazy"
                           decoding="async"
                           referrerPolicy="no-referrer"
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                          className="m-0 block h-auto w-full max-w-full p-0"
                         />
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/15"
-                        />
-                        <div className="card-depth-z-md absolute inset-x-0 bottom-0 flex items-end justify-between p-4 text-white">
-                          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-amber-400/50 bg-[#35100f]/90 font-display text-sm font-extrabold text-[#f5dfb1] shadow-md tabular-nums dark:border-blue-400/40 dark:bg-blue-950/90 dark:text-sky-300">
-                            {String(service.number).padStart(2, '0')}
-                          </span>
-                          <span className="text-[11px] font-semibold text-white/90">
-                            3D Service Unit
-                          </span>
-                        </div>
                       </div>
 
                       <div className="card-depth-z-sm p-6 pb-0">
-                        <h3 className="font-display text-lg font-bold text-[#35100f] dark:text-white">
-                          {service.title}
-                        </h3>
+                        <div className="flex items-center gap-2.5">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#c9a45c]/60 bg-[#35100f] font-display text-xs font-extrabold text-[#f5dfb1] tabular-nums dark:border-blue-400/40 dark:bg-blue-950 dark:text-sky-300">
+                            {String(service.number).padStart(2, '0')}
+                          </span>
+                          <h3 className="font-display text-lg font-bold text-[#35100f] dark:text-white">
+                            {service.title}
+                          </h3>
+                        </div>
                         <p className="mt-2 text-sm leading-relaxed text-[#473933] dark:text-slate-300">
                           {service.desc}
                         </p>

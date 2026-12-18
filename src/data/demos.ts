@@ -41,6 +41,15 @@ import devidassCakeAssistantBannerImg from '../assets/images/devidass_cake_assis
 import dishaEducationBannerImg from '../assets/images/disha_education_banner.jpg';
 import bhuvikaInstituteBannerImg from '../assets/images/bhuvika_institute_banner.jpg';
 import onlineLearningBannerImg from '../assets/images/online_learning_banner.jpg';
+import serviceSocialMediaImg from '../assets/images/service_social_media.jpg';
+import serviceMetaAdsImg from '../assets/images/service_meta_ads.jpg';
+import serviceGoogleAdsSeoImg from '../assets/images/service_google_ads_seo.jpg';
+import serviceGbpImg from '../assets/images/service_gbp.jpg';
+import serviceWebsiteDevImg from '../assets/images/service_website_dev.jpg';
+import serviceWhatsappImg from '../assets/images/service_whatsapp.jpg';
+import serviceBrandingImg from '../assets/images/service_branding.jpg';
+import serviceContentReelsImg from '../assets/images/service_content_reels.jpg';
+import serviceReportingImg from '../assets/images/service_reporting.jpg';
 
 export type Language = 'hi' | 'en';
 export type DemoCategory =
@@ -215,6 +224,15 @@ export const STUDIO_IMAGES = {
   dishaEducationBanner: dishaEducationBannerImg,
   bhuvikaInstituteBanner: bhuvikaInstituteBannerImg,
   onlineLearningBanner: onlineLearningBannerImg,
+  serviceSocialMedia: serviceSocialMediaImg,
+  serviceMetaAds: serviceMetaAdsImg,
+  serviceGoogleAdsSeo: serviceGoogleAdsSeoImg,
+  serviceGbp: serviceGbpImg,
+  serviceWebsiteDev: serviceWebsiteDevImg,
+  serviceWhatsapp: serviceWhatsappImg,
+  serviceBranding: serviceBrandingImg,
+  serviceContentReels: serviceContentReelsImg,
+  serviceReporting: serviceReportingImg,
 } as const;
 
 // Configure studio contact details here
