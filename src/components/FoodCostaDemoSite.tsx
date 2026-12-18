@@ -55,19 +55,21 @@ interface CartItem extends MenuItem {
 const RESTAURANTS: Restaurant[] = [
   {
     id: 1,
-    name: 'Shivay Kitchen',
-    category: 'Indian',
-    type: 'North Indian • Chinese',
-    rating: '4.8',
-    time: '25-35 min',
-    fee: 25,
-    min: 149,
-    image: STUDIO_IMAGES.restaurant,
+    name: 'FoodCosta Café — Kashipur',
+    category: 'Pizza',
+    type: 'Shakes · Pizza · Maggi · Burger · Court Rd, Opp. Judges Colony',
+    rating: '4.9',
+    time: '15-25 min',
+    fee: 20,
+    min: 99,
+    image: STUDIO_IMAGES.foodcostaStorefront,
     menu: [
-      { id: 101, name: 'Paneer Butter Masala', price: 220, category: 'Indian', veg: true, image: STUDIO_IMAGES.restaurant, desc: 'Creamy paneer gravy' },
-      { id: 102, name: 'Dal Makhani', price: 160, category: 'Indian', veg: true, image: STUDIO_IMAGES.restaurant, desc: 'Rich traditional dal' },
-      { id: 103, name: 'Veg Biryani', price: 180, category: 'Indian', veg: true, image: STUDIO_IMAGES.restaurant, desc: 'Aromatic basmati rice' },
-      { id: 104, name: 'Chicken Curry', price: 260, category: 'Indian', veg: false, image: STUDIO_IMAGES.restaurant, desc: 'Traditional chicken curry' },
+      { id: 101, name: 'Burger (Delicious Crispy Veg)', price: 39, category: 'Burger', veg: true, image: STUDIO_IMAGES.foodcostaStorefront, desc: 'FoodCosta signature crispy patty burger with special sauces' },
+      { id: 102, name: 'Special Delicious Spiral Potato', price: 49, category: 'Snacks', veg: true, image: STUDIO_IMAGES.foodcostaStorefront, desc: 'Crispy golden peri-peri spiral potato stick' },
+      { id: 103, name: 'Special Cheese Loaded Pizza', price: 149, category: 'Pizza', veg: true, image: STUDIO_IMAGES.restaurant, desc: 'Fresh crust loaded with mozzarella, veggies & Italian herbs' },
+      { id: 104, name: 'Delicious Grilled Sandwich', price: 69, category: 'Snacks', veg: true, image: STUDIO_IMAGES.retail, desc: 'Double-layer toasted veg cheese grilled sandwich' },
+      { id: 105, name: 'Classic Masala Maggi Bowl', price: 59, category: 'Maggi', veg: true, image: STUDIO_IMAGES.restaurant, desc: 'Steaming hot veg masala & cheese Maggi' },
+      { id: 106, name: 'Thick Cold Shakes (Oreo / KitKat)', price: 89, category: 'Shakes', veg: true, image: STUDIO_IMAGES.foodcostaStorefront, desc: 'Creamy chilled chocolate, Oreo & KitKat thick shakes' },
     ],
   },
   {
@@ -79,11 +81,11 @@ const RESTAURANTS: Restaurant[] = [
     time: '30-40 min',
     fee: 30,
     min: 199,
-    image: STUDIO_IMAGES.retail,
+    image: STUDIO_IMAGES.restaurant,
     menu: [
-      { id: 201, name: 'Margherita Pizza', price: 179, category: 'Pizza', veg: true, image: STUDIO_IMAGES.retail, desc: 'Classic cheese pizza' },
-      { id: 202, name: 'Farmhouse Pizza', price: 259, category: 'Pizza', veg: true, image: STUDIO_IMAGES.retail, desc: 'Fresh veggie toppings' },
-      { id: 203, name: 'Paneer Pizza', price: 279, category: 'Pizza', veg: true, image: STUDIO_IMAGES.retail, desc: 'Spicy paneer topping' },
+      { id: 201, name: 'Margherita Pizza', price: 179, category: 'Pizza', veg: true, image: STUDIO_IMAGES.restaurant, desc: 'Classic cheese pizza' },
+      { id: 202, name: 'Farmhouse Pizza', price: 259, category: 'Pizza', veg: true, image: STUDIO_IMAGES.restaurant, desc: 'Fresh veggie toppings' },
+      { id: 203, name: 'Paneer Pizza', price: 279, category: 'Pizza', veg: true, image: STUDIO_IMAGES.restaurant, desc: 'Spicy paneer topping' },
     ],
   },
   {
@@ -104,45 +106,30 @@ const RESTAURANTS: Restaurant[] = [
   },
   {
     id: 4,
-    name: 'China Town',
-    category: 'Chinese',
-    type: 'Chinese • Noodles',
-    rating: '4.5',
+    name: 'Shivay Kitchen',
+    category: 'Indian',
+    type: 'North Indian • Chinese',
+    rating: '4.8',
     time: '25-35 min',
     fee: 25,
     min: 149,
     image: STUDIO_IMAGES.restaurant,
     menu: [
-      { id: 401, name: 'Veg Chowmein', price: 120, category: 'Chinese', veg: true, image: STUDIO_IMAGES.restaurant, desc: 'Street style noodles' },
-      { id: 402, name: 'Veg Fried Rice', price: 140, category: 'Chinese', veg: true, image: STUDIO_IMAGES.restaurant, desc: 'Chinese fried rice' },
-      { id: 403, name: 'Manchurian', price: 160, category: 'Chinese', veg: true, image: STUDIO_IMAGES.restaurant, desc: 'Saucy veg manchurian' },
-    ],
-  },
-  {
-    id: 5,
-    name: 'Sweet Treats',
-    category: 'Dessert',
-    type: 'Bakery • Desserts',
-    rating: '4.9',
-    time: '20-30 min',
-    fee: 20,
-    min: 99,
-    image: STUDIO_IMAGES.retail,
-    menu: [
-      { id: 501, name: 'Chocolate Cake', price: 350, category: 'Dessert', veg: true, image: STUDIO_IMAGES.retail, desc: 'Rich chocolate cake' },
-      { id: 502, name: 'Chocolate Brownie', price: 99, category: 'Dessert', veg: true, image: STUDIO_IMAGES.retail, desc: 'Soft chocolate brownie' },
-      { id: 503, name: 'Ice Cream', price: 80, category: 'Dessert', veg: true, image: STUDIO_IMAGES.retail, desc: 'Creamy vanilla ice cream' },
+      { id: 401, name: 'Paneer Butter Masala', price: 220, category: 'Indian', veg: true, image: STUDIO_IMAGES.restaurant, desc: 'Creamy paneer gravy' },
+      { id: 402, name: 'Dal Makhani', price: 160, category: 'Indian', veg: true, image: STUDIO_IMAGES.restaurant, desc: 'Rich traditional dal' },
+      { id: 403, name: 'Veg Biryani', price: 180, category: 'Indian', veg: true, image: STUDIO_IMAGES.restaurant, desc: 'Aromatic basmati rice' },
     ],
   },
 ];
 
 const CATEGORIES = [
   { id: 'All', label: 'All' },
-  { id: 'Indian', label: '🍛 Indian' },
   { id: 'Pizza', label: '🍕 Pizza' },
   { id: 'Burger', label: '🍔 Burger' },
-  { id: 'Chinese', label: '🥡 Chinese' },
-  { id: 'Dessert', label: '🍰 Dessert' },
+  { id: 'Shakes', label: '🥤 Shakes' },
+  { id: 'Maggi', label: '🍜 Maggi' },
+  { id: 'Snacks', label: '🥔 Spiral Potato & Sandwich' },
+  { id: 'Indian', label: '🍛 Indian' },
 ];
 
 export function FoodCostaDemoSite({ onSubmitToBot }: FoodCostaDemoSiteProps) {
@@ -153,6 +140,11 @@ export function FoodCostaDemoSite({ onSubmitToBot }: FoodCostaDemoSiteProps) {
   const [cart, setCart] = useState<CartItem[]>([
     {
       ...RESTAURANTS[0].menu[0],
+      qty: 1,
+      restaurantId: RESTAURANTS[0].id,
+    },
+    {
+      ...RESTAURANTS[0].menu[1],
       qty: 1,
       restaurantId: RESTAURANTS[0].id,
     },
@@ -175,7 +167,10 @@ export function FoodCostaDemoSite({ onSubmitToBot }: FoodCostaDemoSiteProps) {
   const filteredRestaurants = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return RESTAURANTS.filter((r) => {
-      const matchCat = activeCategory === 'All' || r.category === activeCategory;
+      const matchCat =
+        activeCategory === 'All' ||
+        r.category === activeCategory ||
+        r.menu.some((m) => m.category === activeCategory);
       const matchSearch =
         !q ||
         `${r.name} ${r.type} ${r.category} ${r.menu.map((m) => m.name).join(' ')}`
@@ -282,26 +277,28 @@ export function FoodCostaDemoSite({ onSubmitToBot }: FoodCostaDemoSiteProps) {
       )}
 
       {/* Header */}
-      <header className="sticky top-0 z-20 bg-white shadow-2xs">
+      <header className="sticky top-0 z-20 bg-[#111827] text-white shadow-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
           <div>
-            <div className="font-display text-xl font-black tracking-tight text-[#ff6b00]">
-              Food<span className="text-[#171717]">Costa</span> 🍔
+            <div className="font-display text-xl font-black tracking-tight text-white">
+              Food<span className="text-[#fde047]">Costa</span> 🍔
             </div>
-            <p className="text-[11px] text-[#777]">📍 Kashipur, Uttarakhand</p>
+            <p className="text-[11px] font-medium text-amber-200">
+              SHAKES · PIZZA · MAGGI · BURGER · Court Rd, Kashipur · 📞 9411702508
+            </p>
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setActiveTab('restaurants')}
-              className="rounded-xl bg-[#fff0e5] px-3.5 py-2 text-xs font-bold text-[#ff6b00]"
+              className="rounded-xl bg-amber-400/20 px-3.5 py-2 text-xs font-bold text-[#fde047] hover:bg-amber-400/30"
             >
               Home
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('cart')}
-              className="relative inline-flex items-center gap-1.5 rounded-xl bg-[#171717] px-3.5 py-2 text-xs font-bold text-white"
+              className="relative inline-flex items-center gap-1.5 rounded-xl bg-[#facc15] px-3.5 py-2 text-xs font-bold text-[#111827]"
             >
               <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Cart</span>
@@ -315,26 +312,70 @@ export function FoodCostaDemoSite({ onSubmitToBot }: FoodCostaDemoSiteProps) {
         </div>
       </header>
 
-      {/* Hero Banner */}
+      {/* Hero Storefront Showcase */}
       {activeTab === 'restaurants' && (
-        <div className="mx-3 mt-3 overflow-hidden rounded-2xl bg-gradient-to-r from-[#1b1715]/95 via-[#1b1715]/75 to-[#1b1715]/40 px-5 py-8 text-white sm:mx-6 sm:px-8">
-          <div className="max-w-md">
-            <h1 className="font-display text-2xl font-extrabold leading-tight sm:text-3xl">
-              भूख लगी है? <span className="text-[#ffb36e]">FoodCosta</span> है ना!
-            </h1>
-            <p className="mt-2 text-xs leading-relaxed text-[#eee]">
-              अपने शहर के बेहतरीन रेस्टोरेंट से स्वादिष्ट खाना ऑर्डर करें। ताज़ा खाना, झटपट ऑर्डर!
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                const el = document.getElementById('foodcosta-rest-grid');
-                el?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="mt-4 rounded-xl bg-[#ff6b00] px-4 py-2.5 text-xs font-bold text-white shadow"
-            >
-              Order Now →
-            </button>
+        <div className="mx-3 mt-3 overflow-hidden rounded-2xl border border-amber-400/30 bg-[#111827] text-white shadow-xl sm:mx-6">
+          <div className="grid grid-cols-1 items-center md:grid-cols-12">
+            <div className="p-5 sm:p-7 md:col-span-7">
+              <span className="inline-block rounded-md bg-amber-400/20 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#fde047]">
+                Court Road, Opposite Judges Colony, Kashipur
+              </span>
+              <h1 className="mt-2 font-display text-2xl font-extrabold leading-tight sm:text-3xl">
+                Food<span className="text-[#fde047]">Costa</span> — Shakes, Pizza, Maggi &amp; Burger
+              </h1>
+              <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                काशीपुर का पसंदीदा कैफे! स्पेशल पिज़्ज़ा, स्पाइरल पोटैटो ₹49, सैंडविच, बर्गर ₹39, मैगी और ठंडे शेक्स सीधे WhatsApp पर ऑर्डर करें। 📞 9411702508
+              </p>
+
+              {/* Quick Deal Chips */}
+              <div className="mt-3.5 flex flex-wrap gap-1.5">
+                {[
+                  { label: '🍔 Burger ₹39', item: RESTAURANTS[0].menu[0] },
+                  { label: '🥔 Spiral Potato ₹49', item: RESTAURANTS[0].menu[1] },
+                  { label: '🍕 Special Pizza ₹149', item: RESTAURANTS[0].menu[2] },
+                  { label: '🥪 Sandwich ₹69', item: RESTAURANTS[0].menu[3] },
+                  { label: '🥤 Shakes ₹89', item: RESTAURANTS[0].menu[5] },
+                ].map((deal) => (
+                  <button
+                    key={deal.label}
+                    type="button"
+                    onClick={() => addToCart(deal.item, 1)}
+                    className="rounded-lg border border-amber-400/40 bg-white/10 px-2.5 py-1 text-[11px] font-bold text-[#fde047] transition-colors hover:bg-amber-400 hover:text-[#111827]"
+                  >
+                    + {deal.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedRestId(1);
+                    setActiveTab('menu');
+                  }}
+                  className="rounded-xl bg-[#facc15] px-4 py-2.5 text-xs font-extrabold text-[#111827] shadow hover:bg-[#fde047]"
+                >
+                  Open FoodCosta Full Menu →
+                </button>
+                <a
+                  href="tel:9411702508"
+                  className="rounded-xl border border-white/25 bg-white/10 px-3.5 py-2.5 text-xs font-bold text-white hover:bg-white/20"
+                >
+                  📞 Call 9411702508
+                </a>
+              </div>
+            </div>
+            <div className="relative h-52 overflow-hidden md:col-span-5 md:h-full md:min-h-[260px]">
+              <img
+                src={STUDIO_IMAGES.foodcostaStorefront}
+                alt="FoodCosta Kashipur Official Storefront — Shakes Pizza Maggi Burger"
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-3 text-[11px] font-bold text-[#fde047]">
+                Official Kashipur Café Storefront · Open Daily
+              </div>
+            </div>
           </div>
         </div>
       )}
@@ -829,14 +870,16 @@ export function FoodCostaDemoSite({ onSubmitToBot }: FoodCostaDemoSiteProps) {
       )}
 
       {/* Footer */}
-      <footer className="mt-12 bg-[#171717] px-4 py-8 text-center text-xs text-[#bbb]">
-        <div className="font-display text-base font-black text-[#ff6b00]">
-          Food<span className="text-white">Costa</span> 🍔
+      <footer className="mt-12 bg-[#111827] px-4 py-8 text-center text-xs text-slate-300">
+        <div className="font-display text-base font-black text-white">
+          Food<span className="text-[#fde047]">Costa</span> 🍔
         </div>
-        <p className="mt-1 font-bold text-white">ताज़ा खाना, झटपट ऑर्डर!</p>
-        <p className="mt-1">Multi-Restaurant Food Ordering Platform · Kashipur, Uttarakhand</p>
+        <p className="mt-1 font-bold text-amber-200">
+          SHAKES · PIZZA · MAGGI · BURGER · 📞 9411702508
+        </p>
+        <p className="mt-1">Court Road, Opposite Judges Colony, Kashipur, Uttarakhand</p>
         <p className="mt-2 text-white">
-          © 2026 FoodCosta | Powered by Shivay Growth Studio
+          © 2026 FoodCosta Kashipur | Powered by Shivay Growth Studio
         </p>
       </footer>
     </div>

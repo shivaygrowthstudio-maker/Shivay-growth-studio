@@ -18,7 +18,7 @@ import {
   UserCheck,
   Users,
 } from 'lucide-react';
-import { buildWhatsAppUrl } from '../data/demos';
+import { buildWhatsAppUrl, STUDIO_IMAGES } from '../data/demos';
 
 interface DikshaClassesDemoSiteProps {
   onSubmitToBot: (formattedMessage: string, studentName: string, className: string, batch: string) => void;
@@ -26,7 +26,7 @@ interface DikshaClassesDemoSiteProps {
 
 type SiteLang = 'hi' | 'en';
 
-const BANNER_IMAGE_PATH = '/assets/aistudio/Screenshot_2026-12-17-01-26-57-697_com.google.android.apps.maps-edit_d84ac6fe.jpg';
+const BANNER_IMAGE_PATH = STUDIO_IMAGES.dikshaBanner;
 
 const BRANCHES = [
   {

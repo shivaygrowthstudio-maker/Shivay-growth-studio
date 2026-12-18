@@ -81,9 +81,11 @@ export function DemoCardVisual({ demo }: { demo: BusinessDemo }) {
     <div className="preserve-3d relative flex h-52 flex-col justify-between overflow-hidden border-b border-[#e6d8bd] dark:border-white/10">
       {/* Indian Photographic Backdrop or Rich Brand Fallback */}
       {!imgError ? (
-        <img
+          <img
           src={demo.imageSrc}
           alt={`${demo.name} showcase preview for ${demo.business}`}
+          loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"

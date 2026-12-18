@@ -72,6 +72,8 @@ export function AgencySections({ language, onSelectPlan }: AgencySectionsProps) 
                     <img
                       src={STUDIO_IMAGES.aboutTeam}
                       alt="Shivay Growth Studio Indian marketing and design team collaborating in Kashipur"
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       onError={() => setAboutImgError(true)}
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 hover:scale-105"

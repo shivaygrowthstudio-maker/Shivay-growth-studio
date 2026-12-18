@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Bot, Box, Instagram, Menu, X, Youtube } from 'lucide-react';
+import { ArrowUpRight, Instagram, Menu, X, Youtube } from 'lucide-react';
 import {
   Language,
   STUDIO_INSTAGRAM,
@@ -10,7 +10,6 @@ import {
 
 interface NavbarProps {
   language: Language;
-  onOpenAgentBot?: () => void;
 }
 
 const NAV_ITEMS: { hi: string; en: string; href: string }[] = [
@@ -22,7 +21,7 @@ const NAV_ITEMS: { hi: string; en: string; href: string }[] = [
   { hi: 'संपर्क', en: 'Contact', href: '#contact' },
 ];
 
-export function Navbar({ language, onOpenAgentBot }: NavbarProps) {
+export function Navbar({ language }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -57,16 +56,6 @@ export function Navbar({ language, onOpenAgentBot }: NavbarProps) {
 
         {/* Zone 3: Social Icons & primary action */}
         <div className="flex items-center gap-2 shrink-0">
-          {/* Live AI Agent Button right in Navbar */}
-          <button
-            type="button"
-            onClick={onOpenAgentBot}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg bg-gradient-to-r from-purple-700 via-indigo-600 to-blue-600 px-3 py-1.5 text-xs font-bold text-white shadow-md hover:opacity-95 transition-all"
-          >
-            <Bot className="h-4 w-4 animate-bounce" />
-            <span>{language === 'hi' ? 'AI बॉट' : 'AI Bot'}</span>
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
-          </button>
 
           <a
             href={STUDIO_YOUTUBE}
@@ -115,20 +104,6 @@ export function Navbar({ language, onOpenAgentBot }: NavbarProps) {
           className="border-t border-[#e6d8bd] bg-white px-4 py-4 md:hidden dark:border-white/10 dark:bg-[#0b1120]"
         >
           <div className="flex flex-col gap-1.5">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenAgentBot?.();
-              }}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-purple-700 via-indigo-600 to-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-md"
-            >
-              <Bot className="h-4 w-4 animate-bounce" />
-              <span>{language === 'hi' ? '🤖 AI एजेंट से लाइव बात करें' : '🤖 Live AI Agent Chat'}</span>
-              <span className="rounded-full bg-emerald-400 px-1.5 py-0.5 text-[9px] font-extrabold text-slate-900">
-                LIVE
-              </span>
-            </button>
 
             {NAV_ITEMS.map((item) => (
               <a

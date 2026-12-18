@@ -262,10 +262,14 @@ export function ContactSection({
                     </div>
                     <button
                       type="button"
-                      onClick={() => {
-                        navigator.clipboard.writeText(STUDIO_LOCATION);
-                        setCopied(true);
-                        setTimeout(() => setCopied(false), 2000);
+                      onClick={async () => {
+                        try {
+                          await navigator.clipboard.writeText(STUDIO_LOCATION);
+                          setCopied(true);
+                          setTimeout(() => setCopied(false), 2000);
+                        } catch {
+                          // Clipboard unavailable in restricted browser contexts
+                        }
                       }}
                       className="shrink-0 text-[11px] font-semibold text-[#8a6016] hover:underline dark:text-sky-400 inline-flex items-center gap-1 bg-[#faf5ec] dark:bg-white/5 px-2 py-1 rounded border border-[#e6d8bd] dark:border-white/10"
                     >
@@ -657,7 +661,7 @@ export function ContactSection({
                     required
                     value={service}
                     onChange={(e) => handleServiceChange(e.target.value)}
-                    className="mt-1.5 block w-full cursor-pointer rounded-[10px] border border-[#ff6d00] bg-white p-3.5 text-base font-medium text-[#111] transition-colors focus:border-blue-500 focus:outline-none"
+                    className="mt-1.5 block w-full cursor-pointer rounded-[10px] border border-[#ff6d00] bg-white p-3.5 text-base font-medium text-[#111] transition-colors focus:border-blue-500 focus:outline-none dark:border-amber-400/60 dark:bg-[#0d1426] dark:text-white"
                   >
                     <option value="">Select Your Service</option>
                     {SERVICE_OPTIONS.map((option) => (

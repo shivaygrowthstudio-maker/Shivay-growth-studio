@@ -26,7 +26,7 @@ type ViewMode = 'showcase' | 'coverflow' | 'grid';
 
 function getCtaLabel(demo: BusinessDemo): string {
   if (demo.microSite === 'homeservice') return 'Open Rate Card + 60-Min Technician Booking';
-  if (demo.microSite === 'realestate') return 'Open Property Listings + EMI & Site Visit';
+  if (demo.microSite === 'realestate') return 'Open Property & Plot Listing + EMI';
   if (demo.microSite === 'newmanishmobile') return 'Open 5G Mobile Store + 360° 3D & Cart';
   if (demo.microSite === 'madaanmedicose') return 'Open Pharmacy Store + 3D Capsule & Rx';
   if (demo.microSite === 'cardmaker') return 'Open Business Card Maker + 1800×1000 PNG';
@@ -49,13 +49,14 @@ function getCtaLabel(demo: BusinessDemo): string {
   if (demo.microSite === 'vegetablehub') return 'Open Vegetable Hub + Weight Cart';
   if (demo.microSite === 'tiwaritiffin') return 'Open Tiffin Portal + Kitchen Stats';
   if (demo.microSite === 'shivayheritage') return 'Open Heritage Site + Table Booking';
+  if (demo.microSite === 'foodcosta') return 'Open FoodCosta Kashipur Menu + Order';
   if (demo.microSite === 'rajendra') return 'Open Saree Store + Cart';
   if (demo.microSite === 'aanchal') return 'Open Bridal Gallery + Fitting Booking';
   if (demo.microSite === 'newlook') return 'Open Lifestyle Store + Bag';
   if (demo.microSite === 'diksha') return 'Open Full Coaching Site + Bot';
   if (demo.microSite === 'disha') return 'Open Free Counselling Site + Bot';
   if (demo.microSite === 'bhuvika') return 'Open Institute Site + Admission';
-  if (demo.microSite === 'nalanda') return 'Open Full UPSC Site + Chatbot';
+  if (demo.microSite === 'nalanda') return 'Open Nalanda IAS Kashipur + Bot';
   if (demo.microSite === 'civils') return 'Open Smart Admission + Syllabus';
   return 'Open Interactive Preview';
 }

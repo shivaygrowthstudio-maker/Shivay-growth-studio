@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -9,21 +9,33 @@ import {
   Instagram,
   Languages,
   MessageSquare,
+  Mic,
+  MicOff,
   Moon,
   Send,
   Sparkles,
+  Square,
   Sun,
   TrendingUp,
   User,
+  Volume2,
+  VolumeX,
   Youtube,
 } from 'lucide-react';
 import {
+  AGENCY_SERVICES,
   buildWhatsAppUrl,
   BUSINESS_DEMOS,
   Language,
+  PRICING_PLANS,
+  PROCESS_STEPS,
+  STUDIO_EMAIL,
+  STUDIO_HOURS,
   STUDIO_IMAGES,
   STUDIO_INSTAGRAM,
   STUDIO_INSTAGRAM_HANDLE,
+  STUDIO_LOCATION,
+  STUDIO_PHONE_ALT,
   STUDIO_PHONE_DISPLAY,
   STUDIO_YOUTUBE,
   STUDIO_YOUTUBE_HANDLE,
@@ -31,7 +43,7 @@ import {
 import { ThemeMode } from '../App';
 import { Tilt3D } from './Tilt3D';
 
-type HeroTab = 'ai-agent' | 'website' | 'whatsapp' | 'growth';
+type HeroTab = 'ai-agent' | 'growth' | 'website' | 'whatsapp';
 
 interface HeroSectionProps {
   language: Language;
@@ -40,14 +52,190 @@ interface HeroSectionProps {
   onChangeTheme: (theme: ThemeMode) => void;
   onOpenWhatsappBot: () => void;
   onOpenPitchGuide: () => void;
-  onOpenAgentBot?: () => void;
+}
+
+interface BrowserSpeechRecognitionAlternative {
+  transcript: string;
+}
+
+interface BrowserSpeechRecognitionResult {
+  isFinal: boolean;
+  0: BrowserSpeechRecognitionAlternative;
+}
+
+interface BrowserSpeechRecognitionEvent {
+  results: ArrayLike<BrowserSpeechRecognitionResult>;
+}
+
+interface BrowserSpeechRecognitionErrorEvent {
+  error: string;
+}
+
+interface BrowserSpeechRecognition {
+  lang: string;
+  interimResults: boolean;
+  continuous: boolean;
+  maxAlternatives: number;
+  onstart: (() => void) | null;
+  onresult: ((event: BrowserSpeechRecognitionEvent) => void) | null;
+  onerror: ((event: BrowserSpeechRecognitionErrorEvent) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+  abort: () => void;
+}
+
+type SpeechRecognitionConstructor = new () => BrowserSpeechRecognition;
+
+function getSpeechRecognitionCtor(): SpeechRecognitionConstructor | null {
+  if (typeof window === 'undefined') return null;
+  const win = window as unknown as {
+    SpeechRecognition?: SpeechRecognitionConstructor;
+    webkitSpeechRecognition?: SpeechRecognitionConstructor;
+  };
+  return win.SpeechRecognition || win.webkitSpeechRecognition || null;
+}
+
+function cleanTextForSpeech(raw: string): string {
+  return raw
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}]/gu, ' ')
+    .replace(/[·•|*_`#]/g, ', ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function buildVoiceAgentReply(textToSend: string): string {
+  const lower = textToSend.toLowerCase();
+
+  if (
+    lower.includes('परिचय') ||
+    lower.includes('intro') ||
+    lower.includes('about') ||
+    lower.includes('agency') ||
+    lower.includes('shivay') ||
+    lower.includes('शिवाय') ||
+    lower.includes('कौन') ||
+    lower.includes('क्या करते')
+  ) {
+    return `नमस्ते! Shivay Growth Studio काशीपुर की एक डिजिटल मार्केटिंग और वेब एजेंसी है। हम लोकल बिज़नेस के लिए 0% कमीशन वेबसाइट, सोशल मीडिया व रील्स, Meta और Google Ads, Google Maps SEO और 24×7 WhatsApp ऑटोमेशन बनाते हैं। हमारे पास ${BUSINESS_DEMOS.length} इंडस्ट्रीज़ के लाइव डेमो तैयार हैं!`;
+  }
+
+  if (
+    lower.includes('price') ||
+    lower.includes('cost') ||
+    lower.includes('package') ||
+    lower.includes('plan') ||
+    lower.includes('starter') ||
+    lower.includes('growth') ||
+    lower.includes('premium') ||
+    lower.includes('पैकेज') ||
+    lower.includes('रेट') ||
+    lower.includes('प्राइस') ||
+    lower.includes('खर्च') ||
+    lower.includes('फीस') ||
+    lower.includes('बजट')
+  ) {
+    const planSummary = PRICING_PLANS.map(
+      (p) => `${p.name} (${p.features.slice(0, 2).join(', ')})`
+    ).join(' · ');
+    return `हमारे 3 कस्टम मासिक पैकेज हैं — ${planSummary}। हर बिज़नेस के बजट के अनुसार कस्टम कोटेशन मिलता है, और वेबसाइट पर 0% कमीशन रहता है। फ्री कंसल्टेशन के लिए ${STUDIO_PHONE_DISPLAY} पर WhatsApp करें!`;
+  }
+
+  if (
+    lower.includes('service') ||
+    lower.includes('सर्विसेस') ||
+    lower.includes('काम') ||
+    lower.includes('ads') ||
+    lower.includes('seo') ||
+    lower.includes('reel') ||
+    lower.includes('website') ||
+    lower.includes('वेबसाइट') ||
+    lower.includes('मार्केटिंग')
+  ) {
+    const topServices = AGENCY_SERVICES.slice(0, 6)
+      .map((s) => s.title)
+      .join(', ');
+    return `हम 9 मुख्य डिजिटल ग्रोथ सर्विसेस देते हैं: ${topServices}, Branding & Creatives, Content & Reels Production और Monthly Reporting। नीचे Services सेक्शन में हर मॉड्यूल की पूरी डिटेल देख सकते हैं।`;
+  }
+
+  if (
+    lower.includes('process') ||
+    lower.includes('kaise') ||
+    lower.includes('कैसे') ||
+    lower.includes('start') ||
+    lower.includes('शुरू')
+  ) {
+    const stepsText = PROCESS_STEPS.map((s) => `${s.number} ${s.title}`).join(' → ');
+    return `काम शुरू करना बहुत आसान है — 4 आसान स्टेप्स: ${stepsText}। पहले आपकी फ्री Discovery Call होती है, फिर स्ट्रेटेजी बनती है और लाइव सेटअप शुरू हो जाता है।`;
+  }
+
+  if (lower.includes('foodcosta') || lower.includes('burger') || lower.includes('pizza') || lower.includes('shakes') || lower.includes('spiral')) {
+    return 'FoodCosta Kashipur (Court Road, Opp. Judges Colony · 9411702508) पर Shakes, Special Pizza, Maggi, Sandwich, Spiral Potato (₹49) और Burger (₹39) ऑनलाइन ऑर्डर व WhatsApp चेकआउट लाइव डेमो 16 में उपलब्ध है!';
+  }
+
+  if (lower.includes('nalanda') || lower.includes('ias') || lower.includes('pcs') || lower.includes('ssc') || lower.includes('police') || lower.includes('army') || lower.includes('नालंदा')) {
+    return 'NALANDA IAS KASHIPUR (Director: V.K. Shukla · M.D.: Abhishek Bhardwaj) में UPPCS, UKPCS, SSC, UK Police, High Court, Railway, CRPF, BSF, CISF और Army के बैच लाइव डेमो 13 में देखें!';
+  }
+
+  if (lower.includes('diksha') || lower.includes('दीक्षा') || lower.includes('tuition') || lower.includes('coaching') || lower.includes('कोचिंग') || lower.includes('class')) {
+    return 'Diksha Classes (Est. 1994, Reg. UDYAM-UK-12-0052718) काशीपुर (Cheema Chauraha), जसपुर खुर्द और रुद्रपुर में State, CBSE व NIOS बोर्ड (Class 6 से 12) की प्रतिष्ठित कोचिंग है। अरुण सर: 9917243444, कंचन मैम: 6395740872। लाइव डेमो 9 में इसका पूरा पोर्टल देखें!';
+  }
+
+  if (lower.includes('aanchal') || lower.includes('bridal') || lower.includes('lehenga') || lower.includes('लहंगा') || lower.includes('आंचल') || lower.includes('gown') || lower.includes('गाउन')) {
+    return 'Aanchal — The Designer Bridal Gallery (Main Market, Kashipur) में एक्सक्लूसिव ब्राइडल लहंगे, इंडो-वेस्टर्न कॉकटेल गाउन और VIP 1-on-1 ट्रायल रूम उपलब्ध हैं। लाइव डेमो 7 में पूरा ब्राइडल लुकबुक और ट्रायल अपॉइंटमेंट देखें!';
+  }
+
+  if (lower.includes('yash') || lower.includes('cloth') || lower.includes('saree') || lower.includes('साड़ी') || lower.includes('यश')) {
+    return 'Yash Cloth House (Sugar Factory Road, Front of Vaishali Colony, Kashipur) में बनारसी सिल्क साड़ियां, ब्राइडल लहंगे और डिजाइनर सूट का ऑनलाइन कैटलॉग व फिटिंग बुकिंग लाइव डेमो 35 में देखें!';
+  }
+
+  if (lower.includes('real estate') || lower.includes('property') || lower.includes('plot') || lower.includes('मकान') || lower.includes('जमीन') || lower.includes('प्रॉपर्टी')) {
+    return 'Property & Plot Listing (Buy, Sell, Rent) के लिए काशीपुर के वेरिफाइड घर, प्लॉट, दुकानें, लाइव होम लोन EMI कैलकुटर और साइट विज़िट बुकिंग पोर्टल लाइव डेमो 33 में उपलब्ध है।';
+  }
+
+  if (lower.includes('home') || lower.includes('ac') || lower.includes('plumber') || lower.includes('electrician') || lower.includes('cleaning')) {
+    return 'Shivay HomeCare Services (डेमो 34) में AC सर्विस (₹499), इलेक्ट्रिशियन, प्लंबर और होम डीप क्लीनिंग के लिए 60-मिनट एक्सप्रेस WhatsApp बुकिंग सिस्टम उपलब्ध है!';
+  }
+
+  if (lower.includes('doctor') || lower.includes('clinic') || lower.includes('hospital') || lower.includes('dental') || lower.includes('medical') || lower.includes('pharmacy') || lower.includes('अस्पताल') || lower.includes('दवा')) {
+    return 'हेल्थकेयर और फार्मेसी के लिए हमारे पास SmileCare Dental, Prime Multi-Specialty Hospital और Madaan Medicose के लाइव डेमो हैं जिनमें OPD अपॉइंटमेंट और दवा रिफिल अलर्ट मिलते हैं।';
+  }
+
+  if (lower.includes('salon') || lower.includes('parlour') || lower.includes('gym') || lower.includes('fitness') || lower.includes('सैलून') || lower.includes('जिम')) {
+    return 'सैलून व फिटनेस के लिए Glamour Studio Unisex Salon (डेमो 24) और Herculis Gym (डेमो 21) लाइव हैं, जहाँ से कस्टमर टाइम स्लॉट और मेंबरशिप ट्रायल सीधे WhatsApp पर बुक करते हैं।';
+  }
+
+  if (lower.includes('restaurant') || lower.includes('food') || lower.includes('tiffin') || lower.includes('bakery') || lower.includes('cake') || lower.includes('grocery') || lower.includes('खाना') || lower.includes('टिफिन') || lower.includes('केक')) {
+    return 'फूड, बेकरी, टिफिन और ग्रोसरी बिज़नेस के लिए हमारे पास Zomato जैसा 0% कमीशन डिजिटल मेन्यू, Devidass Bakery, Tiwari Ji Tiffin, Shivay Since 1964 और FoodCosta जैसे लाइव डेमो उपलब्ध हैं!';
+  }
+
+  if (lower.includes('location') || lower.includes('office') || lower.includes('पता') || lower.includes('address') || lower.includes('time') || lower.includes('timing') || lower.includes('समय')) {
+    return `हमारा ऑफिस ${STUDIO_LOCATION} में स्थित है। खुलने का समय: ${STUDIO_HOURS}।`;
+  }
+
+  if (lower.includes('contact') || lower.includes('phone') || lower.includes('whatsapp') || lower.includes('call') || lower.includes('नंबर') || lower.includes('संपर्क') || lower.includes('email')) {
+    return `आप WhatsApp Business ${STUDIO_PHONE_DISPLAY}, कॉल नंबर ${STUDIO_PHONE_ALT} या ईमेल ${STUDIO_EMAIL} पर सीधे संपर्क कर सकते हैं।`;
+  }
+
+  // Dynamic match across all 35 demos
+  const matchedDemo = BUSINESS_DEMOS.find((demo) => {
+    const words = lower.split(/\s+/).filter((w) => w.length >= 3);
+    const haystack = `${demo.name} ${demo.business} ${demo.categoryLabel} ${demo.tagline}`.toLowerCase();
+    return words.some((word) => haystack.includes(word));
+  });
+
+  if (matchedDemo) {
+    return `लाइव डेमो ${matchedDemo.id} — ${matchedDemo.business} (${matchedDemo.location}): ${matchedDemo.tagline}। इसकी मुख्य सुविधाएं हैं: ${matchedDemo.features.join(', ')}। नीचे "लाइव डेमो" सेक्शन में इसे खोलकर टेस्ट कर सकते हैं!`;
+  }
+
+  return `बहुत बढ़िया सवाल! Shivay Growth Studio आपके बिज़नेस के लिए 0% कमीशन वेबसाइट, Meta व Google Ads, Local SEO और 24×7 WhatsApp Automation सेटअप करती है। आप पैकेज, किसी भी डेमो (Diksha, Nalanda IAS, FoodCosta, Aanchal, Property) या हमारे काशीपुर ऑफिस के बारे में बोलकर या लिखकर पूछ सकते हैं!`;
 }
 
 const STUDIO_TABS: { id: HeroTab; label: string; icon: typeof Globe }[] = [
-  { id: 'ai-agent', label: '🤖 AI Agent', icon: Bot },
+  { id: 'ai-agent', label: 'Voice AI Agent', icon: Bot },
+  { id: 'growth', label: 'Growth', icon: TrendingUp },
   { id: 'website', label: 'Website', icon: Globe },
   { id: 'whatsapp', label: 'WhatsApp', icon: MessageSquare },
-  { id: 'growth', label: 'Growth', icon: TrendingUp },
 ];
 
 export function HeroSection({
@@ -57,51 +245,230 @@ export function HeroSection({
   onChangeTheme,
   onOpenWhatsappBot,
   onOpenPitchGuide,
-  onOpenAgentBot,
 }: HeroSectionProps) {
   const [activeTab, setActiveTab] = useState<HeroTab>('ai-agent');
   const [heroImgError, setHeroImgError] = useState(false);
   const [agentInput, setAgentInput] = useState('');
-  const [agentTyping, setAgentTyping] = useState(false);
+  const [voiceEnabled, setVoiceEnabled] = useState(true);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [speakingMsgId, setSpeakingMsgId] = useState<string | null>(null);
+  const [isListening, setIsListening] = useState(false);
+  const [voiceStatusNote, setVoiceStatusNote] = useState<string | null>(null);
   const [agentMessages, setAgentMessages] = useState<{ id: string; sender: 'bot' | 'user'; text: string }[]>([
     {
       id: 'h-1',
       sender: 'bot',
-      text: 'नमस्ते! 🙏 मैं Shivay Growth Studio का AI Growth Agent हूँ। अपने बिज़नेस के लिए Website, Meta Ads, WhatsApp Bot या 3D WebApp के बारे में पूछें!',
+      text: 'नमस्ते! 🙏 मैं Shivay Growth Studio का बोलने वाला Live AI Agent हूँ। माइक दबाकर बोलें या टाइप करें — Website, पैकेज, WhatsApp Bot या किसी भी डेमो (Diksha, Nalanda IAS, FoodCosta, Aanchal, Property) की पूरी जानकारी तुरंत सुनें!',
     },
   ]);
 
-  function handleSendHeroAgent(overrideText?: string) {
+  const recognitionRef = useRef<BrowserSpeechRecognition | null>(null);
+  const chatScrollRef = useRef<HTMLDivElement | null>(null);
+
+  const speechSynthesisSupported =
+    typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+  const speechRecognitionSupported = getSpeechRecognitionCtor() !== null;
+
+  function stopSpeaking() {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // Ignore browser cancel quirk
+      }
+    }
+    setIsSpeaking(false);
+    setSpeakingMsgId(null);
+  }
+
+  function speakText(rawText: string, msgId?: string) {
+    if (!speechSynthesisSupported) {
+      setVoiceStatusNote('इस ब्राउज़र में वॉइस आउटपुट उपलब्ध नहीं है, आप टेक्स्ट में जवाब पढ़ सकते हैं।');
+      return;
+    }
+
+    const spokenText = cleanTextForSpeech(rawText);
+    if (!spokenText) return;
+
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(spokenText);
+      const hasHindiScript = /[\u0900-\u097F]/.test(spokenText);
+      const voices = window.speechSynthesis.getVoices();
+      const preferredVoice =
+        voices.find((v) => v.lang.toLowerCase().startsWith(hasHindiScript ? 'hi' : 'en-in')) ||
+        voices.find((v) => v.lang.toLowerCase().startsWith('hi')) ||
+        voices.find((v) => v.lang.toLowerCase().includes('in'));
+
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+        utterance.lang = preferredVoice.lang;
+      } else {
+        utterance.lang = hasHindiScript ? 'hi-IN' : 'en-IN';
+      }
+
+      utterance.rate = 0.98;
+      utterance.pitch = 1.0;
+
+      utterance.onstart = () => {
+        setIsSpeaking(true);
+        setSpeakingMsgId(msgId ?? null);
+      };
+      utterance.onend = () => {
+        setIsSpeaking(false);
+        setSpeakingMsgId(null);
+      };
+      utterance.onerror = () => {
+        setIsSpeaking(false);
+        setSpeakingMsgId(null);
+      };
+
+      window.speechSynthesis.speak(utterance);
+    } catch {
+      setIsSpeaking(false);
+      setSpeakingMsgId(null);
+    }
+  }
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.getVoices();
+      } catch {
+        // Ignore
+      }
+    }
+    return () => {
+      if (recognitionRef.current) {
+        try {
+          recognitionRef.current.abort();
+        } catch {
+          // Ignore
+        }
+      }
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch {
+          // Ignore
+        }
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (chatScrollRef.current) {
+      chatScrollRef.current.scrollTop = chatScrollRef.current.scrollHeight;
+    }
+  }, [agentMessages]);
+
+  useEffect(() => {
+    if (activeTab !== 'ai-agent') {
+      stopSpeaking();
+      if (recognitionRef.current && isListening) {
+        try {
+          recognitionRef.current.stop();
+        } catch {
+          // Ignore
+        }
+        setIsListening(false);
+      }
+    }
+  }, [activeTab, isListening]);
+
+  function handleSendHeroAgent(overrideText?: string, forceSpeak?: boolean) {
     const textToSend = (overrideText ?? agentInput).trim();
     if (!textToSend) return;
 
-    const userMsg = { id: `u-${Date.now()}`, sender: 'user' as const, text: textToSend };
-    setAgentMessages((prev) => [...prev, userMsg]);
+    setVoiceStatusNote(null);
+    const now = Date.now();
+    const userMsg = { id: `u-${now}`, sender: 'user' as const, text: textToSend };
+    const reply = buildVoiceAgentReply(textToSend);
+    const botId = `b-${now + 1}`;
+    const botMsg = { id: botId, sender: 'bot' as const, text: reply };
+
+    setAgentMessages((prev) => [...prev, userMsg, botMsg]);
     setAgentInput('');
-    setAgentTyping(true);
 
-    setTimeout(() => {
-      let reply = 'बहुत बढ़िया! Shivay Growth Studio काशीपुर में आपके बिज़नेस के लिए 0% कमीशन वेबसाइट, WhatsApp ऑटोमेशन और Meta/Google Ads सेटअप करती है। क्या हम आपकी फ्री कंसल्टेशन WhatsApp पर शुरू करें?';
-      const lower = textToSend.toLowerCase();
-      if (lower.includes('price') || lower.includes('cost') || lower.includes('package') || lower.includes('रेट') || lower.includes('खर्च') || lower.includes('फीस')) {
-        reply = 'हमारे पैकेजेस Starter Plan (₹3,499/mo) से शुरू होते हैं जिसमें Professional Website + WhatsApp Bot + Local SEO शामिल है। अधिक जानकारी के लिए सीधे WhatsApp पर जुड़ें!';
-      } else if (lower.includes('restaurant') || lower.includes('food') || lower.includes('tiffin') || lower.includes('grocery') || lower.includes('खाना') || lower.includes('टिफिन')) {
-        reply = 'फूड और ग्रोसरी बिज़नेस के लिए हमारे पास Zomato जैसा 0% कमीशन डिजिटल मेन्यू और WhatsApp ऑर्डरिंग सिस्टम लाइव डेमो उपलब्ध हैं!';
-      } else if (lower.includes('real estate') || lower.includes('property') || lower.includes('plot') || lower.includes('मकान') || lower.includes('जमीन')) {
-        reply = 'Real Estate & Housing के लिए 3D प्रॉपर्टी कैटलॉग, लाइव होम लोन EMI कैलकुलेटर और फ्री साइट विज़िट बुकिंग पोर्टल उपलब्ध है।';
-      } else if (lower.includes('location') || lower.includes('office') || lower.includes('पता') || lower.includes('address')) {
-        reply = 'हमारा ऑफिस C/o Yash Cloth House, Front of Vaishali Colony, Sugar Factory Road, Kashipur, Uttarakhand 244713 में स्थित है।';
-      } else if (lower.includes('diksha') || lower.includes('coaching') || lower.includes('class') || lower.includes('दीक्षा') || lower.includes('कोचिंग') || lower.includes('tution')) {
-        reply = 'Diksha Classes (Est. 1994, Reg. UDYAM-UK-12-0052718) काशीपुर (Cheema Chauraha), जसपुर खुर्द और रुद्रपुर में State, CBSE व NIOS बोर्ड (Class 6-12) की प्रतिष्ठित कोचिंग है। अरुण सर: 9917243444, कंचन मैम: 6395740872। लाइव डेमो 9 में इसका पूरा पोर्टल देखें!';
-      } else if (lower.includes('aanchal') || lower.includes('bridal') || lower.includes('lehenga') || lower.includes('लहंगा') || lower.includes('आंचल') || lower.includes('gown') || lower.includes('गाउन')) {
-        reply = 'Aanchal — The Designer Bridal Gallery (Main Market, Kashipur) में एक्सक्लूसिव ब्राइडल लहंगे, इंडो-वेस्टर्न कॉकटेल गाउन और VIP 1-on-1 ट्रायल रूम उपलब्ध हैं। लाइव डेमो 7 में इसका पूरा ब्राइडल लुकबुक व ट्रायल अपॉइंटमेंट देखें!';
-      } else if (lower.includes('contact') || lower.includes('phone') || lower.includes('whatsapp') || lower.includes('call') || lower.includes('नंबर')) {
-        reply = `आप सीधे हमारे WhatsApp Business (${STUDIO_PHONE_DISPLAY}) पर चैट कर सकते हैं!`;
+    if (forceSpeak ?? voiceEnabled) {
+      speakText(reply, botId);
+    }
+  }
+
+  function toggleVoiceInput() {
+    if (isListening) {
+      try {
+        recognitionRef.current?.stop();
+      } catch {
+        // Ignore
       }
+      setIsListening(false);
+      return;
+    }
 
-      setAgentMessages((prev) => [...prev, { id: `b-${Date.now()}`, sender: 'bot' as const, text: reply }]);
-      setAgentTyping(false);
-    }, 600);
+    const SpeechRecognitionClass = getSpeechRecognitionCtor();
+    if (!SpeechRecognitionClass) {
+      setVoiceStatusNote('माइक वॉइस इनपुट Chrome/Android ब्राउज़र में सपोर्टेड है। आप नीचे लिखकर या चिप दबाकर भी जवाब सुन सकते हैं!');
+      return;
+    }
+
+    stopSpeaking();
+    setVoiceStatusNote(null);
+
+    try {
+      const recognition = new SpeechRecognitionClass();
+      recognition.lang = language === 'hi' ? 'hi-IN' : 'en-IN';
+      recognition.interimResults = true;
+      recognition.continuous = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        setIsListening(true);
+      };
+
+      recognition.onresult = (event) => {
+        let transcript = '';
+        let hasFinal = false;
+        for (let i = 0; i < event.results.length; i++) {
+          const res = event.results[i];
+          if (res?.[0]?.transcript) {
+            transcript += res[0].transcript;
+          }
+          if (res?.isFinal) {
+            hasFinal = true;
+          }
+        }
+        const cleaned = transcript.trim();
+        if (cleaned) {
+          setAgentInput(cleaned);
+        }
+        if (hasFinal && cleaned) {
+          setIsListening(false);
+          handleSendHeroAgent(cleaned, true);
+        }
+      };
+
+      recognition.onerror = (event) => {
+        setIsListening(false);
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          setVoiceStatusNote('कृपया माइक की अनुमति (Microphone Permission) दें ताकि बोलकर सवाल पूछ सकें।');
+        } else if (event.error === 'no-speech') {
+          setVoiceStatusNote('कोई आवाज़ सुनाई नहीं दी — माइक दबाकर फिर से बोलें।');
+        } else {
+          setVoiceStatusNote('वॉइस पहचान पूरी नहीं हो सकी — कृपया दोबारा बोलें या टाइप करें।');
+        }
+      };
+
+      recognition.onend = () => {
+        setIsListening(false);
+      };
+
+      recognitionRef.current = recognition;
+      recognition.start();
+    } catch {
+      setIsListening(false);
+      setVoiceStatusNote('इस ब्राउज़र में माइक स्टार्ट नहीं हो पाया। नीचे दिए चिप या टाइपिंग से पूछें और सुनें!');
+    }
   }
 
   const whatsappDirect = buildWhatsAppUrl(
@@ -226,61 +593,7 @@ export function HeroSection({
                 : 'Shivay Growth Studio is a digital marketing and web agency helping local businesses grow online. Social media, Meta & Google ads, local SEO, websites, and WhatsApp automation — all in one place.'}
             </p>
 
-            {/* Upper Hero Live Customer AI Agent Announcement Card */}
-            <div className="mt-6 rounded-2xl border-2 border-purple-500/50 bg-gradient-to-r from-purple-900/15 via-indigo-900/15 to-amber-900/10 p-3.5 sm:p-4 backdrop-blur-xs shadow-lg dark:border-purple-400/50 dark:bg-purple-950/30">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-tr from-purple-700 to-indigo-600 text-white shadow-md">
-                    <Bot className="h-5 w-5 animate-bounce" />
-                    <span className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-emerald-500 ring-2 ring-white animate-ping" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-display text-sm font-bold text-[#35100f] dark:text-purple-200">
-                        {language === 'hi' ? '24×7 लाइव कस्टमर AI एजेंट' : '24×7 Live Customer AI Agent'}
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[9px] font-extrabold text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        ONLINE
-                      </span>
-                    </div>
-                    <p className="text-xs text-[#5c4a3e] dark:text-slate-300">
-                      {language === 'hi'
-                        ? 'ग्राहकों से 24×7 बातचीत, ऑटो-रिप्लाई, पैकेज जानकारी व फ्री कंसल्टेशन'
-                        : '24×7 customer interaction, auto-replies, package info & consultations'}
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab('ai-agent');
-                    onOpenAgentBot?.();
-                  }}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-purple-700 via-indigo-600 to-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-md hover:scale-105 active:scale-95 transition-all"
-                >
-                  <Bot className="h-3.5 w-3.5" />
-                  <span>{language === 'hi' ? 'एजेंट से लाइव बात करें 💬' : 'Chat with Agent 💬'}</span>
-                </button>
-              </div>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center gap-3.5">
-              {/* Highlighted Live AI Agent Button */}
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab('ai-agent');
-                  onOpenAgentBot?.();
-                }}
-                className="btn-3d-gold inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-purple-700 via-indigo-600 to-blue-600 px-5 py-3 text-sm font-bold text-white shadow-xl hover:scale-105 transition-all"
-              >
-                <Bot className="h-4 w-4 animate-bounce" />
-                <span>{language === 'hi' ? '🤖 AI एजेंट से लाइव बात करें' : '🤖 Live AI Agent Chat'}</span>
-                <span className="rounded-full bg-emerald-400 px-2 py-0.5 text-[9px] font-extrabold text-slate-900 uppercase tracking-wider animate-pulse">
-                  LIVE 24×7
-                </span>
-              </button>
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
 
               <a
                 href="#studio3d"
@@ -375,7 +688,7 @@ export function HeroSection({
                         Interactive System Preview
                       </p>
                       <p className="mt-0.5 font-display text-base font-bold text-[#35100f] dark:text-white">
-                        Shivay AI Agent &amp; Digital Stack
+                        Live AI Agent &amp; Digital Stack
                       </p>
                     </div>
                     <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
@@ -388,7 +701,7 @@ export function HeroSection({
                   <div
                     role="tablist"
                     aria-label="System preview modes"
-                    className="mt-3.5 grid grid-cols-4 gap-1 rounded-lg bg-[#f6efe2] p-1 dark:bg-[#070b14] overflow-x-auto"
+                    className="mt-3.5 grid grid-cols-4 gap-1 rounded-lg bg-[#f6efe2] p-1 dark:bg-[#070b14]"
                   >
                     {STUDIO_TABS.map((tab) => {
                       const Icon = tab.icon;
@@ -416,91 +729,199 @@ export function HeroSection({
                   <div className="mt-3.5 rounded-xl border border-[#e6d8bd] bg-[#faf5ec] p-4 dark:border-white/10 dark:bg-[#090f1d]">
                     {activeTab === 'ai-agent' && (
                       <div className="space-y-2.5">
-                        <div className="flex items-center justify-between text-xs text-[#6b5d50] dark:text-slate-400">
-                          <span className="flex items-center gap-1.5 font-bold text-purple-700 dark:text-purple-300">
-                            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                            Shivay AI Growth Agent
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6b5d50] dark:text-slate-400">
+                          <span className="flex items-center gap-1.5 font-bold text-[#35100f] dark:text-sky-300">
+                            <span
+                              className={`h-2 w-2 rounded-full ${
+                                isListening
+                                  ? 'bg-red-500 animate-ping'
+                                  : isSpeaking
+                                    ? 'bg-amber-500 animate-pulse'
+                                    : 'bg-emerald-500 animate-pulse'
+                              }`}
+                            />
+                            <span>Shivay Voice AI Agent</span>
                           </span>
-                          <span className="text-[10px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full font-bold">
-                            Live 24×7
-                          </span>
-                        </div>
 
-                        {/* Interactive Message Feed */}
-                        <div className="space-y-2 max-h-[175px] overflow-y-auto pr-1">
-                          {agentMessages.map((msg) => (
-                            <div
-                              key={msg.id}
-                              className={`flex gap-1.5 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
-                            >
-                              {msg.sender === 'bot' && (
-                                <div className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-purple-700 text-white text-[10px] font-bold">
-                                  AI
-                                </div>
-                              )}
-                              <div
-                                className={`rounded-xl px-3 py-2 text-xs leading-relaxed max-w-[85%] ${
-                                  msg.sender === 'user'
-                                    ? 'bg-[#35100f] text-[#f5dfb1] dark:bg-blue-600 dark:text-white rounded-br-none'
-                                    : 'bg-white text-[#211715] dark:bg-[#111b33] dark:text-slate-200 border border-[#e6d8bd] dark:border-white/10 rounded-bl-none shadow-xs'
-                                }`}
+                          <div className="flex items-center gap-1.5">
+                            {isSpeaking && (
+                              <button
+                                type="button"
+                                onClick={stopSpeaking}
+                                className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-[#8a6016] hover:bg-amber-500/25 dark:text-amber-300"
                               >
-                                {msg.text}
-                              </div>
-                              {msg.sender === 'user' && (
-                                <div className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#8a6016] text-white text-[10px] font-bold">
-                                  <User className="h-3 w-3" />
-                                </div>
+                                <Square className="h-2.5 w-2.5 fill-current" />
+                                <span>रोकें</span>
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (voiceEnabled) {
+                                  stopSpeaking();
+                                  setVoiceEnabled(false);
+                                } else {
+                                  setVoiceEnabled(true);
+                                  const lastBot = [...agentMessages].reverse().find((m) => m.sender === 'bot');
+                                  if (lastBot) speakText(lastBot.text, lastBot.id);
+                                }
+                              }}
+                              aria-pressed={voiceEnabled}
+                              title={voiceEnabled ? 'Voice Auto-Speak On (Click to Mute)' : 'Muted (Click to Enable Voice)'}
+                              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold transition-colors ${
+                                voiceEnabled
+                                  ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300'
+                                  : 'border-slate-300 bg-slate-100 text-slate-600 hover:bg-slate-200 dark:border-white/15 dark:bg-white/5 dark:text-slate-300'
+                              }`}
+                            >
+                              {voiceEnabled ? (
+                                <>
+                                  <Volume2 className="h-3 w-3" />
+                                  <span>बोलना चालू</span>
+                                </>
+                              ) : (
+                                <>
+                                  <VolumeX className="h-3 w-3" />
+                                  <span>म्यूट</span>
+                                </>
                               )}
-                            </div>
-                          ))}
-                          {agentTyping && (
-                            <div className="flex items-center gap-1.5 text-[11px] text-[#6b5d50] dark:text-slate-400">
-                              <span className="h-1.5 w-1.5 rounded-full bg-purple-600 animate-ping" />
-                              <span>AI एजेंट उत्तर दे रहा है...</span>
-                            </div>
-                          )}
+                            </button>
+                          </div>
                         </div>
 
-                        {/* Quick Prompts */}
+                        <div
+                          ref={chatScrollRef}
+                          className="max-h-[195px] space-y-2 overflow-y-auto pr-1"
+                        >
+                          {agentMessages.map((msg) => {
+                            const isThisSpeaking = isSpeaking && speakingMsgId === msg.id;
+                            return (
+                              <div
+                                key={msg.id}
+                                className={`flex gap-1.5 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
+                              >
+                                {msg.sender === 'bot' && (
+                                  <div className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#35100f] text-[10px] font-bold text-[#f5dfb1] dark:bg-blue-600 dark:text-white">
+                                    AI
+                                  </div>
+                                )}
+                                <div
+                                  className={`max-w-[85%] rounded-xl px-3 py-2 text-xs leading-relaxed ${
+                                    msg.sender === 'user'
+                                      ? 'rounded-br-none bg-[#35100f] text-[#f5dfb1] dark:bg-blue-600 dark:text-white'
+                                      : 'rounded-bl-none border border-[#e6d8bd] bg-white text-[#211715] shadow-xs dark:border-white/10 dark:bg-[#111b33] dark:text-slate-200'
+                                  }`}
+                                >
+                                  <p>{msg.text}</p>
+                                  {msg.sender === 'bot' && (
+                                    <div className="mt-1.5 flex items-center justify-end gap-2 border-t border-[#f0e5cf] pt-1 dark:border-white/10">
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          isThisSpeaking ? stopSpeaking() : speakText(msg.text, msg.id)
+                                        }
+                                        className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#8a6016] hover:underline dark:text-sky-300"
+                                      >
+                                        {isThisSpeaking ? (
+                                          <>
+                                            <Square className="h-2.5 w-2.5 fill-current" />
+                                            <span>रोकें</span>
+                                          </>
+                                        ) : (
+                                          <>
+                                            <Volume2 className="h-3 w-3" />
+                                            <span>सुनें</span>
+                                          </>
+                                        )}
+                                      </button>
+                                    </div>
+                                  )}
+                                </div>
+                                {msg.sender === 'user' && (
+                                  <div className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#8a6016] text-[10px] font-bold text-white">
+                                    <User className="h-3 w-3" />
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+
+                        {voiceStatusNote && (
+                          <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5 text-[11px] text-[#7a500d] dark:text-amber-300">
+                            {voiceStatusNote}
+                          </p>
+                        )}
+
                         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 pt-1">
                           {[
-                            '💰 Website Packages',
-                            '📚 Diksha Classes',
-                            '🍲 Food Demo',
-                            '📱 WhatsApp Bot',
-                            '📍 Kashipur Office',
+                            { label: '🎙️ पूरा परिचय सुनें', query: 'Shivay Growth Studio का पूरा परिचय बताएं' },
+                            { label: '💰 पैकेज व रेट', query: 'पैकेज और रेट की पूरी जानकारी दें' },
+                            { label: '🌐 सर्विसेस', query: 'आप कौन-कौन सी सर्विसेस देते हैं' },
+                            { label: '📚 कोचिंग डेमो', query: 'Diksha Classes और Nalanda IAS डेमो बताएं' },
+                            { label: '🍔 FoodCosta / शॉप', query: 'FoodCosta और Aanchal Property डेमो बताएं' },
+                            { label: '📞 संपर्क व पता', query: 'ऑफिस का पता और संपर्क नंबर बताएं' },
                           ].map((chip) => (
                             <button
-                              key={chip}
+                              key={chip.label}
                               type="button"
-                              onClick={() => handleSendHeroAgent(chip)}
-                              className="whitespace-nowrap shrink-0 rounded-full border border-[#d9c39b] bg-white px-2.5 py-1 text-[10px] font-semibold text-[#35100f] hover:bg-amber-50 hover:border-amber-500 transition-colors dark:border-white/10 dark:bg-[#111b33] dark:text-slate-200"
+                              onClick={() => handleSendHeroAgent(chip.query, true)}
+                              className="shrink-0 whitespace-nowrap rounded-full border border-[#d9c39b] bg-white px-2.5 py-1 text-[10px] font-semibold text-[#35100f] transition-colors hover:border-amber-500 hover:bg-amber-50 dark:border-white/10 dark:bg-[#111b33] dark:text-slate-200"
                             >
-                              {chip}
+                              {chip.label}
                             </button>
                           ))}
                         </div>
 
-                        {/* Chat Input */}
                         <form
                           onSubmit={(e) => {
                             e.preventDefault();
                             handleSendHeroAgent();
                           }}
-                          className="flex items-center gap-2 pt-1 border-t border-[#e6d8bd] dark:border-white/10"
+                          className="flex items-center gap-1.5 border-t border-[#e6d8bd] pt-2 dark:border-white/10"
                         >
+                          <button
+                            type="button"
+                            onClick={toggleVoiceInput}
+                            aria-pressed={isListening}
+                            title={
+                              speechRecognitionSupported
+                                ? isListening
+                                  ? 'सुनना बंद करें'
+                                  : 'माइक दबाकर बोलकर पूछें'
+                                : 'बोलकर पूछें'
+                            }
+                            className={`inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-lg px-2.5 text-xs font-bold shadow-xs transition-colors ${
+                              isListening
+                                ? 'bg-red-600 text-white animate-pulse'
+                                : 'border border-[#d9c39b] bg-amber-50 text-[#35100f] hover:bg-amber-100 dark:border-blue-500/40 dark:bg-blue-950/60 dark:text-sky-300 dark:hover:bg-blue-900/60'
+                            }`}
+                          >
+                            {isListening ? (
+                              <>
+                                <MicOff className="h-3.5 w-3.5" />
+                                <span>सुन रहा...</span>
+                              </>
+                            ) : (
+                              <>
+                                <Mic className="h-3.5 w-3.5" />
+                                <span className="hidden sm:inline">बोलें</span>
+                              </>
+                            )}
+                          </button>
+
                           <input
                             type="text"
                             value={agentInput}
                             onChange={(e) => setAgentInput(e.target.value)}
-                            placeholder="AI एजेंट से कुछ भी पूछें (Type message)..."
-                            className="h-9 flex-1 rounded-lg border border-[#e6d8bd] bg-white px-2.5 text-xs text-[#211715] placeholder:text-[#8d7d6e] focus:border-purple-600 focus:outline-none dark:border-white/10 dark:bg-[#070b14] dark:text-white"
+                            placeholder={isListening ? 'बोलिए, मैं सुन रहा हूँ...' : 'बोलकर या लिखकर कुछ भी पूछें...'}
+                            aria-label="Ask Shivay Voice AI Agent"
+                            className="h-9 min-w-0 flex-1 rounded-lg border border-[#e6d8bd] bg-white px-2.5 text-xs text-[#211715] placeholder:text-[#8d7d6e] focus:border-[#8a6016] focus:outline-none dark:border-white/10 dark:bg-[#070b14] dark:text-white dark:focus:border-blue-500"
                           />
                           <button
                             type="submit"
                             aria-label="Send to AI Agent"
-                            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-r from-purple-700 to-indigo-600 text-white shadow-xs hover:opacity-90"
+                            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#35100f] text-[#f5dfb1] shadow-xs hover:bg-[#4d1816] dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500"
                           >
                             <Send className="h-3.5 w-3.5" />
                           </button>

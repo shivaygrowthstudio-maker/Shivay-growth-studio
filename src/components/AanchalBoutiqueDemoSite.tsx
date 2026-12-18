@@ -15,7 +15,7 @@ import {
   Sparkles,
   Star,
 } from 'lucide-react';
-import { buildWhatsAppUrl } from '../data/demos';
+import { buildWhatsAppUrl, STUDIO_IMAGES } from '../data/demos';
 
 interface AanchalBoutiqueDemoSiteProps {
   onSubmitToBot: (
@@ -28,8 +28,7 @@ interface AanchalBoutiqueDemoSiteProps {
 type SiteLang = 'hi' | 'en';
 type BridalFilter = 'all' | 'bridal' | 'gowns' | 'festive' | 'bespoke';
 
-const STOREFRONT_IMG =
-  '/assets/aistudio/Screenshot_2026-12-17-01-38-11-893_com.google.android.apps.maps-edit_8eeb51e1.jpg';
+const STOREFRONT_IMG = STUDIO_IMAGES.boutique;
 
 interface LookbookItem {
   id: string;

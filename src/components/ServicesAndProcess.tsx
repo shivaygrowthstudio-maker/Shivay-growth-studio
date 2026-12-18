@@ -66,6 +66,8 @@ export function ServicesAndProcess({ language }: ServicesAndProcessProps) {
                         <img
                           src={serviceImg}
                           alt={service.title}
+                          loading="lazy"
+                          decoding="async"
                           referrerPolicy="no-referrer"
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                         />

@@ -249,7 +249,7 @@ export function RealEstateDemoSite({ onSubmitToBot }: RealEstateDemoSiteProps) {
       )}
 
       {/* Header */}
-      <header className="bg-gradient-to-r from-[#1e1b4b] via-[#312e81] to-[#0f172a] px-4 py-4 text-white sm:px-6">
+      <header className="bg-gradient-to-r from-[#0b1329] via-[#1e3a8a] to-[#0f172a] px-4 py-4 text-white sm:px-6">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="grid h-10 w-10 place-items-center rounded-xl bg-amber-500 text-[#0f172a] shadow">
@@ -257,10 +257,10 @@ export function RealEstateDemoSite({ onSubmitToBot }: RealEstateDemoSiteProps) {
             </div>
             <div>
               <h1 className="text-base font-extrabold tracking-tight sm:text-lg">
-                Shivay Estates &amp; Housing
+                PROPERTY &amp; PLOT LISTING
               </h1>
-              <p className="text-[11px] text-slate-300">
-                Verified Homes, Plots &amp; Commercial Spaces · Kashipur, Uttarakhand
+              <p className="text-[11px] text-blue-200">
+                Buy, Sell, Rent · Verified Homes, Plots &amp; Commercial Spaces · Kashipur
               </p>
             </div>
           </div>
@@ -304,6 +304,31 @@ export function RealEstateDemoSite({ onSubmitToBot }: RealEstateDemoSiteProps) {
           </div>
         </div>
       </header>
+
+      {/* Official Storefront Showcase Banner */}
+      <div className="mx-auto max-w-5xl px-4 pt-4 sm:px-5">
+        <div className="relative overflow-hidden rounded-2xl border-2 border-[#1e3a8a]/30 bg-[#0b1329] shadow-lg">
+          <img
+            src={STUDIO_IMAGES.realestateStorefront}
+            alt="Property and Plot Listing Buy Sell Rent storefront office in Kashipur"
+            className="h-52 w-full object-cover object-center sm:h-64"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-2 p-4 text-white">
+            <div>
+              <span className="inline-block rounded-full bg-amber-500 px-2.5 py-0.5 text-[10px] font-extrabold text-[#0f172a] uppercase">
+                Buy · Sell · Rent
+              </span>
+              <p className="mt-1 text-sm font-extrabold sm:text-base">
+                Property &amp; Plot Listing — Kashipur Real Estate Desk
+              </p>
+            </div>
+            <span className="rounded-lg bg-white/15 px-3 py-1 text-[11px] font-semibold backdrop-blur-xs">
+              Zero Hidden Charges · 143 &amp; RERA Verified
+            </span>
+          </div>
+        </div>
+      </div>
 
       {/* Main Content */}
       <main className="mx-auto grid max-w-5xl grid-cols-1 gap-5 p-4 sm:p-5 lg:grid-cols-12">

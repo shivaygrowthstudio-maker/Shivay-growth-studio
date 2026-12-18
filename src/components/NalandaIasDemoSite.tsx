@@ -6,9 +6,10 @@ import {
   GraduationCap,
   PenTool,
   Send,
+  ShieldCheck,
   UserCheck,
 } from 'lucide-react';
-import { buildWhatsAppUrl } from '../data/demos';
+import { buildWhatsAppUrl, STUDIO_IMAGES } from '../data/demos';
 
 interface NalandaIasDemoSiteProps {
   onSubmitToBot: (formattedMessage: string, studentName: string, course: string) => void;
@@ -27,60 +28,60 @@ interface NalandaChatMessage {
 
 const COPY = {
   hi: {
-    heroTitleTop: 'सपनों को दें',
-    heroTitleHighlight: 'सही दिशा',
+    heroTitleTop: 'NALANDA IAS',
+    heroTitleHighlight: 'KASHIPUR',
     heroDesc:
-      'UPSC Civil Services Preparation के लिए स्मार्ट मार्गदर्शन। Prelims | Mains | Guidance | Demo Classes',
+      'Your Smart Work is Your Success · अब आपके शहर काशीपुर में भी कक्षाएँ प्रारम्भ हो चुकी हैं। UPPCS | UKPCS | SSC (CGL, CPO, STENO, CHSL, MTS) | UK Police | High Court | Railway | CRPF | BSF | CISF | ARMY',
     ctaChat: 'Chatbot से बात करें',
-    ctaCourses: 'Courses देखें',
-    servicesHeading: 'हमारी UPSC सेवाएं',
+    ctaCourses: 'बैच व कोर्स देखें',
+    servicesHeading: 'प्रमुख परीक्षा बैच व कोर्सेज',
     chatHeading: '24×7 WhatsApp Assistance',
-    chatSub: 'Nalanda IAS Virtual Counsellor',
-    formHeading: 'Student Enquiry Form',
+    chatSub: 'Nalanda IAS Kashipur Virtual Counsellor',
+    formHeading: 'Student Registration & Enquiry',
     welcome:
-      'नमस्कार! 🙏\nNalanda IAS में आपका स्वागत है।\nआप किस जानकारी की तलाश में हैं?',
+      'नमस्कार! 🙏\nNALANDA IAS KASHIPUR (Director: V.K. Shukla · M.D.: Abhishek Bhardwaj) में आपका स्वागत है।\nआप किस बैच की जानकारी चाहते हैं?',
     menu: [
-      '1. Prelims / Mains बैच',
-      '2. फीस और स्कॉलरशिप',
-      '3. फ्री डेमो क्लास',
-      '4. काउंसलर से बात करें',
+      '1. UPPCS / UKPCS & UPSC बैच',
+      '2. SSC (CGL/CPO/Steno/CHSL/MTS)',
+      '3. UK Police / Army / CRPF / BSF / CISF',
+      '4. फीस, डेमो क्लास व काउंसलर',
     ],
     coursePrompt:
-      'हमारे बैच में Prelims Foundation, Mains Answer Writing, GS और Optional Subjects शामिल हैं।\nआप किस बैच की जानकारी चाहते हैं?',
+      'हमारे काशीपुर सेंटर में UPPCS, UKPCS, SSC, UK Police, High Court, Railway और Defence की विशेष तैयारी करवाई जाती है।\nआप कौनसा बैच चुनना चाहते हैं?',
     feesPrompt:
-      'फीस और स्कॉलरशिप की सही जानकारी के लिए कृपया अपना नाम लिखें। हमारी टीम पूरा विवरण साझा करेगी।',
-    demoPrompt: 'बहुत बढ़िया! फ्री डेमो क्लास के लिए पहले अपना नाम लिखें।',
-    counsellorPrompt: 'हमारे काउंसलर से बात करने के लिए कृपया अपना नाम लिखें।',
+      'फीस और सीमित सीटों पर रजिस्ट्रेशन की जानकारी के लिए कृपया अपना नाम लिखें।',
+    demoPrompt: 'बहुत बढ़िया! काशीपुर सेंटर पर डेमो क्लास के लिए पहले अपना नाम लिखें।',
+    counsellorPrompt: 'V.K. Shukla सर की टीम से काउंसलिंग के लिए कृपया अपना नाम लिखें।',
     again: 'मुख्य मेनू पर वापस आने के लिए MENU लिखें।',
-    footerTag: 'आपके IAS सपने की सही शुरुआत।',
+    footerTag: 'Your Smart Work is Your Success · Kashipur Center',
   },
   en: {
-    heroTitleTop: 'Give Direction to Your',
-    heroTitleHighlight: 'IAS Dreams',
+    heroTitleTop: 'NALANDA IAS',
+    heroTitleHighlight: 'KASHIPUR',
     heroDesc:
-      'Smart guidance for UPSC Civil Services Preparation. Prelims | Mains | Guidance | Demo Classes',
+      'Your Smart Work is Your Success · Classes Now Open in Kashipur! UPPCS | UKPCS | SSC (CGL, CPO, STENO, CHSL, MTS) | UK Police | High Court | Railway | CRPF | BSF | CISF | ARMY',
     ctaChat: 'Talk to Chatbot',
     ctaCourses: 'Explore Courses',
-    servicesHeading: 'Our UPSC Services',
+    servicesHeading: 'Our Exam Batches & Courses',
     chatHeading: '24×7 WhatsApp Assistance',
-    chatSub: 'Nalanda IAS Virtual Counsellor',
-    formHeading: 'Student Enquiry Form',
+    chatSub: 'Nalanda IAS Kashipur Virtual Counsellor',
+    formHeading: 'Student Registration & Enquiry',
     welcome:
-      'Hello! Welcome to Nalanda IAS. 🙏\nWhat information are you looking for?',
+      'Hello! Welcome to NALANDA IAS KASHIPUR (Director: V.K. Shukla · M.D.: Abhishek Bhardwaj). 🙏\nWhich exam batch are you looking for?',
     menu: [
-      '1. Prelims / Mains Batch',
-      '2. Fees & Scholarship',
-      '3. Free Demo Class',
-      '4. Talk to Counsellor',
+      '1. UPPCS / UKPCS & UPSC Batch',
+      '2. SSC (CGL/CPO/Steno/CHSL/MTS)',
+      '3. UK Police / Army / CRPF / BSF / CISF',
+      '4. Fees, Demo Class & Counsellor',
     ],
     coursePrompt:
-      'We offer Prelims Foundation, Mains Answer Writing, GS and Optional subject guidance. Which batch interests you?',
+      'At our Kashipur center, we offer specialized batches for UPPCS, UKPCS, SSC, UK Police, High Court, Railway & Defence. Which batch interests you?',
     feesPrompt:
-      'Please enter your name for detailed fee structure and scholarship details.',
-    demoPrompt: 'Great! Please enter your name to request a free demo class.',
-    counsellorPrompt: 'Please enter your name to request a counsellor callback.',
+      'Please enter your name for fee details and limited-seat registration info.',
+    demoPrompt: 'Great! Please enter your name to book a demo class at Nalanda IAS Kashipur.',
+    counsellorPrompt: 'Please enter your name to request a callback from our Kashipur academic team.',
     again: 'Type MENU to return to the main menu.',
-    footerTag: 'The right start to your IAS aspiration.',
+    footerTag: 'Your Smart Work is Your Success · Kashipur Center',
   },
 } as const;
 
@@ -90,7 +91,7 @@ export function NalandaIasDemoSite({ onSubmitToBot }: NalandaIasDemoSiteProps) {
   const [leadData, setLeadData] = useState<{ name: string; phone: string; course: string }>({
     name: '',
     phone: '',
-    course: 'Prelims Batch',
+    course: 'UPPCS / UKPCS & UPSC',
   });
   const [chatInput, setChatInput] = useState('');
   const [chatMessages, setChatMessages] = useState<NalandaChatMessage[]>([
@@ -107,7 +108,7 @@ export function NalandaIasDemoSite({ onSubmitToBot }: NalandaIasDemoSiteProps) {
   // Student Enquiry Form state
   const [formName, setFormName] = useState('');
   const [formPhone, setFormPhone] = useState('');
-  const [formCourse, setFormCourse] = useState('Prelims Batch');
+  const [formCourse, setFormCourse] = useState('UPPCS / UKPCS & UPSC');
   const [formMessage, setFormMessage] = useState('');
   const [formError, setFormError] = useState('');
   const [submittedText, setSubmittedText] = useState('');
@@ -165,7 +166,7 @@ export function NalandaIasDemoSite({ onSubmitToBot }: NalandaIasDemoSiteProps) {
           {
             sender: 'bot',
             text: t.coursePrompt,
-            options: ['Prelims', 'Mains', 'Foundation', 'Back to Menu'],
+            options: ['UPPCS / UKPCS', 'SSC (CGL / CPO / CHSL)', 'UK Police / Army / CRPF', 'Back to Menu'],
           }
         );
         return;
@@ -348,45 +349,80 @@ export function NalandaIasDemoSite({ onSubmitToBot }: NalandaIasDemoSiteProps) {
   return (
     <div className="overflow-hidden bg-[#f5f7fb] text-[#202b3c]">
       {/* Header */}
-      <header className="flex items-center justify-between gap-3 bg-[#101c35] px-4 py-3 text-white">
-        <div className="font-display text-base font-extrabold tracking-tight">
-          NALANDA <span className="text-[#e8b84d]">IAS</span>
+      <header className="flex items-center justify-between gap-3 bg-[#1e3a8a] px-4 py-3 text-white shadow-md">
+        <div>
+          <div className="font-display text-base font-extrabold tracking-tight">
+            NALANDA <span className="text-[#fde047]">IAS KASHIPUR</span>
+          </div>
+          <p className="text-[10px] font-semibold text-blue-100">
+            Your Smart Work is Your Success · Director: V.K. Shukla · M.D.: Abhishek Bhardwaj
+          </p>
         </div>
         <button
           type="button"
           onClick={handleToggleLang}
-          className="rounded-lg bg-[#e8b84d] px-3 py-1.5 text-xs font-bold text-[#101c35] transition-colors hover:bg-[#dfab38]"
+          className="shrink-0 rounded-lg bg-[#fde047] px-3 py-1.5 text-xs font-bold text-[#101c35] transition-colors hover:bg-amber-300"
         >
           {lang === 'hi' ? 'English' : 'हिंदी'}
         </button>
       </header>
 
-      {/* Hero */}
-      <div className="bg-gradient-to-br from-[#101c35] to-[#244b78] px-5 py-8 text-center text-white">
-        <h3 className="font-display text-2xl font-extrabold sm:text-3xl">
-          {t.heroTitleTop}{' '}
-          <span className="text-[#e8b84d]">{t.heroTitleHighlight}</span>
-        </h3>
-        <p className="mx-auto mt-2.5 max-w-lg text-xs leading-relaxed text-[#e3e9f3] sm:text-sm">
-          {t.heroDesc}
-        </p>
-        <div className="mt-5 flex flex-wrap justify-center gap-2.5">
-          <a
-            href="#nalanda-chat"
-            className="rounded-lg bg-[#e8b84d] px-4 py-2 text-xs font-bold text-[#17243a] transition-colors hover:bg-[#dfab38]"
-          >
-            {t.ctaChat}
-          </a>
-          <a
-            href="#nalanda-courses"
-            className="rounded-lg bg-white px-4 py-2 text-xs font-bold text-[#17243a] transition-colors hover:bg-slate-100"
-          >
-            {t.ctaCourses}
-          </a>
+      {/* Official Kashipur Banner + Hero */}
+      <div className="bg-gradient-to-br from-[#1e3a8a] via-[#172554] to-[#0f172a] px-4 py-6 text-white sm:px-6">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-5 md:grid-cols-12">
+          <div className="md:col-span-6">
+            <span className="inline-block rounded-md bg-red-600 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white">
+              अब आपके शहर काशीपुर में भी कक्षाएँ प्रारम्भ हो चुकी हैं!
+            </span>
+            <h3 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">
+              {t.heroTitleTop}{' '}
+              <span className="text-[#fde047]">{t.heroTitleHighlight}</span>
+            </h3>
+            <p className="mt-2 text-xs leading-relaxed text-[#e3e9f3]">
+              {t.heroDesc}
+            </p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <div className="rounded-lg border border-amber-400/30 bg-white/10 p-2.5">
+                <p className="text-[10px] font-bold uppercase text-[#fde047]">Director - NALANDA IAS</p>
+                <p className="text-xs font-extrabold text-white">V.K. Shukla</p>
+              </div>
+              <div className="rounded-lg border border-red-400/30 bg-white/10 p-2.5">
+                <p className="text-[10px] font-bold uppercase text-red-300">M.D. - Nalanda</p>
+                <p className="text-xs font-extrabold text-white">Abhishek Bhardwaj</p>
+              </div>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              <a
+                href="#nalanda-chat"
+                className="rounded-lg bg-[#fde047] px-4 py-2 text-xs font-bold text-[#17243a] transition-colors hover:bg-amber-300"
+              >
+                {t.ctaChat}
+              </a>
+              <a
+                href="#nalanda-courses"
+                className="rounded-lg bg-red-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-red-700"
+              >
+                {t.ctaCourses}
+              </a>
+            </div>
+          </div>
+
+          <div className="overflow-hidden rounded-2xl border-2 border-[#fde047]/60 bg-white shadow-xl md:col-span-6">
+            <img
+              src={STUDIO_IMAGES.nalandaBanner}
+              alt="Nalanda IAS Kashipur Official Banner — V.K. Shukla & Abhishek Bhardwaj"
+              className="h-56 w-full object-cover sm:h-64"
+            />
+          </div>
         </div>
       </div>
 
-      {/* UPSC Services Grid */}
+      {/* Uniformed & Govt Selection Ribbon */}
+      <div className="border-y border-red-200 bg-red-50 px-4 py-2.5 text-center text-[11px] font-bold text-red-900">
+        🏆 Proud Selections Track: UK Police · Indian Army · CRPF · BSF · CISF · SSC · High Court · Railway · PCS
+      </div>
+
+      {/* Exam Tracks Grid */}
       <section id="nalanda-courses" className="px-4 py-6 sm:px-5">
         <h4 className="text-center font-display text-lg font-bold text-[#101c35]">
           {t.servicesHeading}
@@ -395,27 +431,27 @@ export function NalandaIasDemoSite({ onSubmitToBot }: NalandaIasDemoSiteProps) {
           {[
             {
               icon: BookOpen,
-              courseValue: 'Prelims Batch',
-              title: 'Prelims Batch',
-              desc: 'GS, CSAT, Current Affairs और नियमित Mock Tests की जानकारी।',
+              courseValue: 'UPPCS / UKPCS & UPSC',
+              title: 'UPPCS / UKPCS & UPSC',
+              desc: 'Prelims Foundation, Mains Answer Writing, CSAT व Current Affairs की गाइडेंस।',
             },
             {
               icon: PenTool,
-              courseValue: 'Mains Batch',
-              title: 'Mains Batch',
-              desc: 'Answer Writing, GS Papers, Essay और Optional Subjects।',
+              courseValue: 'SSC (CGL / CPO / STENO / CHSL / MTS)',
+              title: 'SSC (CGL, CPO, STENO, CHSL, MTS)',
+              desc: 'Maths, Reasoning, English, GS व स्टेनोग्राफी की टारगेटेड परीक्षा तैयारी।',
+            },
+            {
+              icon: ShieldCheck,
+              courseValue: 'UK Police / Army / CRPF / BSF / CISF',
+              title: 'UK Police, Army, CRPF, BSF & CISF',
+              desc: 'वर्दीधारी सेवाओं (Uniformed & Defence Forces) के लिए विशेष बैच व टेस्ट सीरीज़।',
             },
             {
               icon: Award,
-              courseValue: 'Scholarship',
-              title: 'Scholarship',
-              desc: 'स्कॉलरशिप और फीस संबंधी जानकारी के लिए enquiry करें।',
-            },
-            {
-              icon: GraduationCap,
-              courseValue: 'Free Demo Class',
-              title: 'Free Demo',
-              desc: 'अपनी पसंद की क्लास के लिए डेमो बुकिंग का अनुरोध करें।',
+              courseValue: 'High Court / Railway & All One Day',
+              title: 'High Court (Steno/Clerk) & Railway',
+              desc: 'Railway, High Court क्लर्क व सभी One-Day Competitive Exams के सीमित सीट बैच।',
             },
           ].map((card) => {
             const Icon = card.icon;
@@ -597,10 +633,10 @@ export function NalandaIasDemoSite({ onSubmitToBot }: NalandaIasDemoSiteProps) {
               onChange={(e) => setFormCourse(e.target.value)}
               className="mt-1 w-full rounded-lg border border-[#d7dce4] bg-white px-3 py-2 text-xs text-[#202b3c] focus:border-[#183b69] focus:outline-none"
             >
-              <option value="Prelims Batch">Prelims Batch</option>
-              <option value="Mains Batch">Mains Batch</option>
-              <option value="Foundation Course">Foundation Course</option>
-              <option value="Scholarship">Scholarship</option>
+              <option value="UPPCS / UKPCS & UPSC">UPPCS / UKPCS &amp; UPSC</option>
+              <option value="SSC (CGL / CPO / STENO / CHSL / MTS)">SSC (CGL / CPO / STENO / CHSL / MTS)</option>
+              <option value="UK Police / Army / CRPF / BSF / CISF">UK Police / Army / CRPF / BSF / CISF</option>
+              <option value="High Court / Railway & All One Day">High Court / Railway &amp; All One Day</option>
               <option value="Free Demo Class">Free Demo Class</option>
             </select>
           </div>

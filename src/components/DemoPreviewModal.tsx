@@ -370,7 +370,7 @@ export function DemoPreviewModal({
                 {demo.microSite === 'homeservice'
                   ? 'Shivay HomeCare Services — Fixed Rate Card, 60-Min Slot & Booking'
                   : demo.microSite === 'realestate'
-                  ? 'Shivay Estates & Housing — Property Search, EMI Calculator & Site Visit'
+                  ? 'Property & Plot Listing — Buy, Sell, Rent & EMI Calculator'
                   : demo.microSite === 'newmanishmobile'
                   ? 'New Manish Mobile Kashipur — Flipkart-Style 5G Store, 360° 3D & Repair'
                   : demo.microSite === 'madaanmedicose'
@@ -408,7 +408,7 @@ export function DemoPreviewModal({
                         : demo.microSite === 'shivayheritage'
                           ? 'Shivay Since 1964 — Heritage Restaurant, Menu & Table Booking'
                           : demo.microSite === 'foodcosta'
-                            ? 'FoodCosta — Multi-Restaurant Food Delivery Platform'
+                            ? 'FoodCosta Kashipur — Shakes, Pizza, Maggi, Burger (9411702508)'
                             : demo.microSite === 'rajendra'
                   ? 'Rajendra Saree Emporium — Saree Catalogue & Cart'
                   : demo.microSite === 'aanchal'
@@ -422,7 +422,7 @@ export function DemoPreviewModal({
                         : demo.microSite === 'bhuvika'
                           ? 'Bhuvika Institute — Courses, Faculty & Online Admission'
                           : demo.microSite === 'nalanda'
-                            ? 'Nalanda IAS — UPSC Coaching & 24×7 Guided Chatbot'
+                            ? 'Nalanda IAS Kashipur — UPPCS, UKPCS, SSC, Police & Defence'
                             : demo.microSite === 'civils'
                               ? 'The Civils Club — Smart Admission & Syllabus Portal'
                               : 'लाइव वेबसाइट / डिजिटल स्टोर प्रीव्यू'}
@@ -727,7 +727,7 @@ export function DemoPreviewModal({
                       setMobilePanel('whatsapp');
                       appendBotExchange(
                         formatted,
-                        `नमस्ते ${cName}! FoodCosta में आपका फूड ऑर्डर (${summary}) प्राप्त हो गया है। रेस्टोरेंट से डिलीवरी की पुष्टि जल्द की जाएगी।`
+                        `नमस्ते ${cName}! FoodCosta Kashipur (Court Road · 📞 9411702508) में आपका ऑर्डर (${summary}) प्राप्त हो गया है। कैफे टीम डिलीवरी की पुष्टि जल्द करेगी।`
                       );
                     }}
                   />
@@ -811,7 +811,7 @@ export function DemoPreviewModal({
                       setMobilePanel('whatsapp');
                       appendBotExchange(
                         formatted,
-                        `नमस्कार ${sName}! Nalanda IAS में "${course}" के लिए आपकी UPSC enquiry दर्ज हो गई है। हमारे सीनियर काउंसलर जल्द ही आपसे संपर्क करेंगे।`
+                        `नमस्कार ${sName}! NALANDA IAS KASHIPUR (V.K. Shukla & Abhishek Bhardwaj) में "${course}" के लिए आपकी enquiry दर्ज हो गई है। हमारी टीम जल्द संपर्क करेगी।`
                       );
                     }}
                   />
