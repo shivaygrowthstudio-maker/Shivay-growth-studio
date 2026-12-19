@@ -382,11 +382,11 @@ export function DemoShowcase({ onSelectDemo, theme = 'dark' }: DemoShowcaseProps
               {coverflowCards.map(({ offset, idx, demo }) => {
                 const isCenter = offset === 0;
                 const absOffset = Math.abs(offset);
-                const translateX = offset * (isMobileViewport ? 150 : 215);
-                const translateZ = isCenter ? (isMobileViewport ? 60 : 105) : absOffset === 1 ? -45 : -170;
-                const rotateY = offset * (isMobileViewport ? -22 : -28);
-                const scale = isCenter ? 1 : absOffset === 1 ? (isMobileViewport ? 0.8 : 0.85) : 0.72;
-                const opacity = isCenter ? 1 : absOffset === 1 ? (isMobileViewport ? 0.6 : 0.88) : 0.56;
+                const translateX = offset * (isMobileViewport ? 165 : 215);
+                const translateZ = isCenter ? (isMobileViewport ? 95 : 105) : absOffset === 1 ? -45 : -170;
+                const rotateY = offset * -28;
+                const scale = isCenter ? 1.02 : absOffset === 1 ? 0.85 : 0.72;
+                const opacity = isCenter ? 1 : absOffset === 1 ? (isMobileViewport ? 0.85 : 0.88) : 0.56;
                 const zIndex = 30 - absOffset * 10;
 
                 return (

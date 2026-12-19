@@ -30,21 +30,19 @@ export function Tilt3D({
     y: 50,
   });
 
-  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    if (typeof window !== 'undefined') {
-      if (
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        !window.matchMedia('(hover: hover) and (pointer: fine)').matches
-      ) {
-        return;
-      }
+  function applyTilt(clientX: number, clientY: number) {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
     }
     const el = containerRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
+    const px = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    const py = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
     const rotateY = (px - 0.5) * (maxTilt * 2);
     const rotateX = (0.5 - py) * (maxTilt * 2);
 
@@ -62,7 +60,7 @@ export function Tilt3D({
     }
   }
 
-  function handleMouseLeave() {
+  function resetTilt() {
     setHovered(false);
     setTransform(
       `perspective(${perspective}px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0) scale3d(1, 1, 1)`
@@ -72,11 +70,29 @@ export function Tilt3D({
     }
   }
 
+  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    applyTilt(e.clientX, e.clientY);
+  }
+
+  function handleTouchStart(e: React.TouchEvent<HTMLDivElement>) {
+    const touch = e.touches[0];
+    if (touch) applyTilt(touch.clientX, touch.clientY);
+  }
+
+  function handleTouchMove(e: React.TouchEvent<HTMLDivElement>) {
+    const touch = e.touches[0];
+    if (touch) applyTilt(touch.clientX, touch.clientY);
+  }
+
   return (
     <div
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onMouseLeave={resetTilt}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={resetTilt}
+      onTouchCancel={resetTilt}
       style={{
         transform,
         transition: hovered
@@ -84,7 +100,7 @@ export function Tilt3D({
           : 'transform 320ms cubic-bezier(0.16, 1, 0.3, 1)',
         transformStyle: 'preserve-3d',
       }}
-      className={`relative ${hovered ? 'will-change-transform' : ''} ${className}`}
+      className={`relative will-change-transform ${className}`}
     >
       {children}
 
