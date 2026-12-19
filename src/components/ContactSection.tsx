@@ -11,7 +11,6 @@ import {
   Phone,
   Youtube,
 } from 'lucide-react';
-import { Tilt3D } from './Tilt3D';
 import {
   buildWhatsAppUrl,
   BUSINESS_DEMOS,
@@ -32,7 +31,6 @@ import {
   STUDIO_YOUTUBE,
   STUDIO_YOUTUBE_HANDLE,
   WHATSAPP_BUSINESS,
-  WHATSAPP_NUMBER,
   WHATSAPP_PERSONAL,
 } from '../data/demos';
 
@@ -120,7 +118,8 @@ export function ContactSection({
   const [notes, setNotes] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [locationCopied, setLocationCopied] = useState(false);
+  const [formCopied, setFormCopied] = useState(false);
 
   useEffect(() => {
     if (preselectedDemoName) {
@@ -185,23 +184,24 @@ export function ContactSection({
       .join('\n');
 
     setSubmittedMessage(summary);
-    setCopied(false);
+    setFormCopied(false);
   }
 
   async function handleCopy() {
     if (!submittedMessage) return;
     try {
       await navigator.clipboard.writeText(submittedMessage);
-      setCopied(true);
+      setFormCopied(true);
+      setTimeout(() => setFormCopied(false), 2000);
     } catch {
-      setCopied(false);
+      setFormCopied(false);
     }
   }
 
   return (
     <section
       id="contact"
-      className="border-t border-[#e6d8bd] bg-[#f1e8d7] py-16 sm:py-24 dark:border-white/10 dark:bg-transparent"
+      className="scroll-mt-16 border-t border-[#e6d8bd] bg-[#f1e8d7] py-16 sm:py-24 dark:border-white/10 dark:bg-transparent"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mb-10 max-w-2xl">
@@ -265,16 +265,16 @@ export function ContactSection({
                       onClick={async () => {
                         try {
                           await navigator.clipboard.writeText(STUDIO_LOCATION);
-                          setCopied(true);
-                          setTimeout(() => setCopied(false), 2000);
+                          setLocationCopied(true);
+                          setTimeout(() => setLocationCopied(false), 2000);
                         } catch {
                           // Clipboard unavailable in restricted browser contexts
                         }
                       }}
-                      className="shrink-0 text-[11px] font-semibold text-[#8a6016] hover:underline dark:text-sky-400 inline-flex items-center gap-1 bg-[#faf5ec] dark:bg-white/5 px-2 py-1 rounded border border-[#e6d8bd] dark:border-white/10"
+                      className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg border border-[#e6d8bd] bg-[#faf5ec] px-2.5 py-1 text-[11px] font-semibold text-[#8a6016] hover:underline dark:border-white/10 dark:bg-white/5 dark:text-sky-400"
                     >
                       <Copy className="h-3 w-3" />
-                      <span>{copied ? 'Copied!' : 'Copy'}</span>
+                      <span>{locationCopied ? 'Copied!' : 'Copy'}</span>
                     </button>
                   </div>
                 </div>
@@ -308,7 +308,7 @@ export function ContactSection({
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-bold text-white bg-[#128c4b] hover:bg-[#0f7540] px-2.5 py-1 rounded-lg shadow-sm"
+                        className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg bg-[#128c4b] px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-[#0f7540]"
                       >
                         <span>Chat Business</span>
                         <ArrowUpRight className="h-3 w-3" />
@@ -497,7 +497,7 @@ export function ContactSection({
                     className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg border border-[#d9c7a3] bg-white px-4 py-2.5 text-sm font-medium text-[#35100f] hover:bg-[#efe6d4] dark:border-white/15 dark:bg-transparent dark:text-slate-200 dark:hover:bg-white/5"
                   >
                     <Copy className="h-4 w-4" aria-hidden="true" />
-                    <span>{copied ? 'Copied' : 'Copy Details'}</span>
+                    <span>{formCopied ? 'Copied' : 'Copy Details'}</span>
                   </button>
 
                   <button
@@ -525,7 +525,7 @@ export function ContactSection({
                       value={ownerName}
                       onChange={(e) => setOwnerName(e.target.value)}
                       placeholder="Full Name"
-                      className="mt-1.5 h-11 w-full rounded-lg border border-[#dfd0b2] bg-white px-3.5 text-sm text-[#211715] placeholder:text-[#8d7d6e] focus:border-[#8a6016] focus:outline-none dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-blue-500"
+                      className="mt-1.5 h-11 w-full rounded-lg border border-[#dfd0b2] bg-white px-3.5 text-base text-[#211715] placeholder:text-[#8d7d6e] focus:border-[#8a6016] focus:outline-none sm:text-sm dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-blue-500"
                     />
                     {errors.ownerName && (
                       <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
@@ -547,7 +547,7 @@ export function ContactSection({
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="10-digit number"
-                      className="mt-1.5 h-11 w-full rounded-lg border border-[#dfd0b2] bg-white px-3.5 text-sm text-[#211715] tabular-nums placeholder:text-[#8d7d6e] focus:border-[#8a6016] focus:outline-none dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-blue-500"
+                      className="mt-1.5 h-11 w-full rounded-lg border border-[#dfd0b2] bg-white px-3.5 text-base text-[#211715] tabular-nums placeholder:text-[#8d7d6e] focus:border-[#8a6016] focus:outline-none sm:text-sm dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-blue-500"
                     />
                     {errors.phone && (
                       <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
@@ -571,7 +571,7 @@ export function ContactSection({
                       value={businessName}
                       onChange={(e) => setBusinessName(e.target.value)}
                       placeholder="Business / Brand Name"
-                      className="mt-1.5 h-11 w-full rounded-lg border border-[#dfd0b2] bg-white px-3.5 text-sm text-[#211715] placeholder:text-[#8d7d6e] focus:border-[#8a6016] focus:outline-none dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-blue-500"
+                      className="mt-1.5 h-11 w-full rounded-lg border border-[#dfd0b2] bg-white px-3.5 text-base text-[#211715] placeholder:text-[#8d7d6e] focus:border-[#8a6016] focus:outline-none sm:text-sm dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-blue-500"
                     />
                     {errors.businessName && (
                       <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
@@ -592,7 +592,7 @@ export function ContactSection({
                       name="type"
                       value={businessType}
                       onChange={(e) => setBusinessType(e.target.value)}
-                      className="mt-1.5 h-11 w-full cursor-pointer rounded-lg border border-[#dfd0b2] bg-white px-3.5 text-sm text-[#211715] focus:border-[#8a6016] focus:outline-none dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:focus:border-blue-500"
+                      className="mt-1.5 h-11 w-full cursor-pointer rounded-lg border border-[#dfd0b2] bg-white px-3.5 text-base text-[#211715] focus:border-[#8a6016] focus:outline-none sm:text-sm dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:focus:border-blue-500"
                     >
                       {BUSINESS_TYPES.map((typeOption) => (
                         <option key={typeOption} value={typeOption}>
@@ -615,7 +615,7 @@ export function ContactSection({
                       id="referenceDemo"
                       value={referenceDemo}
                       onChange={(e) => setReferenceDemo(e.target.value)}
-                      className="mt-1.5 h-11 w-full cursor-pointer rounded-lg border border-[#dfd0b2] bg-white px-3.5 text-sm text-[#211715] focus:border-[#8a6016] focus:outline-none dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:focus:border-blue-500"
+                      className="mt-1.5 h-11 w-full cursor-pointer rounded-lg border border-[#dfd0b2] bg-white px-3.5 text-base text-[#211715] focus:border-[#8a6016] focus:outline-none sm:text-sm dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:focus:border-blue-500"
                     >
                       <option value="">None / Custom Layout</option>
                       {BUSINESS_DEMOS.map((d) => (
@@ -637,7 +637,7 @@ export function ContactSection({
                       id="selectedPlan"
                       value={selectedPlanName}
                       onChange={(e) => setSelectedPlanName(e.target.value)}
-                      className="mt-1.5 h-11 w-full cursor-pointer rounded-lg border border-[#dfd0b2] bg-white px-3.5 text-sm text-[#211715] focus:border-[#8a6016] focus:outline-none dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:focus:border-blue-500"
+                      className="mt-1.5 h-11 w-full cursor-pointer rounded-lg border border-[#dfd0b2] bg-white px-3.5 text-base text-[#211715] focus:border-[#8a6016] focus:outline-none sm:text-sm dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:focus:border-blue-500"
                     >
                       <option value="">Decide on Consultation Call</option>
                       <option value="Starter">Starter Plan</option>
@@ -690,7 +690,7 @@ export function ContactSection({
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="अपनी requirement संक्षेप में लिखें (e.g. Meta Ads, digital menu, admission form)..."
-                    className="mt-1.5 w-full rounded-lg border border-[#dfd0b2] bg-white p-3.5 text-sm text-[#211715] placeholder:text-[#8d7d6e] focus:border-[#8a6016] focus:outline-none dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-blue-500"
+                    className="mt-1.5 w-full rounded-lg border border-[#dfd0b2] bg-white p-3.5 text-base text-[#211715] placeholder:text-[#8d7d6e] focus:border-[#8a6016] focus:outline-none sm:text-sm dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-blue-500"
                   />
                 </div>
 

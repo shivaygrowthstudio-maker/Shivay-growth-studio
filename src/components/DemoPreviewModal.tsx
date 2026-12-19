@@ -249,7 +249,7 @@ export function DemoPreviewModal({
       }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-2 backdrop-blur-sm sm:p-5"
     >
-      <div className="flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#e6d8bd] bg-white shadow-2xl dark:border-white/15 dark:bg-[#0d1426]">
+      <div className="flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#e6d8bd] bg-white shadow-2xl dark:border-white/15 dark:bg-[#0d1426]">
         {/* Modal Header */}
         <div className="flex items-center justify-between gap-4 border-b border-[#e6d8bd] bg-[#35100f] px-4 py-3.5 text-white sm:px-6 dark:border-white/10 dark:bg-[#090f1d]">
           <div className="min-w-0">
@@ -1069,13 +1069,13 @@ export function DemoPreviewModal({
             </div>
 
             {/* Quick Reply Action Buttons */}
-            <div className="flex shrink-0 gap-1.5 overflow-x-auto border-t border-slate-200 bg-[#f0f2f5] px-3 py-2">
+            <div className="no-scrollbar flex shrink-0 gap-1.5 overflow-x-auto border-t border-slate-200 bg-[#f0f2f5] px-3 py-2">
               {quickReplies.map((qr) => (
                 <button
                   key={qr.label}
                   type="button"
                   onClick={() => appendBotExchange(qr.userMessage, qr.botReply)}
-                  className="shrink-0 whitespace-nowrap rounded-lg border border-[#128C7E]/30 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#075E54] transition-colors hover:bg-[#DCF8C6]"
+                  className="min-h-8 shrink-0 whitespace-nowrap rounded-lg border border-[#128C7E]/30 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#075E54] transition-colors hover:bg-[#DCF8C6]"
                 >
                   {qr.label}
                 </button>
@@ -1093,12 +1093,12 @@ export function DemoPreviewModal({
                 onChange={(e) => setChatInput(e.target.value)}
                 placeholder="मैसेज लिखें (जैसे: Price, Address, Book)..."
                 aria-label="WhatsApp bot simulator message input"
-                className="flex-1 rounded-full border border-slate-300 bg-white px-3.5 py-2 text-xs text-slate-900 placeholder:text-slate-500 focus:border-[#128C7E] focus:outline-none"
+                className="h-10 min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-500 focus:border-[#128C7E] focus:outline-none sm:text-xs"
               />
               <button
                 type="submit"
                 aria-label="Send message to WhatsApp bot"
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#128C7E] text-white shadow transition-colors hover:bg-[#075E54]"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#128C7E] text-white shadow transition-colors hover:bg-[#075E54]"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -1107,14 +1107,14 @@ export function DemoPreviewModal({
         </div>
 
         {/* Modal Footer Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e6d8bd] bg-[#faf5ec] px-4 py-3.5 sm:px-6 dark:border-white/10 dark:bg-[#090f1d]">
+        <div className="flex flex-col items-stretch gap-2.5 border-t border-[#e6d8bd] bg-[#faf5ec] px-4 py-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3.5 dark:border-white/10 dark:bg-[#090f1d]">
           <button
             type="button"
             onClick={() => {
               onRequestSolution(demo.name);
               onClose();
             }}
-            className="inline-flex min-h-10 flex-1 items-center justify-center whitespace-nowrap rounded-lg bg-[#35100f] px-5 py-2 text-sm font-semibold text-[#f5dfb1] transition-colors hover:bg-[#4d1816] dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#35100f] px-5 py-2 text-center text-sm font-semibold text-[#f5dfb1] transition-colors hover:bg-[#4d1816] sm:flex-1 dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500"
           >
             Request This Solution
           </button>
@@ -1123,14 +1123,14 @@ export function DemoPreviewModal({
             href={buildWhatsAppUrl(realWhatsAppInquiry)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#d9c7a3] bg-white px-5 py-2 text-sm font-semibold text-[#35100f] transition-colors hover:bg-[#f6efe2] dark:border-white/15 dark:bg-white/[0.03] dark:text-slate-200 dark:hover:bg-white/[0.08] dark:hover:text-white"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-[#d9c7a3] bg-white px-5 py-2 text-center text-sm font-semibold text-[#35100f] transition-colors hover:bg-[#f6efe2] sm:flex-1 dark:border-white/15 dark:bg-white/[0.03] dark:text-slate-200 dark:hover:bg-white/[0.08] dark:hover:text-white"
           >
-            <span>
+            <span className="truncate">
               {selectedItems.length > 0
                 ? `Send ${selectedItems.length} Item(s) on WhatsApp`
                 : 'Enquire on Real WhatsApp'}
             </span>
-            <ArrowUpRight className="h-4 w-4 text-[#8a6016] dark:text-sky-400" aria-hidden="true" />
+            <ArrowUpRight className="h-4 w-4 shrink-0 text-[#8a6016] dark:text-sky-400" aria-hidden="true" />
           </a>
         </div>
       </div>

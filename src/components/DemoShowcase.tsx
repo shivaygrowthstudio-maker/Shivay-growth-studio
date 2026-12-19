@@ -67,7 +67,19 @@ export function DemoShowcase({ onSelectDemo, theme = 'dark' }: DemoShowcaseProps
   const [viewMode, setViewMode] = useState<ViewMode>('showcase');
   const [stageIndex, setStageIndex] = useState(0);
   const [autoSpin, setAutoSpin] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
   const touchStartXRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const update = () => setIsMobileViewport(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   const counts = useMemo(() => {
     return {
@@ -156,7 +168,7 @@ export function DemoShowcase({ onSelectDemo, theme = 'dark' }: DemoShowcaseProps
   return (
     <section
       id="demos"
-      className="relative overflow-hidden border-t border-[#e6d8bd] py-16 sm:py-24 dark:border-white/10"
+      className="relative scroll-mt-16 overflow-hidden border-t border-[#e6d8bd] py-16 sm:py-24 dark:border-white/10"
     >
       {/* Ambient Perspective 3D Grid Backdrop */}
       <div
@@ -183,7 +195,7 @@ export function DemoShowcase({ onSelectDemo, theme = 'dark' }: DemoShowcaseProps
           <div
             role="tablist"
             aria-label="Filter demos by industry"
-            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#e6d8bd] bg-white p-1.5 shadow-xs dark:border-white/10 dark:bg-[#0d1426]"
+            className="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto rounded-xl border border-[#e6d8bd] bg-white p-1.5 shadow-xs sm:flex-wrap dark:border-white/10 dark:bg-[#0d1426]"
           >
             {filterButtons.map((btn) => {
               const isActive = filter === btn.id;
@@ -214,12 +226,12 @@ export function DemoShowcase({ onSelectDemo, theme = 'dark' }: DemoShowcaseProps
             <div
               role="group"
               aria-label="3D View Mode"
-              className="flex max-w-full flex-wrap items-center gap-1 rounded-xl border border-[#e6d8bd] bg-white p-1 dark:border-white/10 dark:bg-[#0d1426]"
+              className="no-scrollbar flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-xl border border-[#e6d8bd] bg-white p-1 sm:flex-wrap dark:border-white/10 dark:bg-[#0d1426]"
             >
               <button
                 type="button"
                 onClick={() => setViewMode('showcase')}
-                className={`inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+                className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   viewMode === 'showcase'
                     ? 'bg-[#35100f] text-[#f5dfb1] dark:bg-blue-600 dark:text-white'
                     : 'text-[#5d4d42] hover:text-[#35100f] dark:text-slate-400 dark:hover:text-white'
@@ -231,7 +243,7 @@ export function DemoShowcase({ onSelectDemo, theme = 'dark' }: DemoShowcaseProps
               <button
                 type="button"
                 onClick={() => setViewMode('coverflow')}
-                className={`inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+                className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   viewMode === 'coverflow'
                     ? 'bg-[#35100f] text-[#f5dfb1] dark:bg-blue-600 dark:text-white'
                     : 'text-[#5d4d42] hover:text-[#35100f] dark:text-slate-400 dark:hover:text-white'
@@ -243,7 +255,7 @@ export function DemoShowcase({ onSelectDemo, theme = 'dark' }: DemoShowcaseProps
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
-                className={`inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+                className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   viewMode === 'grid'
                     ? 'bg-[#35100f] text-[#f5dfb1] dark:bg-blue-600 dark:text-white'
                     : 'text-[#5d4d42] hover:text-[#35100f] dark:text-slate-400 dark:hover:text-white'
@@ -268,7 +280,7 @@ export function DemoShowcase({ onSelectDemo, theme = 'dark' }: DemoShowcaseProps
                 }}
                 placeholder="Search Demo 34, home service, 29..."
                 aria-label="Search business demos"
-                className="h-11 w-full rounded-xl border border-[#e6d8bd] bg-white pr-9 pl-10 text-sm text-[#211715] placeholder:text-[#786b5e] focus:border-[#8a6016] focus:outline-none dark:border-white/10 dark:bg-[#0d1426] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-blue-500"
+                className="h-11 w-full rounded-xl border border-[#e6d8bd] bg-white pr-9 pl-10 text-base text-[#211715] placeholder:text-[#786b5e] focus:border-[#8a6016] focus:outline-none sm:text-sm dark:border-white/10 dark:bg-[#0d1426] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-blue-500"
               />
               {query && (
                 <button
@@ -370,11 +382,11 @@ export function DemoShowcase({ onSelectDemo, theme = 'dark' }: DemoShowcaseProps
               {coverflowCards.map(({ offset, idx, demo }) => {
                 const isCenter = offset === 0;
                 const absOffset = Math.abs(offset);
-                const translateX = offset * 215;
-                const translateZ = isCenter ? 105 : absOffset === 1 ? -45 : -170;
-                const rotateY = offset * -28;
-                const scale = isCenter ? 1.02 : absOffset === 1 ? 0.85 : 0.72;
-                const opacity = isCenter ? 1 : absOffset === 1 ? 0.88 : 0.56;
+                const translateX = offset * (isMobileViewport ? 150 : 215);
+                const translateZ = isCenter ? (isMobileViewport ? 60 : 105) : absOffset === 1 ? -45 : -170;
+                const rotateY = offset * (isMobileViewport ? -22 : -28);
+                const scale = isCenter ? 1 : absOffset === 1 ? (isMobileViewport ? 0.8 : 0.85) : 0.72;
+                const opacity = isCenter ? 1 : absOffset === 1 ? (isMobileViewport ? 0.6 : 0.88) : 0.56;
                 const zIndex = 30 - absOffset * 10;
 
                 return (
@@ -388,7 +400,7 @@ export function DemoShowcase({ onSelectDemo, theme = 'dark' }: DemoShowcaseProps
                         'transform 520ms cubic-bezier(0.16, 1, 0.3, 1), opacity 420ms ease',
                       transformStyle: 'preserve-3d',
                     }}
-                    className={`absolute w-[255px] sm:w-[340px] ${
+                    className={`absolute w-[min(270px,78vw)] sm:w-[340px] ${
                       absOffset >= 2 ? 'hidden md:block' : 'block'
                     }`}
                   >
@@ -459,14 +471,14 @@ export function DemoShowcase({ onSelectDemo, theme = 'dark' }: DemoShowcaseProps
                 <button
                   type="button"
                   onClick={() => onSelectDemo(activeStageDemo)}
-                  className="btn-3d-gold inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 px-5 py-2.5 text-xs font-bold text-white shadow-lg sm:text-sm"
+                  className="btn-3d-gold inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 px-5 py-2.5 text-center text-xs font-bold text-white shadow-lg sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:text-sm"
                 >
                   <span>{getCtaLabel(activeStageDemo)}</span>
-                  <ArrowUpRight className="h-4 w-4" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0" />
                 </button>
               </div>
 
-              <div className="mt-4 flex gap-2 overflow-x-auto pb-1">
+              <div className="no-scrollbar mt-4 flex gap-2 overflow-x-auto pb-1">
                 {filteredDemos.map((d, idx) => (
                   <button
                     key={d.id}

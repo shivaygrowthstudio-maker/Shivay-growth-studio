@@ -97,7 +97,7 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-transparent text-[#211715] transition-colors duration-200 dark:text-slate-100">
+    <div className="relative min-h-screen w-full overflow-x-clip bg-transparent text-[#211715] transition-colors duration-200 dark:text-slate-100">
       <Spatial3DCanvas theme={theme} />
       <Navbar language={language} />
 

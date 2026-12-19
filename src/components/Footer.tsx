@@ -9,7 +9,6 @@ import {
   STUDIO_YOUTUBE,
   STUDIO_YOUTUBE_HANDLE,
   WHATSAPP_BUSINESS,
-  WHATSAPP_NUMBER,
   WHATSAPP_PERSONAL,
   GOOGLE_MAPS_SEARCH_URL,
 } from '../data/demos';
@@ -32,7 +31,7 @@ export function Footer({
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#e6d8bd] bg-[#1a0b0a] py-12 text-[#e8d9c5] dark:border-white/10 dark:bg-[#050811] dark:text-slate-300">
+    <footer className="border-t border-[#e6d8bd] bg-[#1a0b0a] pt-12 pb-[max(3rem,env(safe-area-inset-bottom))] text-[#e8d9c5] dark:border-white/10 dark:bg-[#050811] dark:text-slate-300">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>

@@ -31,15 +31,18 @@ export function Tilt3D({
   });
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    if (
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return;
+    if (typeof window !== 'undefined') {
+      if (
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+      ) {
+        return;
+      }
     }
     const el = containerRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
     const rotateY = (px - 0.5) * (maxTilt * 2);
@@ -81,7 +84,7 @@ export function Tilt3D({
           : 'transform 320ms cubic-bezier(0.16, 1, 0.3, 1)',
         transformStyle: 'preserve-3d',
       }}
-      className={`relative will-change-transform ${className}`}
+      className={`relative ${hovered ? 'will-change-transform' : ''} ${className}`}
     >
       {children}
 

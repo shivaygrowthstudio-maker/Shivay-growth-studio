@@ -728,20 +728,20 @@ export function Studio3DWorld({
   return (
     <div
       className={`relative w-full overflow-hidden rounded-3xl border border-[#e6d8bd] bg-[#140707] shadow-2xl transition-all duration-300 dark:border-white/10 ${
-        isFullScreenMode ? 'fixed inset-0 z-50 h-screen w-screen rounded-none' : 'h-[620px] sm:h-[680px]'
+        isFullScreenMode ? 'fixed inset-0 z-50 h-dvh w-full rounded-none' : 'h-[460px] sm:h-[600px] lg:h-[680px]'
       } ${className}`}
     >
       {/* 3D WebGL Canvas isolated mount */}
       <div ref={mountRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
 
       {/* Top Left Header Badge */}
-      <div className="absolute top-4 left-4 z-20 flex flex-col gap-1 pointer-events-auto">
-        <div className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-black/55 px-3.5 py-1.5 backdrop-blur-md">
-          <span className="grid h-2 w-2 rounded-full bg-[#f1d89b]" />
-          <span className="font-display text-xs font-bold tracking-wide text-white">
-            Shivay 3D Growth Studio · Kashipur Hub
+      <div className="pointer-events-auto absolute top-4 left-4 z-20 flex max-w-[calc(100%-6.5rem)] flex-col gap-1 sm:max-w-none">
+        <div className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-black/55 px-3 py-1.5 backdrop-blur-md sm:px-3.5">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-[#f1d89b]" />
+          <span className="truncate font-display text-xs font-bold tracking-wide text-white">
+            Shivay 3D Studio · Kashipur
           </span>
-          <span className="text-[10px] text-amber-300 font-semibold px-1.5 py-0.5 rounded bg-amber-500/20">
+          <span className="hidden shrink-0 rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300 sm:inline">
             WebGL 3D WebApp
           </span>
         </div>
@@ -864,7 +864,7 @@ export function Studio3DWorld({
         <div className="rounded-2xl border border-white/20 bg-black/80 p-3 sm:p-4 text-white shadow-2xl backdrop-blur-xl">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             {/* Camera View Angle Presets */}
-            <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0">
+            <div className="no-scrollbar flex items-center gap-1 overflow-x-auto pb-0.5 sm:pb-0">
               <span className="text-[11px] font-bold text-white/60 mr-1 hidden sm:inline">View:</span>
               <button
                 type="button"

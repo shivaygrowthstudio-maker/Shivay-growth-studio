@@ -45,9 +45,9 @@ export function PitchGuideModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 backdrop-blur-sm sm:p-4"
     >
-      <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#e6d8bd] bg-white shadow-2xl dark:border-white/15 dark:bg-[#0d1426]">
+      <div className="flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#e6d8bd] bg-white shadow-2xl dark:border-white/15 dark:bg-[#0d1426]">
         {/* Header */}
         <div className="flex items-center justify-between gap-4 border-b border-[#e6d8bd] bg-[#35100f] px-5 py-4 text-white sm:px-6 dark:border-white/10 dark:bg-[#090f1d]">
           <div className="flex items-center gap-2.5">

@@ -29,7 +29,7 @@ export function ServicesAndProcess({ language }: ServicesAndProcessProps) {
       {/* 9 Digital Marketing & Web Services */}
       <section
         id="solutions"
-        className="border-t border-[#e6d8bd] py-16 sm:py-24 dark:border-white/10"
+        className="scroll-mt-16 border-t border-[#e6d8bd] py-16 sm:py-24 dark:border-white/10"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
@@ -143,7 +143,7 @@ export function ServicesAndProcess({ language }: ServicesAndProcessProps) {
       {/* 4-Step Process Section */}
       <section
         id="process"
-        className="border-t border-[#e6d8bd] bg-[#fffdf8] py-16 sm:py-24 dark:border-white/10 dark:bg-transparent"
+        className="scroll-mt-16 border-t border-[#e6d8bd] bg-[#fffdf8] py-16 sm:py-24 dark:border-white/10 dark:bg-transparent"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">

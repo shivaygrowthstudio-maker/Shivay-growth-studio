@@ -231,11 +231,11 @@ function buildVoiceAgentReply(textToSend: string): string {
   return `बहुत बढ़िया सवाल! Shivay Growth Studio आपके बिज़नेस के लिए 0% कमीशन वेबसाइट, Meta व Google Ads, Local SEO और 24×7 WhatsApp Automation सेटअप करती है। आप पैकेज, किसी भी डेमो (Diksha, Nalanda IAS, FoodCosta, Aanchal, Property) या हमारे काशीपुर ऑफिस के बारे में बोलकर या लिखकर पूछ सकते हैं!`;
 }
 
-const STUDIO_TABS: { id: HeroTab; label: string; icon: typeof Globe }[] = [
-  { id: 'ai-agent', label: 'Voice AI Agent', icon: Bot },
-  { id: 'growth', label: 'Growth', icon: TrendingUp },
-  { id: 'website', label: 'Website', icon: Globe },
-  { id: 'whatsapp', label: 'WhatsApp', icon: MessageSquare },
+const STUDIO_TABS: { id: HeroTab; label: string; shortLabel: string; icon: typeof Globe }[] = [
+  { id: 'ai-agent', label: 'Voice AI Agent', shortLabel: 'AI Agent', icon: Bot },
+  { id: 'growth', label: 'Growth', shortLabel: 'Growth', icon: TrendingUp },
+  { id: 'website', label: 'Website', shortLabel: 'Site', icon: Globe },
+  { id: 'whatsapp', label: 'WhatsApp', shortLabel: 'Bot', icon: MessageSquare },
 ];
 
 export function HeroSection({
@@ -511,7 +511,7 @@ export function HeroSection({
   return (
     <section
       id="home"
-      className="relative overflow-hidden border-b border-[#e6d8bd] pt-12 pb-16 sm:pt-18 sm:pb-24 dark:border-white/10"
+      className="relative scroll-mt-16 overflow-hidden border-b border-[#e6d8bd] pt-10 pb-16 sm:pt-18 sm:pb-24 dark:border-white/10"
     >
       <div
         aria-hidden="true"
@@ -715,8 +715,8 @@ export function HeroSection({
             <Tilt3D maxTilt={7} scale={1.03} liftZ={20} className="h-full">
               <div className="demo-card-3d-rim preserve-3d flex h-full flex-col justify-between rounded-2xl border border-[#d9c39b] bg-white p-5 sm:p-6 dark:border-white/15 dark:bg-[#0d1426]">
                 <div className="preserve-3d">
-                  <div className="flex items-center justify-between gap-2 border-b border-[#e6d8bd] pb-3 dark:border-white/10">
-                    <div>
+                  <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#e6d8bd] pb-3 sm:items-center dark:border-white/10">
+                    <div className="min-w-0">
                       <p className="text-xs font-medium text-[#6b5d50] dark:text-slate-400">
                         Interactive System Preview
                       </p>
@@ -724,9 +724,9 @@ export function HeroSection({
                         Live AI Agent &amp; Digital Stack
                       </p>
                     </div>
-                    <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                      <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                      Kashipur Studio
+                    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                      <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 animate-pulse" />
+                      <span>Kashipur Studio</span>
                     </span>
                   </div>
 
@@ -734,7 +734,7 @@ export function HeroSection({
                   <div
                     role="tablist"
                     aria-label="System preview modes"
-                    className="mt-3.5 grid grid-cols-4 gap-1 rounded-lg bg-[#f6efe2] p-1 dark:bg-[#070b14]"
+                    className="no-scrollbar mt-3.5 grid grid-cols-4 gap-1 rounded-lg bg-[#f6efe2] p-1 dark:bg-[#070b14]"
                   >
                     {STUDIO_TABS.map((tab) => {
                       const Icon = tab.icon;
@@ -746,14 +746,15 @@ export function HeroSection({
                           aria-selected={active}
                           type="button"
                           onClick={() => setActiveTab(tab.id)}
-                          className={`flex items-center justify-center gap-1 whitespace-nowrap rounded-md px-2 py-2 text-xs font-medium transition-colors duration-150 ${
+                          className={`flex min-h-10 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-md px-1.5 py-1.5 text-[11px] font-medium transition-colors duration-150 sm:flex-row sm:gap-1 sm:px-2 sm:py-2 sm:text-xs ${
                             active
                               ? 'bg-[#35100f] text-[#f5dfb1] dark:bg-blue-600 dark:text-white font-bold shadow-xs'
                               : 'text-[#5b4d42] hover:text-[#35100f] dark:text-slate-400 dark:hover:text-slate-200'
                           }`}
                         >
                           <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                          <span className="truncate">{tab.label}</span>
+                          <span className="sm:hidden">{tab.shortLabel}</span>
+                          <span className="hidden truncate sm:inline">{tab.label}</span>
                         </button>
                       );
                     })}
@@ -901,7 +902,7 @@ export function HeroSection({
                           </p>
                         )}
 
-                        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 pt-1">
+                        <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1 pt-1">
                           {[
                             { label: '🎙️ पूरा परिचय सुनें', query: 'Shivay Growth Studio का पूरा परिचय बताएं' },
                             { label: '💰 पैकेज व रेट', query: 'पैकेज और रेट की पूरी जानकारी दें' },
@@ -914,7 +915,7 @@ export function HeroSection({
                               key={chip.label}
                               type="button"
                               onClick={() => handleSendHeroAgent(chip.query, true)}
-                              className="shrink-0 whitespace-nowrap rounded-full border border-[#d9c39b] bg-white px-2.5 py-1 text-[10px] font-semibold text-[#35100f] transition-colors hover:border-amber-500 hover:bg-amber-50 dark:border-white/10 dark:bg-[#111b33] dark:text-slate-200"
+                              className="min-h-8 shrink-0 whitespace-nowrap rounded-full border border-[#d9c39b] bg-white px-3 py-1 text-[11px] font-semibold text-[#35100f] transition-colors hover:border-amber-500 hover:bg-amber-50 dark:border-white/10 dark:bg-[#111b33] dark:text-slate-200"
                             >
                               {chip.label}
                             </button>
@@ -926,7 +927,7 @@ export function HeroSection({
                             e.preventDefault();
                             handleSendHeroAgent();
                           }}
-                          className="flex items-center gap-1.5 border-t border-[#e6d8bd] pt-2 dark:border-white/10"
+                          className="flex items-center gap-1.5 border-t border-[#e6d8bd] pt-2.5 dark:border-white/10"
                         >
                           <button
                             type="button"
@@ -939,7 +940,7 @@ export function HeroSection({
                                   : 'माइक दबाकर बोलकर पूछें'
                                 : 'बोलकर पूछें'
                             }
-                            className={`inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-lg px-2.5 text-xs font-bold shadow-xs transition-colors ${
+                            className={`inline-flex h-10 shrink-0 items-center justify-center gap-1 rounded-lg px-3 text-xs font-bold shadow-xs transition-colors ${
                               isListening
                                 ? 'bg-red-600 text-white animate-pulse'
                                 : 'border border-[#d9c39b] bg-amber-50 text-[#35100f] hover:bg-amber-100 dark:border-blue-500/40 dark:bg-blue-950/60 dark:text-sky-300 dark:hover:bg-blue-900/60'
@@ -947,12 +948,12 @@ export function HeroSection({
                           >
                             {isListening ? (
                               <>
-                                <MicOff className="h-3.5 w-3.5" />
+                                <MicOff className="h-4 w-4" />
                                 <span>सुन रहा...</span>
                               </>
                             ) : (
                               <>
-                                <Mic className="h-3.5 w-3.5" />
+                                <Mic className="h-4 w-4" />
                                 <span className="hidden sm:inline">बोलें</span>
                               </>
                             )}
@@ -964,24 +965,24 @@ export function HeroSection({
                             onChange={(e) => setAgentInput(e.target.value)}
                             placeholder={isListening ? 'बोलिए, मैं सुन रहा हूँ...' : 'बोलकर या लिखकर कुछ भी पूछें...'}
                             aria-label="Ask Shivay Voice AI Agent"
-                            className="h-9 min-w-0 flex-1 rounded-lg border border-[#e6d8bd] bg-white px-2.5 text-xs text-[#211715] placeholder:text-[#8d7d6e] focus:border-[#8a6016] focus:outline-none dark:border-white/10 dark:bg-[#070b14] dark:text-white dark:focus:border-blue-500"
+                            className="h-10 min-w-0 flex-1 rounded-lg border border-[#e6d8bd] bg-white px-2.5 text-sm text-[#211715] placeholder:text-[#8d7d6e] focus:border-[#8a6016] focus:outline-none sm:text-xs dark:border-white/10 dark:bg-[#070b14] dark:text-white dark:focus:border-blue-500"
                           />
                           <button
                             type="submit"
                             disabled={isAgentThinking}
                             aria-label="Send to AI Agent"
-                            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#35100f] text-[#f5dfb1] shadow-xs hover:bg-[#4d1816] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500"
+                            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#35100f] text-[#f5dfb1] shadow-xs hover:bg-[#4d1816] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500"
                           >
-                            <Send className="h-3.5 w-3.5" />
+                            <Send className="h-4 w-4" />
                           </button>
                           <a
                             href={whatsappDirect}
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Chat on WhatsApp"
-                            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#128c4b] text-white hover:bg-[#0f7540]"
+                            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#128c4b] text-white hover:bg-[#0f7540]"
                           >
-                            <MessageSquare className="h-3.5 w-3.5" />
+                            <MessageSquare className="h-4 w-4" />
                           </a>
                         </form>
                       </div>

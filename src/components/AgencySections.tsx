@@ -61,7 +61,7 @@ export function AgencySections({ language, onSelectPlan, onOpenDemoById }: Agenc
       {/* About Section */}
       <section
         id="about"
-        className="border-t border-[#e6d8bd] py-16 sm:py-24 dark:border-white/10"
+        className="scroll-mt-16 border-t border-[#e6d8bd] py-16 sm:py-24 dark:border-white/10"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
@@ -185,7 +185,7 @@ export function AgencySections({ language, onSelectPlan, onOpenDemoById }: Agenc
       {/* Pricing Section */}
       <section
         id="pricing"
-        className="border-t border-[#e6d8bd] bg-[#f1e8d7] py-16 sm:py-24 dark:border-white/10 dark:bg-transparent"
+        className="scroll-mt-16 border-t border-[#e6d8bd] bg-[#f1e8d7] py-16 sm:py-24 dark:border-white/10 dark:bg-transparent"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
@@ -284,7 +284,7 @@ export function AgencySections({ language, onSelectPlan, onOpenDemoById }: Agenc
       {/* Portfolio / Our Work Showcase */}
       <section
         id="work"
-        className="border-t border-[#e6d8bd] py-16 sm:py-24 dark:border-white/10"
+        className="scroll-mt-16 border-t border-[#e6d8bd] py-16 sm:py-24 dark:border-white/10"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
@@ -949,7 +949,7 @@ export function AgencySections({ language, onSelectPlan, onOpenDemoById }: Agenc
 
           {/* Ready to Grow Banner */}
           <Tilt3D maxTilt={3} scale={1.01}>
-            <div className="card-3d-slab mt-14 rounded-3xl border border-[#c9a45c] bg-[#35100f] p-8 text-center text-white shadow-2xl sm:p-10 dark:border-blue-500/30 dark:bg-[#0d162c]">
+            <div className="card-3d-slab mt-14 rounded-3xl border border-[#c9a45c] bg-[#35100f] p-6 text-center text-white shadow-2xl sm:p-10 dark:border-blue-500/30 dark:bg-[#0d162c]">
               <p className="text-xs font-semibold tracking-wider text-[#f1d89b] dark:text-sky-400">
                 Ready to Grow?
               </p>
