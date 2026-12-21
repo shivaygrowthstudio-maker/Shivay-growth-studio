@@ -8,6 +8,7 @@ import {
   Globe,
   Instagram,
   Languages,
+  Loader2,
   MessageSquare,
   Mic,
   MicOff,
@@ -103,6 +104,18 @@ function cleanTextForSpeech(raw: string): string {
     .replace(/\s+/g, ' ')
     .trim();
 }
+
+function base64ToBlobUrl(base64: string, mimeType: string): string {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  const blob = new Blob([bytes], { type: mimeType || 'audio/wav' });
+  return URL.createObjectURL(blob);
+}
+
+type GeminiVoice = 'Kore' | 'Puck';
 
 function buildVoiceAgentReply(textToSend: string): string {
   const lower = textToSend.toLowerCase();
@@ -217,7 +230,7 @@ function buildVoiceAgentReply(textToSend: string): string {
     return `आप WhatsApp Business ${STUDIO_PHONE_DISPLAY}, कॉल नंबर ${STUDIO_PHONE_ALT} या ईमेल ${STUDIO_EMAIL} पर सीधे संपर्क कर सकते हैं।`;
   }
 
-  // Dynamic match across all 35 demos
+  // Dynamic match across all demos
   const matchedDemo = BUSINESS_DEMOS.find((demo) => {
     const words = lower.split(/\s+/).filter((w) => w.length >= 3);
     const haystack = `${demo.name} ${demo.business} ${demo.categoryLabel} ${demo.tagline}`.toLowerCase();
@@ -250,8 +263,10 @@ export function HeroSection({
   const [heroImgError, setHeroImgError] = useState(false);
   const [agentInput, setAgentInput] = useState('');
   const [voiceEnabled, setVoiceEnabled] = useState(true);
+  const [selectedVoice, setSelectedVoice] = useState<GeminiVoice>('Kore');
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [speakingMsgId, setSpeakingMsgId] = useState<string | null>(null);
+  const [loadingAudioMsgId, setLoadingAudioMsgId] = useState<string | null>(null);
   const [isListening, setIsListening] = useState(false);
   const [isAgentThinking, setIsAgentThinking] = useState(false);
   const [voiceStatusNote, setVoiceStatusNote] = useState<string | null>(null);
@@ -259,87 +274,151 @@ export function HeroSection({
     {
       id: 'h-1',
       sender: 'bot',
-      text: 'नमस्ते! 🙏 मैं Shivay Growth Studio का बोलने वाला Live AI Agent हूँ। माइक दबाकर बोलें या टाइप करें — Website, पैकेज, WhatsApp Bot या किसी भी डेमो (Diksha, Nalanda IAS, FoodCosta, Aanchal, Property) की पूरी जानकारी तुरंत सुनें!',
+      text: 'नमस्ते! 🙏 मैं Shivay Growth Studio का बोलने वाला Live AI Agent हूँ। माइक दबाकर बोलें या टाइप करें — Website, पैकेज, WhatsApp Bot या किसी भी डेमो (Diksha, Nalanda IAS, FoodCosta, Aanchal, Property) की पूरी जानकारी तुरंत Gemini की असली आवाज़ में सुनें!',
     },
   ]);
 
   const recognitionRef = useRef<BrowserSpeechRecognition | null>(null);
   const chatScrollRef = useRef<HTMLDivElement | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const ttsCacheRef = useRef<Map<string, string>>(new Map());
+  const ttsReqIdRef = useRef(0);
+  const silenceTimerRef = useRef<number | null>(null);
+  const maxListenTimerRef = useRef<number | null>(null);
+  const latestTranscriptRef = useRef('');
 
-  const speechSynthesisSupported =
-    typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
   const speechRecognitionSupported = getSpeechRecognitionCtor() !== null;
 
-  function stopSpeaking() {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch {
-        // Ignore browser cancel quirk
-      }
+  function clearListenTimers() {
+    if (silenceTimerRef.current !== null) {
+      window.clearTimeout(silenceTimerRef.current);
+      silenceTimerRef.current = null;
     }
+    if (maxListenTimerRef.current !== null) {
+      window.clearTimeout(maxListenTimerRef.current);
+      maxListenTimerRef.current = null;
+    }
+  }
+
+  function stopSpeaking() {
+    ttsReqIdRef.current += 1;
+    if (audioRef.current) {
+      try {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+      } catch {
+        // Ignore media reset quirk
+      }
+      audioRef.current = null;
+    }
+    setLoadingAudioMsgId(null);
     setIsSpeaking(false);
     setSpeakingMsgId(null);
   }
 
-  function speakText(rawText: string, msgId?: string) {
-    if (!speechSynthesisSupported) {
-      setVoiceStatusNote('इस ब्राउज़र में वॉइस आउटपुट उपलब्ध नहीं है, आप टेक्स्ट में जवाब पढ़ सकते हैं।');
-      return;
-    }
-
+  async function speakText(rawText: string, msgId?: string, voiceOverride?: GeminiVoice) {
     const spokenText = cleanTextForSpeech(rawText);
     if (!spokenText) return;
 
-    try {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(spokenText);
-      const hasHindiScript = /[\u0900-\u097F]/.test(spokenText);
-      const voices = window.speechSynthesis.getVoices();
-      const preferredVoice =
-        voices.find((v) => v.lang.toLowerCase().startsWith(hasHindiScript ? 'hi' : 'en-in')) ||
-        voices.find((v) => v.lang.toLowerCase().startsWith('hi')) ||
-        voices.find((v) => v.lang.toLowerCase().includes('in'));
+    stopSpeaking();
+    setVoiceStatusNote(null);
 
-      if (preferredVoice) {
-        utterance.voice = preferredVoice;
-        utterance.lang = preferredVoice.lang;
-      } else {
-        utterance.lang = hasHindiScript ? 'hi-IN' : 'en-IN';
-      }
+    const reqId = ttsReqIdRef.current;
+    const voice = voiceOverride ?? selectedVoice;
+    const cacheKey = `${voice}:${spokenText}`;
 
-      utterance.rate = 0.98;
-      utterance.pitch = 1.0;
+    const playUrl = async (url: string) => {
+      if (ttsReqIdRef.current !== reqId) return;
 
-      utterance.onstart = () => {
+      const audio = new Audio(url);
+      audioRef.current = audio;
+
+      audio.onended = () => {
+        if (ttsReqIdRef.current !== reqId) return;
+        audioRef.current = null;
+        setIsSpeaking(false);
+        setSpeakingMsgId(null);
+      };
+      audio.onerror = () => {
+        if (ttsReqIdRef.current !== reqId) return;
+        audioRef.current = null;
+        setIsSpeaking(false);
+        setSpeakingMsgId(null);
+        setVoiceStatusNote('Gemini ऑडियो प्ले करने में दिक्कत आई — दोबारा "सुनें" दबाएँ।');
+      };
+
+      try {
+        await audio.play();
+        if (ttsReqIdRef.current !== reqId) {
+          audio.pause();
+          return;
+        }
+        setLoadingAudioMsgId(null);
         setIsSpeaking(true);
         setSpeakingMsgId(msgId ?? null);
-      };
-      utterance.onend = () => {
+      } catch {
+        if (ttsReqIdRef.current !== reqId) return;
+        audioRef.current = null;
+        setLoadingAudioMsgId(null);
         setIsSpeaking(false);
         setSpeakingMsgId(null);
-      };
-      utterance.onerror = () => {
-        setIsSpeaking(false);
-        setSpeakingMsgId(null);
-      };
+        setVoiceStatusNote('आवाज़ सुनने के लिए मैसेज के नीचे "सुनें" बटन टैप करें।');
+      }
+    };
 
-      window.speechSynthesis.speak(utterance);
+    const cachedUrl = ttsCacheRef.current.get(cacheKey);
+    if (cachedUrl) {
+      await playUrl(cachedUrl);
+      return;
+    }
+
+    setLoadingAudioMsgId(msgId ?? null);
+    try {
+      const response = await fetch('/api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: spokenText, voice }),
+      });
+
+      if (ttsReqIdRef.current !== reqId) return;
+
+      if (!response.ok) {
+        let errMessage = 'Gemini आवाज़ अभी उपलब्ध नहीं है — कृपया थोड़ी देर बाद दोबारा कोशिश करें।';
+        try {
+          const errData = (await response.json()) as { error?: string };
+          if (errData?.error && response.status === 429) {
+            errMessage = 'बहुत ज़्यादा रिक्वेस्ट आई हैं — कुछ सेकंड रुककर दोबारा सुनें।';
+          }
+        } catch {
+          // Keep default Hinglish message
+        }
+        setLoadingAudioMsgId(null);
+        setVoiceStatusNote(errMessage);
+        return;
+      }
+
+      const data = (await response.json()) as { audioBase64?: string; mimeType?: string };
+      if (!data.audioBase64) {
+        setLoadingAudioMsgId(null);
+        setVoiceStatusNote('Gemini ऑडियो प्राप्त नहीं हुआ — कृपया दोबारा कोशिश करें।');
+        return;
+      }
+
+      const blobUrl = base64ToBlobUrl(data.audioBase64, data.mimeType || 'audio/wav');
+      ttsCacheRef.current.set(cacheKey, blobUrl);
+      await playUrl(blobUrl);
     } catch {
-      setIsSpeaking(false);
-      setSpeakingMsgId(null);
+      if (ttsReqIdRef.current !== reqId) return;
+      setLoadingAudioMsgId(null);
+      setVoiceStatusNote('Gemini वॉइस सर्वर से संपर्क नहीं हो पाया — इंटरनेट जाँचकर दोबारा प्रयास करें।');
     }
   }
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.getVoices();
-      } catch {
-        // Ignore
-      }
-    }
+    const cache = ttsCacheRef.current;
     return () => {
+      ttsReqIdRef.current += 1;
+      clearListenTimers();
       if (recognitionRef.current) {
         try {
           recognitionRef.current.abort();
@@ -347,13 +426,18 @@ export function HeroSection({
           // Ignore
         }
       }
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      if (audioRef.current) {
         try {
-          window.speechSynthesis.cancel();
+          audioRef.current.pause();
         } catch {
           // Ignore
         }
+        audioRef.current = null;
       }
+      for (const url of cache.values()) {
+        URL.revokeObjectURL(url);
+      }
+      cache.clear();
     };
   }, []);
 
@@ -366,6 +450,7 @@ export function HeroSection({
   useEffect(() => {
     if (activeTab !== 'ai-agent') {
       stopSpeaking();
+      clearListenTimers();
       if (recognitionRef.current && isListening) {
         try {
           recognitionRef.current.stop();
@@ -385,7 +470,7 @@ export function HeroSection({
     const now = Date.now();
     const userMsg = { id: `u-${now}`, sender: 'user' as const, text: textToSend };
     const recentHistory = agentMessages
-      .slice(-6)
+      .slice(-12)
       .map((m) => ({ sender: m.sender, text: m.text }));
 
     setAgentMessages((prev) => [...prev, userMsg]);
@@ -428,14 +513,24 @@ export function HeroSection({
     }
   }
 
+  function finalizeVoiceCapture() {
+    clearListenTimers();
+    const captured = latestTranscriptRef.current.trim();
+    latestTranscriptRef.current = '';
+    try {
+      recognitionRef.current?.stop();
+    } catch {
+      // Ignore
+    }
+    setIsListening(false);
+    if (captured) {
+      void handleSendHeroAgent(captured, true);
+    }
+  }
+
   function toggleVoiceInput() {
     if (isListening) {
-      try {
-        recognitionRef.current?.stop();
-      } catch {
-        // Ignore
-      }
-      setIsListening(false);
+      finalizeVoiceCapture();
       return;
     }
 
@@ -446,59 +541,73 @@ export function HeroSection({
     }
 
     stopSpeaking();
+    clearListenTimers();
+    latestTranscriptRef.current = '';
     setVoiceStatusNote(null);
 
     try {
       const recognition = new SpeechRecognitionClass();
       recognition.lang = language === 'hi' ? 'hi-IN' : 'en-IN';
       recognition.interimResults = true;
-      recognition.continuous = false;
+      recognition.continuous = true;
       recognition.maxAlternatives = 1;
 
       recognition.onstart = () => {
         setIsListening(true);
+        // Allow up to 60 seconds of uninterrupted speaking time
+        maxListenTimerRef.current = window.setTimeout(() => {
+          finalizeVoiceCapture();
+        }, 60_000);
       };
 
       recognition.onresult = (event) => {
         let transcript = '';
-        let hasFinal = false;
         for (let i = 0; i < event.results.length; i++) {
           const res = event.results[i];
           if (res?.[0]?.transcript) {
-            transcript += res[0].transcript;
-          }
-          if (res?.isFinal) {
-            hasFinal = true;
+            transcript += `${res[0].transcript} `;
           }
         }
-        const cleaned = transcript.trim();
+        const cleaned = transcript.replace(/\s+/g, ' ').trim();
         if (cleaned) {
+          latestTranscriptRef.current = cleaned;
           setAgentInput(cleaned);
-        }
-        if (hasFinal && cleaned) {
-          setIsListening(false);
-          handleSendHeroAgent(cleaned, true);
+          // Reset silence auto-send timer so brief pauses never cut off speech
+          if (silenceTimerRef.current !== null) {
+            window.clearTimeout(silenceTimerRef.current);
+          }
+          silenceTimerRef.current = window.setTimeout(() => {
+            finalizeVoiceCapture();
+          }, 2800);
         }
       };
 
       recognition.onerror = (event) => {
+        clearListenTimers();
         setIsListening(false);
         if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
           setVoiceStatusNote('कृपया माइक की अनुमति (Microphone Permission) दें ताकि बोलकर सवाल पूछ सकें।');
         } else if (event.error === 'no-speech') {
           setVoiceStatusNote('कोई आवाज़ सुनाई नहीं दी — माइक दबाकर फिर से बोलें।');
-        } else {
+        } else if (event.error !== 'aborted') {
           setVoiceStatusNote('वॉइस पहचान पूरी नहीं हो सकी — कृपया दोबारा बोलें या टाइप करें।');
         }
       };
 
       recognition.onend = () => {
+        const pending = latestTranscriptRef.current.trim();
+        clearListenTimers();
         setIsListening(false);
+        if (pending) {
+          latestTranscriptRef.current = '';
+          void handleSendHeroAgent(pending, true);
+        }
       };
 
       recognitionRef.current = recognition;
       recognition.start();
     } catch {
+      clearListenTimers();
       setIsListening(false);
       setVoiceStatusNote('इस ब्राउज़र में माइक स्टार्ट नहीं हो पाया। नीचे दिए चिप या टाइपिंग से पूछें और सुनें!');
     }
@@ -710,11 +819,10 @@ export function HeroSection({
             </div>
           </div>
 
-          {/* Right Column: 3D Interactive Studio System Preview */}
-          <div className="stage-perspective-3d flex flex-col lg:col-span-5">
-            <Tilt3D maxTilt={7} scale={1.03} liftZ={20} className="h-full">
-              <div className="demo-card-3d-rim preserve-3d flex h-full flex-col justify-between rounded-2xl border border-[#d9c39b] bg-white p-5 sm:p-6 dark:border-white/15 dark:bg-[#0d1426]">
-                <div className="preserve-3d">
+          {/* Right Column: Flat Interactive Studio System Preview (no 3D) */}
+          <div className="flex flex-col lg:col-span-5">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-[#d9c39b] bg-white p-5 shadow-lg sm:p-6 dark:border-white/15 dark:bg-[#0d1426]">
+              <div>
                   <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#e6d8bd] pb-3 sm:items-center dark:border-white/10">
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-[#6b5d50] dark:text-slate-400">
@@ -769,16 +877,31 @@ export function HeroSection({
                               className={`h-2 w-2 rounded-full ${
                                 isListening
                                   ? 'bg-red-500 animate-ping'
-                                  : isSpeaking
+                                  : isSpeaking || loadingAudioMsgId !== null
                                     ? 'bg-amber-500 animate-pulse'
                                     : 'bg-emerald-500 animate-pulse'
                               }`}
                             />
-                            <span>Shivay Voice AI Agent</span>
+                            <span>Shivay AI · Gemini Voice</span>
                           </span>
 
-                          <div className="flex items-center gap-1.5">
-                            {isSpeaking && (
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const nextVoice: GeminiVoice = selectedVoice === 'Kore' ? 'Puck' : 'Kore';
+                                setSelectedVoice(nextVoice);
+                                if (isSpeaking && speakingMsgId) {
+                                  const msg = agentMessages.find((m) => m.id === speakingMsgId);
+                                  if (msg) void speakText(msg.text, msg.id, nextVoice);
+                                }
+                              }}
+                              title="Switch Gemini Voice (Kore / Puck)"
+                              className="inline-flex items-center gap-1 rounded-full border border-[#d9c39b] bg-white px-2 py-0.5 text-[10px] font-bold text-[#35100f] hover:border-amber-500 dark:border-white/15 dark:bg-[#111b33] dark:text-sky-300"
+                            >
+                              <span>{selectedVoice === 'Kore' ? 'Kore' : 'Puck'}</span>
+                            </button>
+                            {(isSpeaking || loadingAudioMsgId !== null) && (
                               <button
                                 type="button"
                                 onClick={stopSpeaking}
@@ -797,11 +920,11 @@ export function HeroSection({
                                 } else {
                                   setVoiceEnabled(true);
                                   const lastBot = [...agentMessages].reverse().find((m) => m.sender === 'bot');
-                                  if (lastBot) speakText(lastBot.text, lastBot.id);
+                                  if (lastBot) void speakText(lastBot.text, lastBot.id);
                                 }
                               }}
                               aria-pressed={voiceEnabled}
-                              title={voiceEnabled ? 'Voice Auto-Speak On (Click to Mute)' : 'Muted (Click to Enable Voice)'}
+                              title={voiceEnabled ? 'Gemini Voice Auto-Speak On (Click to Mute)' : 'Muted (Click to Enable Gemini Voice)'}
                               className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold transition-colors ${
                                 voiceEnabled
                                   ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300'
@@ -825,10 +948,11 @@ export function HeroSection({
 
                         <div
                           ref={chatScrollRef}
-                          className="max-h-[195px] space-y-2 overflow-y-auto pr-1"
+                          className="max-h-[240px] space-y-2 overflow-y-auto pr-1 sm:max-h-[260px]"
                         >
                           {agentMessages.map((msg) => {
                             const isThisSpeaking = isSpeaking && speakingMsgId === msg.id;
+                            const isThisLoading = loadingAudioMsgId === msg.id;
                             return (
                               <div
                                 key={msg.id}
@@ -852,11 +976,18 @@ export function HeroSection({
                                       <button
                                         type="button"
                                         onClick={() =>
-                                          isThisSpeaking ? stopSpeaking() : speakText(msg.text, msg.id)
+                                          isThisSpeaking || isThisLoading
+                                            ? stopSpeaking()
+                                            : void speakText(msg.text, msg.id)
                                         }
                                         className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#8a6016] hover:underline dark:text-sky-300"
                                       >
-                                        {isThisSpeaking ? (
+                                        {isThisLoading ? (
+                                          <>
+                                            <Loader2 className="h-3 w-3 animate-spin" />
+                                            <span>आवाज़ बन रही...</span>
+                                          </>
+                                        ) : isThisSpeaking ? (
                                           <>
                                             <Square className="h-2.5 w-2.5 fill-current" />
                                             <span>रोकें</span>
@@ -1060,7 +1191,7 @@ export function HeroSection({
                   {activeTab === 'growth' && (
                     <div className="space-y-3">
                       {/* Indian Studio Photographic Banner */}
-                      <div className="card-depth-z-md relative aspect-video w-full overflow-hidden rounded-xl border border-[#e6d8bd] shadow-md dark:border-white/10">
+                      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-[#e6d8bd] shadow-md dark:border-white/10">
                         {!heroImgError ? (
                           <img
                             src={STUDIO_IMAGES.heroAgency}
@@ -1082,7 +1213,7 @@ export function HeroSection({
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10"
                         />
-                        <div className="card-depth-z-sm absolute inset-x-0 bottom-0 p-3 text-white">
+                        <div className="absolute inset-x-0 bottom-0 p-3 text-white">
                           <p className="text-[11px] font-semibold tracking-wide text-[#f5dfb1] dark:text-sky-300">
                             Indian Local Brand Architecture
                           </p>
@@ -1140,9 +1271,8 @@ export function HeroSection({
                   <Check className="h-3.5 w-3.5 text-[#8a6016] dark:text-sky-400" aria-hidden="true" />
                   <span>WhatsApp Sync</span>
                 </li>
-                </ul>
-              </div>
-            </Tilt3D>
+              </ul>
+            </div>
           </div>
         </div>
 
