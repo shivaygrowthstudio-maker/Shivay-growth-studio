@@ -68,7 +68,7 @@ function getDemoIcon(demo: BusinessDemo) {
   if (demo.microSite === 'newmanishmobile') return Smartphone;
   if (demo.microSite === 'realestate') return Building2;
   if (demo.microSite === 'homeservice') return Wrench;
-  if (demo.microSite === 'yashcloth') return Sparkles;
+  if (demo.microSite === 'yashcloth' || demo.microSite === 'angelsalon') return Sparkles;
 
   return MonitorPlay;
 }
@@ -109,6 +109,7 @@ export function DemoCardVisual({ demo }: { demo: BusinessDemo }) {
     demo.microSite === 'cardmaker' ||
     demo.microSite === 'parivarvault' ||
     demo.microSite === 'bakeryagent' ||
+    demo.microSite === 'angelsalon' ||
     demo.id === 12;
 
   return (

@@ -35,6 +35,7 @@ function getCtaLabel(demo: BusinessDemo): string {
   if (demo.microSite === 'parivarvault') return 'Open ParivarVault + OCR & 24h Share';
   if (demo.microSite === 'devidassbot') return 'Open Bakery Assistant + FAQ Chatbot';
   if (demo.microSite === 'glamourstudio') return 'Open Salon Storefront + Booking & Admin';
+  if (demo.microSite === 'angelsalon') return 'Open Angel Salon Gallery & Live Site';
   if (demo.microSite === 'primehospital') return 'Open Hospital ERP V3 (11 Modules)';
   if (demo.microSite === 'devidassstore') return 'Open Bakery Store + Shop & Cart';
   if (demo.microSite === 'herculis') return 'Open Gym Site + BMI & Admin';

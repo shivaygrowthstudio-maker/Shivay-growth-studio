@@ -60,6 +60,7 @@ import partypilotBannerImg from '../assets/images/partypilot_cake_bouquet_banner
 import businessCardMakerBannerImg from '../assets/images/business_card_maker_banner.jpg';
 import parivarVaultBannerImg from '../assets/images/parivarvault_banner.jpg';
 import devidassAiAlertAgentBannerImg from '../assets/images/devidass_ai_alert_agent_banner.jpg';
+import angelSalonBannerImg from '../assets/images/angel_salon_banner_1797859467568.jpg';
 
 export type Language = 'hi' | 'en';
 export type DemoCategory =
@@ -134,7 +135,8 @@ export interface BusinessDemo {
     | 'newmanishmobile'
     | 'realestate'
     | 'homeservice'
-    | 'yashcloth';
+    | 'yashcloth'
+    | 'angelsalon';
   url?: string;
 }
 
@@ -253,6 +255,7 @@ export const STUDIO_IMAGES = {
   businessCardMakerBanner: businessCardMakerBannerImg,
   parivarVaultBanner: parivarVaultBannerImg,
   devidassAiAlertAgentBanner: devidassAiAlertAgentBannerImg,
+  angelSalonBanner: angelSalonBannerImg,
 } as const;
 
 // Configure studio contact details here
@@ -1205,6 +1208,33 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     ],
     whatsappAutoReply: 'नमस्ते! Yash Cloth House (Sugar Factory Road, Front of Vaishali Colony, Kashipur) में आपका स्वागत है। साड़ियां, लहंगे, सूट या फिटिंग अपॉइंटमेंट के लिए बताएं।',
   },
+  {
+    id: 36,
+    category: 'salon',
+    categoryLabel: 'Salon & Bridal · Hair, Skin, Nails & Gallery',
+    name: 'Angel Salon Kashipur',
+    business: 'Angel Salon Kashipur',
+    location: 'Bazpur Road, Kashipur',
+    tagline: 'Hair, Skin, Nails & Bridal Artistry · Live Gallery, Service Menu & Booking',
+    desc: 'एंजेल सैलून काशीपुर लाइव वेबसाइट व गैलरी — हेयर कलर, केराटिन व बोटॉक्स, फेशियल, नेल एक्सटेंशन, बॉडी रिचुअल और HD/एयरब्रश ब्राइडल मेकअप पोर्टफोलियो (Bazpur Road, above Canara Bank)।',
+    features: ['Live #gallery Portfolio', '6 Service Categories', 'WhatsApp Booking'],
+    accentColor: '#9E1B32',
+    brandTheme: {
+      headerBg: '#141213',
+      buttonBg: '#9E1B32',
+      accentText: '#E6C98B',
+    },
+    imageSrc: STUDIO_IMAGES.angelSalonBanner,
+    heroActionLabel: 'Open Gallery & Live Site',
+    microSite: 'angelsalon',
+    url: 'https://angel-salon-5mes.onrender.com/#gallery',
+    sampleItems: [
+      { title: 'Bridal & Engagement HD / Airbrush Make-Up', subtitle: 'Long-wear wedding artistry + saree & dupatta draping', priceOrMeta: 'Bridal Studio' },
+      { title: 'Keratin, Smoothening, Botox & Highlights', subtitle: 'Hair color, texture treatments & event styling', priceOrMeta: 'Hair Care' },
+      { title: 'Facial, Nail Extension & Body Rituals', subtitle: 'Luxury skin care, gel refilling & body polishing', priceOrMeta: '10 AM – 9 PM' },
+    ],
+    whatsappAutoReply: 'नमस्ते! Angel Salon Kashipur (Above Canara Bank, opp. Hydel Office, Bazpur Road) में आपका स्वागत है। Bridal HD/Airbrush Make-Up, Hair Keratin, Nails या Facial अपॉइंटमेंट के लिए अपनी सर्विस और तारीख बताएं। हम रोज़ 10 AM – 9 PM खुले हैं!',
+  },
 ];
 
 export const AGENCY_SERVICES: AgencyServiceItem[] = [
@@ -1521,6 +1551,7 @@ export const CLIENT_PITCH_GUIDES: PitchGuideItem[] = [
 ];
 
 export function getDemoWebsiteUrl(demo: BusinessDemo): string {
+  if (demo.url) return demo.url;
   const slug = demo.business
     .toLowerCase()
     .replace(/&/g, 'and')

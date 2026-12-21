@@ -54,6 +54,7 @@ import { NewManishMobileDemoSite } from './NewManishMobileDemoSite';
 import { RealEstateDemoSite } from './RealEstateDemoSite';
 import { HomeServiceDemoSite } from './HomeServiceDemoSite';
 import { YashClothHouseDemoSite } from './YashClothHouseDemoSite';
+import { AngelSalonDemoSite } from './AngelSalonDemoSite';
 
 export type ModalPanelView = 'web' | 'whatsapp';
 
@@ -387,6 +388,8 @@ export function DemoPreviewModal({
                   ? 'Devidass Cake Assistant — Bilingual Bakery Site & FAQ Bot'
                   : demo.microSite === 'glamourstudio'
                   ? 'GLAMOUR STUDIO — Luxury Unisex Salon, Packages & Booking'
+                  : demo.microSite === 'angelsalon'
+                  ? 'Angel Salon Kashipur — Live #gallery, Services & Bridal Booking'
                   : demo.microSite === 'primehospital'
                   ? 'Prime Hospital V3 — 11-Module Smart Hospital ERP & Backup'
                   : demo.microSite === 'devidassstore'
@@ -558,6 +561,19 @@ export function DemoPreviewModal({
                       appendBotExchange(
                         formatted,
                         `नमस्ते ${cName}! GLAMOUR STUDIO में आपकी अपॉइंटमेंट बुकिंग (${summary}) सेव हो गई है। हमारे स्टाइलिंग एक्सपर्ट जल्द संपर्क करेंगे!`
+                      );
+                    }}
+                  />
+                ) : demo.microSite === 'angelsalon' ? (
+                  <AngelSalonDemoSite
+                    liveUrl={demo.url ?? 'https://angel-salon-5mes.onrender.com/#gallery'}
+                    onSubmitToBot={(formatted, cName, summary) => {
+                      setCustomPrefilledMsg(formatted);
+                      setFullSiteView(false);
+                      setMobilePanel('whatsapp');
+                      appendBotExchange(
+                        formatted,
+                        `नमस्ते ${cName}! Angel Salon Kashipur (Bazpur Road) में आपकी अपॉइंटमेंट रिक्वेस्ट (${summary}) प्राप्त हो गई है। हमारी टीम जल्द ही स्लॉट कन्फर्म करेगी!`
                       );
                     }}
                   />
