@@ -42,7 +42,7 @@ function getCtaLabel(demo: BusinessDemo): string {
   if (demo.microSite === 'bakeryagent') return 'Open AI Inquiry & HMAC Alert Agent';
   if (demo.microSite === 'devidassbakery') return 'Open SaaS Inquiry & Admin Inbox';
   if (demo.microSite === 'partypilot') return 'Open PartyPilot Bakery Portal & Orders';
-  if (demo.microSite === 'smilecare') return 'Open SmileCare Dental Clinic + Booking';
+  if (demo.microSite === 'smilecare') return 'Open SmileCare Dental + AI Agent';
   if (demo.microSite === 'vyaparwa') return 'Open VyaparWA CRM & Bot Dashboard';
   if (demo.microSite === 'weekendkitchen') return 'Open Food · Tiffin · Grocery Store';
   if (demo.microSite === 'prakash') return 'Open Grocery Store + Cart';

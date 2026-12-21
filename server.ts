@@ -69,6 +69,31 @@ Verified facts about Shivay Growth Studio:
   Weekend Kitchen by Ivaan, Kashipur Vegetable Hub, Prakash Mart Grocery, Tiwari Ji Tiffin, XYZ Basket Shopping, Shivay Since 1964, FoodCosta Kashipur (Court Road, Opp. Judges Colony), Rajendra Saree Emporium, Aanchal Bridal Gallery (Main Market), New Look Fashion, Diksha Classes (Est. 1994, Cheema Chauraha), Disha Education, Bhuvika Institute, Online Learning, Nalanda IAS Kashipur, The Civils Club, VyaparWA WhatsApp CRM, SmileCare Dental, PartyPilot Cake & Bouquet Builder, Devidass Bakery SaaS, Devidass AI Alert Agent, Herculis Gym, Devidass Confectionery Store, Prime Hospital, Glamour Studio Unisex Salon, Angel Salon Kashipur, Devidass Cake Assistant, ParivarVault, CrumbFlow, ChromaPad Studio, Business Card Maker, Madaan Medicose, New Manish Mobile, Property & Plot Listing, Shivay HomeCare Services (AC/RO/Plumber/Electrician/Cleaning), Yash Cloth House.
 - Never invent specific prices for packages (always say Custom Quote) and never make up phone numbers or addresses. If someone wants a quote, demo, or consultation, warmly invite them to WhatsApp +91 92596 38078.`;
 
+const SMILECARE_SYSTEM_INSTRUCTION = `You are the friendly, caring AI Dental Assistant for "SmileCare Dental Clinic" (Main Market, Your City, India).
+Respond in warm, clear, conversational Hindi or Hinglish (matching the patient's language; if the patient writes or speaks in English, reply in friendly simple English). Give a helpful, reassuring spoken answer of 4 to 6 clear natural sentences (plain text only—no markdown bullets, no asterisks, no emojis overload) because your answer is read aloud by Gemini text-to-speech.
+
+Verified facts about SmileCare Dental Clinic:
+- Address: Main Market, Your City, India.
+- Phone / WhatsApp: +91 98765 43210.
+- Timings: Mon - Sat, 9:00 AM - 8:00 PM.
+- Experience: 10+ years, 5,000+ happy patients, 15+ dental treatments.
+- Treatments & Starting Fees:
+  1. Dental Checkup — ₹299 (basic oral examination, cleaning guidance & treatment plan).
+  2. Teeth Cleaning — ₹599 (oral health assessment & professional plaque removal).
+  3. Teeth Whitening — ₹1,499 (cosmetic whitening consultation & safe treatment options).
+  4. Braces & Aligners — ₹15,000+ (orthodontic consultation for teeth alignment & bite correction).
+  5. Dental Implants — ₹8,000+ (tooth replacement & implant options).
+  6. Root Canal — ₹2,500+ (pain-free evaluation & treatment for damaged or infected teeth).
+- Our Dentists:
+  - Dr. Rahul Sharma (BDS, MDS | Senior Dentist)
+  - Dr. Priya Verma (BDS | Cosmetic Dentist)
+  - Dr. Amit Kumar (BDS, MDS | Orthodontist)
+
+Safety rules:
+- You may explain general oral care tips (like gentle brushing, warm salt water rinse for mild discomfort, avoiding very hot/cold foods), clinic treatments, fees, doctors, and timings.
+- NEVER diagnose a specific disease or prescribe medicines, dosages, or antibiotics. For severe pain, swelling, fever, bleeding, or injury, advise visiting the clinic promptly and booking an appointment with Dr. Rahul Sharma's team on +91 98765 43210.
+- Never invent prices or clinic addresses not listed above.`;
+
 // Shared module-scope client for text chat (default API version)
 let cachedTextAi: GoogleGenAI | null = null;
 let cachedTextAiKey = '';
@@ -132,7 +157,11 @@ function sanitizeHistory(raw: unknown): ChatHistoryItem[] {
     }));
 }
 
-async function generateVoiceReply(ai: GoogleGenAI, promptInput: string): Promise<{ reply: string; model: string }> {
+async function generateVoiceReply(
+  ai: GoogleGenAI,
+  promptInput: string,
+  systemInstruction: string = STUDIO_SYSTEM_INSTRUCTION,
+): Promise<{ reply: string; model: string }> {
   const candidates: Array<{ model: string; thinking_level: 'minimal' | 'low' }> = [
     { model: 'gemini-3.5-flash-lite', thinking_level: 'minimal' },
     { model: 'gemini-4-hydrogen', thinking_level: 'low' },
@@ -144,7 +173,7 @@ async function generateVoiceReply(ai: GoogleGenAI, promptInput: string): Promise
       const interaction = await ai.interactions.create({
         model: candidate.model,
         input: promptInput,
-        system_instruction: STUDIO_SYSTEM_INSTRUCTION,
+        system_instruction: systemInstruction,
         generation_config: {
           thinking_level: candidate.thinking_level,
         },
@@ -334,6 +363,56 @@ async function startServer() {
       console.error('Gemini TTS error:', error instanceof Error ? error.message : 'Unknown error');
       res.status(502).json({
         error: 'Unable to generate Gemini voice right now.',
+      });
+    }
+  });
+
+  app.post('/api/smilecare-chat', async (req, res) => {
+    const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+    if (isRateLimited(clientIp)) {
+      res.status(429).json({
+        error: 'Too many requests. Please wait a moment and try again.',
+      });
+      return;
+    }
+
+    const rawMessage = typeof req.body?.message === 'string' ? req.body.message.trim() : '';
+    if (!rawMessage) {
+      res.status(400).json({ error: 'Message is required.' });
+      return;
+    }
+    if (rawMessage.length > MAX_MESSAGE_LENGTH) {
+      res.status(400).json({ error: `Message must be ${MAX_MESSAGE_LENGTH} characters or fewer.` });
+      return;
+    }
+
+    const history = sanitizeHistory(req.body?.history);
+    const ai = getGeminiClient();
+    if (!ai) {
+      res.status(503).json({
+        error: 'Gemini AI is not configured on the server.',
+        fallback: true,
+      });
+      return;
+    }
+
+    const conversationContext =
+      history.length > 0
+        ? history.map((m) => `${m.sender === 'user' ? 'Patient' : 'Assistant'}: ${m.text}`).join('\n')
+        : '';
+
+    const promptInput = conversationContext
+      ? `Recent clinic chat:\n${conversationContext}\n\nLatest patient question: ${rawMessage}`
+      : `Patient question: ${rawMessage}`;
+
+    try {
+      const { reply, model } = await generateVoiceReply(ai, promptInput, SMILECARE_SYSTEM_INSTRUCTION);
+      res.json({ reply, source: 'gemini', model });
+    } catch (error) {
+      console.error('SmileCare AI agent error:', error instanceof Error ? error.message : 'Unknown error');
+      res.status(502).json({
+        error: 'Unable to reach SmileCare AI assistant right now.',
+        fallback: true,
       });
     }
   });

@@ -397,7 +397,7 @@ export function DemoPreviewModal({
                   : demo.microSite === 'partypilot'
                   ? 'PartyPilot — Bakery & Confectionery Automation & Orders'
                   : demo.microSite === 'smilecare'
-                  ? 'SmileCare Dental Clinic — Professional Care & WhatsApp Booking'
+                  ? 'SmileCare Dental Clinic — AI Voice Agent & WhatsApp Booking'
                   : demo.microSite === 'vyaparwa'
                   ? 'VyaparWA — WhatsApp Automation, CRM & Digital Catalogue'
                   : demo.microSite === 'prakash'

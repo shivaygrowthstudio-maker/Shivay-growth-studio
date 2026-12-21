@@ -747,9 +747,9 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     name: 'SmileCare Dental',
     business: 'SmileCare Dental Clinic',
     location: 'Main Market, Your City, India',
-    tagline: 'Healthy Teeth, Beautiful Smile · Professional Dental Care & Appointments',
-    desc: 'डेंटल क्लिनिक वेबसाइट — टीथ क्लीनिंग, व्हाइटनिंग, ब्रेसेस, इम्प्लांट्स, डॉक्टर प्रोफाइल्स, ट्रीटमेंट पैकेज और WhatsApp अपॉइंटमेंट बुकिंग।',
-    features: ['Professional Dentists', 'Treatment Packages', 'WhatsApp Booking'],
+    tagline: 'Healthy Teeth, Beautiful Smile · AI Dental Voice Agent & Appointments',
+    desc: 'डेंटल क्लिनिक वेबसाइट — 24×7 AI डेंटल वॉइस एजेंट (Gemini Voice), टीथ क्लीनिंग, व्हाइटनिंग, ब्रेसेस, इम्प्लांट्स, डॉक्टर प्रोफाइल्स और WhatsApp अपॉइंटमेंट बुकिंग।',
+    features: ['AI Dental Voice Agent', 'Professional Dentists', 'WhatsApp Booking'],
     accentColor: '#087e8b',
     brandTheme: {
       headerBg: '#103b48',
