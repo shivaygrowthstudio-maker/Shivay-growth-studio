@@ -196,15 +196,8 @@ export function FoodCostaDemoSite({ onSubmitToBot }: FoodCostaDemoSiteProps) {
 
   function addToCart(item: MenuItem, restaurantId: number) {
     if (cart.length > 0 && cart[0].restaurantId !== restaurantId) {
-      if (
-        !window.confirm(
-          'आपका Cart दूसरे Restaurant का है। इसे हटाकर नया Restaurant जोड़ें?'
-        )
-      ) {
-        return;
-      }
       setCart([{ ...item, qty: 1, restaurantId }]);
-      showToast(`${item.name} कार्ट में जोड़ा गया!`);
+      showToast(`नया रेस्टोरेंट चुना गया — ${item.name} कार्ट में जोड़ा गया!`);
       return;
     }
 

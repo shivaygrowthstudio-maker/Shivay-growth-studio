@@ -343,7 +343,7 @@ export function SmileCareDemoSite({ onSubmitToBot }: SmileCareDemoSiteProps) {
         clearListenTimers();
         setIsListening(false);
         if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-          setAiStatusNote('कृपया माइक की अनुमति (Microphone Permission) दें।');
+          setAiStatusNote('माइक की अनुमति उपलब्ध नहीं है — आप चिप दबाकर या लिखकर तुरंत Gemini आवाज़ सुन सकते हैं।');
         } else if (event.error === 'no-speech') {
           setAiStatusNote('कोई आवाज़ सुनाई नहीं दी — माइक दबाकर फिर बोलें।');
         } else if (event.error !== 'aborted') {
@@ -738,7 +738,7 @@ export function SmileCareDemoSite({ onSubmitToBot }: SmileCareDemoSiteProps) {
                 onChange={(e) => setAiInput(e.target.value)}
                 placeholder={isListening ? 'बोलिए, मैं आराम से सुन रही हूँ...' : 'दांत, फीस या डॉक्टर के बारे में पूछें...'}
                 aria-label="Ask SmileCare AI Dental Assistant"
-                className="h-10 min-w-0 flex-1 rounded-lg border border-[#cbe6e6] bg-white px-3 text-sm text-[#103b48] placeholder:text-[#6f8691] focus:border-[#087e8b] focus:outline-none sm:text-xs"
+                className="h-10 min-w-0 flex-1 rounded-lg border border-[#cbe6e6] bg-white px-3 text-base text-[#103b48] placeholder:text-[#6f8691] focus:border-[#087e8b] focus:outline-none sm:text-xs"
               />
 
               <button
@@ -780,13 +780,16 @@ export function SmileCareDemoSite({ onSubmitToBot }: SmileCareDemoSiteProps) {
                   >
                     Book This Service →
                   </a>
-                  <a
-                    href="#smilecare-ai"
-                    onClick={() => void handleAskClinicAi(`${srv.title} के बारे में पूरी जानकारी और खर्च बताइए।`, true)}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      document.getElementById('smilecare-ai')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      void handleAskClinicAi(`${srv.title} के बारे में पूरी जानकारी और खर्च बताइए।`, true);
+                    }}
                     className="text-[11px] font-semibold text-[#536773] hover:text-[#087e8b]"
                   >
                     Ask AI
-                  </a>
+                  </button>
                 </div>
               </div>
             ))}
@@ -805,7 +808,7 @@ export function SmileCareDemoSite({ onSubmitToBot }: SmileCareDemoSiteProps) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {DOCTORS_LIST.map((doc) => (
               <div key={doc.name} className="bg-[#f6fbfb] rounded-xl overflow-hidden text-center pb-4 shadow-sm">
-                <img src={doc.img} alt={doc.name} className="w-full h-64 object-cover" />
+                <img src={doc.img} alt={doc.name} loading="lazy" decoding="async" className="w-full h-64 object-cover" />
                 <h3 className="font-bold text-lg mt-3 text-[#103b48]">{doc.name}</h3>
                 <p className="text-xs text-[#087e8b] font-semibold mt-0.5">{doc.qual}</p>
               </div>

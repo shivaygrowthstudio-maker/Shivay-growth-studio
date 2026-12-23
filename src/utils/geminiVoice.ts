@@ -1,6 +1,7 @@
 export type GeminiVoice = 'Kore' | 'Puck';
 
 const PCM_SAMPLE_RATE = 24000;
+const MAX_CACHE_ENTRIES = 16;
 
 export function cleanTextForSpeech(raw: string): string {
   return raw
@@ -65,6 +66,7 @@ export class GeminiVoiceStreamPlayer {
   private activeSources = new Set<AudioBufferSourceNode>();
   private pcmCache = new Map<string, Uint8Array>();
   private wavUrlCache = new Map<string, string>();
+  private endTimerId: number | null = null;
   private reqId = 0;
 
   private ensureAudioContext(): AudioContext | null {
@@ -96,6 +98,10 @@ export class GeminiVoiceStreamPlayer {
 
   stop() {
     this.reqId += 1;
+    if (this.endTimerId !== null) {
+      window.clearTimeout(this.endTimerId);
+      this.endTimerId = null;
+    }
     if (this.abortController) {
       try {
         this.abortController.abort();
@@ -359,11 +365,18 @@ export class GeminiVoiceStreamPlayer {
         if (!startedPlaying) {
           startedPlaying = true;
           if (ctx.state === 'suspended') {
-            ctx.resume().catch(() => {
-              // If still blocked, user can tap Listen
-            });
+            try {
+              await ctx.resume();
+            } catch {
+              // Autoplay blocked
+            }
           }
-          callbacks.onPlaying?.();
+          if (this.reqId !== myReqId) return;
+          if (ctx.state === 'running') {
+            callbacks.onPlaying?.();
+          } else {
+            callbacks.onError?.('आवाज़ सुनने के लिए मैसेज के नीचे "सुनें" बटन टैप करें।');
+          }
         }
       }
 
@@ -373,14 +386,19 @@ export class GeminiVoiceStreamPlayer {
         return;
       }
 
-      // Cache full PCM for instant 0ms replay
+      // Cache full PCM for instant replay (bounded to keep mobile RAM lean)
       if (collected.length > 0) {
+        if (this.pcmCache.size >= MAX_CACHE_ENTRIES) {
+          const oldestKey = this.pcmCache.keys().next().value;
+          if (oldestKey) this.pcmCache.delete(oldestKey);
+        }
         this.pcmCache.set(cacheKey, concatBytes(collected));
       }
 
       // Wait until the final scheduled chunk actually finishes playing
       const remainingMs = Math.max(0, (nextStartTimeRef.value - ctx.currentTime) * 1000);
-      window.setTimeout(() => {
+      this.endTimerId = window.setTimeout(() => {
+        this.endTimerId = null;
         if (this.reqId === myReqId) {
           callbacks.onEnded?.();
         }

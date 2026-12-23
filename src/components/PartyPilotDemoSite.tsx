@@ -226,6 +226,16 @@ export function PartyPilotDemoSite({ onSubmitToBot }: PartyPilotDemoSiteProps) {
   const [orderSearch, setOrderSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [settingsSavedToast, setSettingsSavedToast] = useState('');
+  const [noticeToast, setNoticeToast] = useState<{ text: string; tone: 'error' | 'info' } | null>(null);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
+  const [pendingReset, setPendingReset] = useState(false);
+
+  function showNotice(text: string, tone: 'error' | 'info' = 'error') {
+    setNoticeToast({ text, tone });
+    window.setTimeout(() => {
+      setNoticeToast((prev) => (prev?.text === text ? null : prev));
+    }, 3200);
+  }
 
   // Settings inputs
   const [setWaInput, setSetWaInput] = useState('919876543210');
@@ -275,7 +285,7 @@ export function PartyPilotDemoSite({ onSubmitToBot }: PartyPilotDemoSiteProps) {
         localStorage.setItem(DBKEY, JSON.stringify(trimmed));
         setOrders(trimmed);
       } catch {
-        alert('Browser storage full! पुराने ऑर्डर हटाएं।');
+        showNotice('Browser storage full! पुराने ऑर्डर हटाएं।', 'error');
       }
     }
   }
@@ -302,7 +312,7 @@ export function PartyPilotDemoSite({ onSubmitToBot }: PartyPilotDemoSiteProps) {
       return;
     }
     if (!file.type.startsWith('image/')) {
-      alert('कृपया केवल फोटो चुनें।');
+      showNotice('कृपया केवल फोटो चुनें।', 'error');
       return;
     }
     const reader = new FileReader();
@@ -331,15 +341,15 @@ export function PartyPilotDemoSite({ onSubmitToBot }: PartyPilotDemoSiteProps) {
     const cleanName = custName.trim();
     const cleanPhone = custPhone.replace(/[^\d]/g, '');
     if (!cleanName || cleanPhone.length < 10) {
-      alert('कृपया सही नाम और 10 अंकों का मोबाइल नंबर भरें।');
+      showNotice('कृपया सही नाम और 10 अंकों का मोबाइल नंबर भरें।', 'error');
       return;
     }
     if (!wantCake && !wantBouquet && !Object.values(selectedParty).some((p) => p.selected)) {
-      alert('कम-से-कम केक, बुके या पार्टी सामान में से एक आइटम चुनें।');
+      showNotice('कम-से-कम केक, बुके या पार्टी सामान में से एक आइटम चुनें।', 'error');
       return;
     }
     if (fulfillment === 'Home Delivery' && !address.trim()) {
-      alert('Home Delivery के लिए पूरा पता आवश्यक है।');
+      showNotice('Home Delivery के लिए पूरा पता आवश्यक है।', 'error');
       return;
     }
 
@@ -423,7 +433,7 @@ ${partyItems.length > 0 ? `• पार्टी सामान: ${partyItems.
       setActiveTab('admin');
       setAdminPinInput('');
     } else {
-      alert('गलत PIN! कृपया सही एडमिन पिन दर्ज करें (Demo PIN: 1234)');
+      showNotice('गलत PIN! कृपया सही एडमिन पिन दर्ज करें (Demo PIN: 1234)', 'error');
     }
   }
 
@@ -438,10 +448,18 @@ ${partyItems.length > 0 ? `• पार्टी सामान: ${partyItems.
   }
 
   function handleDeleteOrder(orderId: string) {
-    if (confirm('क्या आप सचमुच इस ऑर्डर को डिलीट करना चाहते हैं?')) {
-      const updated = orders.filter((o) => o.id !== orderId);
-      saveOrdersToStorage(updated);
+    if (pendingDeleteId !== orderId) {
+      setPendingDeleteId(orderId);
+      showNotice('डिलीट कन्फर्म करने के लिए दोबारा Delete दबाएं।', 'info');
+      window.setTimeout(() => {
+        setPendingDeleteId((prev) => (prev === orderId ? null : prev));
+      }, 4000);
+      return;
     }
+    setPendingDeleteId(null);
+    const updated = orders.filter((o) => o.id !== orderId);
+    saveOrdersToStorage(updated);
+    showNotice('ऑर्डर डिलीट हो गया।', 'info');
   }
 
   function handleSaveSettings() {
@@ -457,7 +475,7 @@ ${partyItems.length > 0 ? `• पार्टी सामान: ${partyItems.
       setSettingsSavedToast('Settings successfully saved!');
       window.setTimeout(() => setSettingsSavedToast(''), 2500);
     } catch {
-      alert('Settings save नहीं हो सकीं।');
+      showNotice('Settings save नहीं हो सकीं।', 'error');
     }
   }
 
@@ -472,9 +490,15 @@ ${partyItems.length > 0 ? `• पार्टी सामान: ${partyItems.
   }
 
   function handleResetDemo() {
-    if (confirm('सभी ऑर्डर्स रीसेट करके डिफ़ॉल्ट डेमो डेटा लोड करें?')) {
-      saveOrdersToStorage(INITIAL_DEMO_ORDERS);
+    if (!pendingReset) {
+      setPendingReset(true);
+      showNotice('रीसेट कन्फर्म करने के लिए दोबारा Reset दबाएं।', 'info');
+      window.setTimeout(() => setPendingReset(false), 4000);
+      return;
     }
+    setPendingReset(false);
+    saveOrdersToStorage(INITIAL_DEMO_ORDERS);
+    showNotice('डिफ़ॉल्ट डेमो ऑर्डर्स लोड हो गए।', 'info');
   }
 
   const filteredOrders = orders.filter((o) => {
@@ -523,6 +547,18 @@ ${partyItems.length > 0 ? `• पार्टी सामान: ${partyItems.
 
       {/* Main Container */}
       <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-4 pb-16">
+        {noticeToast && (
+          <div
+            role="status"
+            className={`mb-4 rounded-xl border px-3.5 py-2.5 text-xs font-bold shadow-sm ${
+              noticeToast.tone === 'error'
+                ? 'border-red-300 bg-red-50 text-red-800'
+                : 'border-violet-300 bg-violet-50 text-violet-900'
+            }`}
+          >
+            {noticeToast.text}
+          </div>
+        )}
         {/* Navigation Tabs */}
         {activeTab !== 'admin' && activeTab !== 'adminLogin' && (
           <div className="flex gap-2 overflow-x-auto pb-1 mb-4">

@@ -489,7 +489,7 @@ export function HeroSection({
         clearListenTimers();
         setIsListening(false);
         if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-          setVoiceStatusNote('कृपया माइक की अनुमति (Microphone Permission) दें ताकि बोलकर सवाल पूछ सकें।');
+          setVoiceStatusNote('माइक की अनुमति उपलब्ध नहीं है — आप नीचे दिए चिप दबाकर या लिखकर तुरंत Gemini आवाज़ सुन सकते हैं।');
         } else if (event.error === 'no-speech') {
           setVoiceStatusNote('कोई आवाज़ सुनाई नहीं दी — माइक दबाकर फिर से बोलें।');
         } else if (event.error !== 'aborted') {
@@ -999,7 +999,7 @@ export function HeroSection({
                             onChange={(e) => setAgentInput(e.target.value)}
                             placeholder={isListening ? 'बोलिए, मैं सुन रहा हूँ...' : 'बोलकर या लिखकर कुछ भी पूछें...'}
                             aria-label="Ask Shivay Voice AI Agent"
-                            className="h-10 min-w-0 flex-1 rounded-lg border border-[#e6d8bd] bg-white px-2.5 text-sm text-[#211715] placeholder:text-[#8d7d6e] focus:border-[#8a6016] focus:outline-none sm:text-xs dark:border-white/10 dark:bg-[#070b14] dark:text-white dark:focus:border-blue-500"
+                            className="h-10 min-w-0 flex-1 rounded-lg border border-[#e6d8bd] bg-white px-2.5 text-base text-[#211715] placeholder:text-[#8d7d6e] focus:border-[#8a6016] focus:outline-none sm:text-xs dark:border-white/10 dark:bg-[#070b14] dark:text-white dark:focus:border-blue-500"
                           />
                           <button
                             type="submit"
