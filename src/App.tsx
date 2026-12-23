@@ -3,20 +3,28 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { BUSINESS_DEMOS, BusinessDemo, Language, PricingPlan } from './data/demos';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { Spatial3DCanvas } from './components/Spatial3DCanvas';
-import { Studio3DWorld } from './components/Studio3DWorld';
 import { DemoShowcase } from './components/DemoShowcase';
 import { ServicesAndProcess } from './components/ServicesAndProcess';
 import { AgencySections } from './components/AgencySections';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { DemoPreviewModal, ModalPanelView } from './components/DemoPreviewModal';
-import { PitchGuideModal } from './components/PitchGuideModal';
+import type { ModalPanelView } from './components/DemoPreviewModal';
+
+const Studio3DWorld = lazy(() =>
+  import('./components/Studio3DWorld').then((m) => ({ default: m.Studio3DWorld }))
+);
+const DemoPreviewModal = lazy(() =>
+  import('./components/DemoPreviewModal').then((m) => ({ default: m.DemoPreviewModal }))
+);
+const PitchGuideModal = lazy(() =>
+  import('./components/PitchGuideModal').then((m) => ({ default: m.PitchGuideModal }))
+);
 
 export type ThemeMode = 'dark' | 'light';
 
@@ -145,11 +153,19 @@ export default function App() {
               </div>
             </div>
 
-            <Studio3DWorld
-              onOpenDemo={(demo) => handleOpenDemo(demo, 'web')}
-              isFullScreenMode={is3dFullscreen}
-              onToggleFullScreen={() => setIs3dFullscreen((prev) => !prev)}
-            />
+            <Suspense
+              fallback={
+                <div className="flex h-[460px] w-full items-center justify-center rounded-2xl border border-[#e6d8bd] bg-[#faf5ec] text-xs font-semibold text-[#6b5d50] sm:h-[600px] lg:h-[680px] dark:border-white/10 dark:bg-[#0b1222] dark:text-slate-300">
+                  Loading 3D Studio Campus...
+                </div>
+              }
+            >
+              <Studio3DWorld
+                onOpenDemo={(demo) => handleOpenDemo(demo, 'web')}
+                isFullScreenMode={is3dFullscreen}
+                onToggleFullScreen={() => setIs3dFullscreen((prev) => !prev)}
+              />
+            </Suspense>
           </div>
         </section>
 
@@ -174,19 +190,27 @@ export default function App() {
         onChangeTheme={setTheme}
       />
 
-      <DemoPreviewModal
-        demo={activeDemo}
-        initialPanel={modalInitialPanel}
-        onClose={() => setActiveDemo(null)}
-        onRequestSolution={handleRequestSolution}
-      />
+      {activeDemo && (
+        <Suspense fallback={null}>
+          <DemoPreviewModal
+            demo={activeDemo}
+            initialPanel={modalInitialPanel}
+            onClose={() => setActiveDemo(null)}
+            onRequestSolution={handleRequestSolution}
+          />
+        </Suspense>
+      )}
 
-      <PitchGuideModal
-        open={pitchGuideOpen}
-        language={language}
-        onClose={() => setPitchGuideOpen(false)}
-        onOpenDemoById={(id) => handleOpenDemoById(id, 'web')}
-      />
+      {pitchGuideOpen && (
+        <Suspense fallback={null}>
+          <PitchGuideModal
+            open={pitchGuideOpen}
+            language={language}
+            onClose={() => setPitchGuideOpen(false)}
+            onOpenDemoById={(id) => handleOpenDemoById(id, 'web')}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

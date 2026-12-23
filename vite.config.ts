@@ -2,21 +2,19 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import { defineConfig } from 'vite';
-import { viteSingleFile } from 'vite-plugin-singlefile';
 
 export default defineConfig(() => {
   return {
-    base: './',
+    base: '/',
     plugins: [
       react(),
       tailwindcss(),
-      viteSingleFile({ removeViteModuleLoader: true }),
     ],
     build: {
       outDir: 'dist',
-      assetsInlineLimit: 100000000,
-      cssCodeSplit: false,
-      chunkSizeWarningLimit: 6000,
+      assetsInlineLimit: 4096,
+      cssCodeSplit: true,
+      chunkSizeWarningLimit: 1200,
     },
     resolve: {
       alias: {

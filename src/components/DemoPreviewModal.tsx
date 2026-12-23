@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { FormEvent, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Check,
@@ -20,41 +20,43 @@ import {
   getDemoQuickReplies,
   getDemoWebsiteUrl,
 } from '../data/demos';
-import { WeekendKitchenDemoSite } from './WeekendKitchenDemoSite';
-import { PrakashMartDemoSite } from './PrakashMartDemoSite';
-import { XYZBasketDemoSite } from './XYZBasketDemoSite';
-import { VegetableHubDemoSite } from './VegetableHubDemoSite';
-import { TiwariTiffinDemoSite } from './TiwariTiffinDemoSite';
-import { ShivayHeritageDemoSite } from './ShivayHeritageDemoSite';
-import { FoodCostaDemoSite } from './FoodCostaDemoSite';
-import { RajendraSareeDemoSite } from './RajendraSareeDemoSite';
-import { AanchalBoutiqueDemoSite } from './AanchalBoutiqueDemoSite';
-import { NewLookFashionDemoSite } from './NewLookFashionDemoSite';
-import { DikshaClassesDemoSite } from './DikshaClassesDemoSite';
-import { DishaEducationDemoSite } from './DishaEducationDemoSite';
-import { BhuvikaInstituteDemoSite } from './BhuvikaInstituteDemoSite';
-import { NalandaIasDemoSite } from './NalandaIasDemoSite';
-import { CivilsClubDemoSite } from './CivilsClubDemoSite';
-import { VyaparWaDemoSite } from './VyaparWaDemoSite';
-import { SmileCareDemoSite } from './SmileCareDemoSite';
-import { PartyPilotDemoSite } from './PartyPilotDemoSite';
-import { DevidassBakerySuiteDemoSite } from './DevidassBakerySuiteDemoSite';
-import { DevidassBakeryAgentDemoSite } from './DevidassBakeryAgentDemoSite';
-import { HerculisGymDemoSite } from './HerculisGymDemoSite';
-import { DevidassConfectioneryDemoSite } from './DevidassConfectioneryDemoSite';
-import { PrimeHospitalDemoSite } from './PrimeHospitalDemoSite';
-import { GlamourSalonDemoSite } from './GlamourSalonDemoSite';
-import { DevidassBotDemoSite } from './DevidassBotDemoSite';
-import { ParivarVaultDemoSite } from './ParivarVaultDemoSite';
-import { CrumbFlowDemoSite } from './CrumbFlowDemoSite';
-import { ChromaPadDemoSite } from './ChromaPadDemoSite';
-import { BusinessCardMakerDemoSite } from './BusinessCardMakerDemoSite';
-import { MadaanMedicoseDemoSite } from './MadaanMedicoseDemoSite';
-import { NewManishMobileDemoSite } from './NewManishMobileDemoSite';
-import { RealEstateDemoSite } from './RealEstateDemoSite';
-import { HomeServiceDemoSite } from './HomeServiceDemoSite';
-import { YashClothHouseDemoSite } from './YashClothHouseDemoSite';
-import { AngelSalonDemoSite } from './AngelSalonDemoSite';
+import { DemoPageId, DemoPageNav, DemoSubPageView } from './DemoPagesShell';
+
+const WeekendKitchenDemoSite = lazy(() => import('./WeekendKitchenDemoSite').then((m) => ({ default: m.WeekendKitchenDemoSite })));
+const PrakashMartDemoSite = lazy(() => import('./PrakashMartDemoSite').then((m) => ({ default: m.PrakashMartDemoSite })));
+const XYZBasketDemoSite = lazy(() => import('./XYZBasketDemoSite').then((m) => ({ default: m.XYZBasketDemoSite })));
+const VegetableHubDemoSite = lazy(() => import('./VegetableHubDemoSite').then((m) => ({ default: m.VegetableHubDemoSite })));
+const TiwariTiffinDemoSite = lazy(() => import('./TiwariTiffinDemoSite').then((m) => ({ default: m.TiwariTiffinDemoSite })));
+const ShivayHeritageDemoSite = lazy(() => import('./ShivayHeritageDemoSite').then((m) => ({ default: m.ShivayHeritageDemoSite })));
+const FoodCostaDemoSite = lazy(() => import('./FoodCostaDemoSite').then((m) => ({ default: m.FoodCostaDemoSite })));
+const RajendraSareeDemoSite = lazy(() => import('./RajendraSareeDemoSite').then((m) => ({ default: m.RajendraSareeDemoSite })));
+const AanchalBoutiqueDemoSite = lazy(() => import('./AanchalBoutiqueDemoSite').then((m) => ({ default: m.AanchalBoutiqueDemoSite })));
+const NewLookFashionDemoSite = lazy(() => import('./NewLookFashionDemoSite').then((m) => ({ default: m.NewLookFashionDemoSite })));
+const DikshaClassesDemoSite = lazy(() => import('./DikshaClassesDemoSite').then((m) => ({ default: m.DikshaClassesDemoSite })));
+const DishaEducationDemoSite = lazy(() => import('./DishaEducationDemoSite').then((m) => ({ default: m.DishaEducationDemoSite })));
+const BhuvikaInstituteDemoSite = lazy(() => import('./BhuvikaInstituteDemoSite').then((m) => ({ default: m.BhuvikaInstituteDemoSite })));
+const NalandaIasDemoSite = lazy(() => import('./NalandaIasDemoSite').then((m) => ({ default: m.NalandaIasDemoSite })));
+const CivilsClubDemoSite = lazy(() => import('./CivilsClubDemoSite').then((m) => ({ default: m.CivilsClubDemoSite })));
+const VyaparWaDemoSite = lazy(() => import('./VyaparWaDemoSite').then((m) => ({ default: m.VyaparWaDemoSite })));
+const SmileCareDemoSite = lazy(() => import('./SmileCareDemoSite').then((m) => ({ default: m.SmileCareDemoSite })));
+const PartyPilotDemoSite = lazy(() => import('./PartyPilotDemoSite').then((m) => ({ default: m.PartyPilotDemoSite })));
+const DevidassBakerySuiteDemoSite = lazy(() => import('./DevidassBakerySuiteDemoSite').then((m) => ({ default: m.DevidassBakerySuiteDemoSite })));
+const DevidassBakeryAgentDemoSite = lazy(() => import('./DevidassBakeryAgentDemoSite').then((m) => ({ default: m.DevidassBakeryAgentDemoSite })));
+const HerculisGymDemoSite = lazy(() => import('./HerculisGymDemoSite').then((m) => ({ default: m.HerculisGymDemoSite })));
+const DevidassConfectioneryDemoSite = lazy(() => import('./DevidassConfectioneryDemoSite').then((m) => ({ default: m.DevidassConfectioneryDemoSite })));
+const PrimeHospitalDemoSite = lazy(() => import('./PrimeHospitalDemoSite').then((m) => ({ default: m.PrimeHospitalDemoSite })));
+const GlamourSalonDemoSite = lazy(() => import('./GlamourSalonDemoSite').then((m) => ({ default: m.GlamourSalonDemoSite })));
+const DevidassBotDemoSite = lazy(() => import('./DevidassBotDemoSite').then((m) => ({ default: m.DevidassBotDemoSite })));
+const ParivarVaultDemoSite = lazy(() => import('./ParivarVaultDemoSite').then((m) => ({ default: m.ParivarVaultDemoSite })));
+const CrumbFlowDemoSite = lazy(() => import('./CrumbFlowDemoSite').then((m) => ({ default: m.CrumbFlowDemoSite })));
+const ChromaPadDemoSite = lazy(() => import('./ChromaPadDemoSite').then((m) => ({ default: m.ChromaPadDemoSite })));
+const BusinessCardMakerDemoSite = lazy(() => import('./BusinessCardMakerDemoSite').then((m) => ({ default: m.BusinessCardMakerDemoSite })));
+const MadaanMedicoseDemoSite = lazy(() => import('./MadaanMedicoseDemoSite').then((m) => ({ default: m.MadaanMedicoseDemoSite })));
+const NewManishMobileDemoSite = lazy(() => import('./NewManishMobileDemoSite').then((m) => ({ default: m.NewManishMobileDemoSite })));
+const RealEstateDemoSite = lazy(() => import('./RealEstateDemoSite').then((m) => ({ default: m.RealEstateDemoSite })));
+const HomeServiceDemoSite = lazy(() => import('./HomeServiceDemoSite').then((m) => ({ default: m.HomeServiceDemoSite })));
+const YashClothHouseDemoSite = lazy(() => import('./YashClothHouseDemoSite').then((m) => ({ default: m.YashClothHouseDemoSite })));
+const AngelSalonDemoSite = lazy(() => import('./AngelSalonDemoSite').then((m) => ({ default: m.AngelSalonDemoSite })));
 
 export type ModalPanelView = 'web' | 'whatsapp';
 
@@ -86,6 +88,7 @@ export function DemoPreviewModal({
   const [viewportMode, setViewportMode] = useState<'desktop' | 'mobile'>('desktop');
   const [mobilePanel, setMobilePanel] = useState<ModalPanelView>(initialPanel);
   const [fullSiteView, setFullSiteView] = useState(false);
+  const [activeDemoPage, setActiveDemoPage] = useState<DemoPageId>('home');
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
   const [customPrefilledMsg, setCustomPrefilledMsg] = useState('');
   const [previewImgError, setPreviewImgError] = useState(false);
@@ -102,6 +105,7 @@ export function DemoPreviewModal({
     setCustomPrefilledMsg('');
     setViewportMode('desktop');
     setFullSiteView(false);
+    setActiveDemoPage('home');
     setPreviewImgError(false);
     setCopiedMsg(false);
     setChatInput('');
@@ -450,11 +454,40 @@ export function DemoPreviewModal({
                     <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
                   </div>
                   <div className="flex-1 truncate rounded-md border border-[#e0d1b3] bg-white px-2.5 py-1 font-mono text-[11px] text-[#473933] dark:border-white/10 dark:bg-[#070b14] dark:text-slate-300">
-                    {getDemoWebsiteUrl(demo)}
+                    {getDemoWebsiteUrl(demo)}{activeDemoPage === 'home' ? '' : `/${activeDemoPage}`}
                   </div>
                 </div>
 
-                {demo.microSite === 'yashcloth' ? (
+                {/* Universal Multi-Page Navigation Bar for ALL 36 Demos */}
+                <DemoPageNav
+                  demo={demo}
+                  activePage={activeDemoPage}
+                  onSelectPage={setActiveDemoPage}
+                />
+
+                <Suspense
+                  fallback={
+                    <div className="flex min-h-[280px] items-center justify-center bg-white p-6 text-xs font-semibold text-slate-500">
+                      Loading {demo.name}...
+                    </div>
+                  }
+                >
+                {activeDemoPage !== 'home' ? (
+                  <DemoSubPageView
+                    demo={demo}
+                    activePage={activeDemoPage}
+                    onSelectPage={setActiveDemoPage}
+                    onSendInquiry={(formatted, cName, summary) => {
+                      setCustomPrefilledMsg(formatted);
+                      setFullSiteView(false);
+                      setMobilePanel('whatsapp');
+                      appendBotExchange(
+                        formatted,
+                        `नमस्ते ${cName}! ${demo.business} (${demo.location}) में "${summary}" के लिए आपकी इन्क्वायरी मिल गई है। टीम जल्द ही WhatsApp पर संपर्क करेगी!`
+                      );
+                    }}
+                  />
+                ) : demo.microSite === 'yashcloth' ? (
                   <YashClothHouseDemoSite
                     onSubmitToBot={(formatted, cName, summary) => {
                       setCustomPrefilledMsg(formatted);
@@ -972,6 +1005,7 @@ export function DemoPreviewModal({
                     </div>
                   </>
                 )}
+                </Suspense>
               </div>
             </div>
 

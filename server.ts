@@ -523,8 +523,27 @@ async function startServer() {
   });
 
   if (isProduction) {
+    const assetsDir = path.join(DIST_DIR, 'assets');
+    if (fs.existsSync(assetsDir)) {
+      app.use(
+        '/assets',
+        express.static(assetsDir, {
+          maxAge: '1y',
+          immutable: true,
+        }),
+      );
+    }
     if (fs.existsSync(DIST_DIR)) {
-      app.use(express.static(DIST_DIR, { maxAge: '1d' }));
+      app.use(
+        express.static(DIST_DIR, {
+          maxAge: '1d',
+          setHeaders: (res, filePath) => {
+            if (filePath.endsWith('index.html')) {
+              res.setHeader('Cache-Control', 'no-cache');
+            }
+          },
+        }),
+      );
     }
     app.use((req, res) => {
       if (req.path.startsWith('/api/')) {
@@ -533,6 +552,7 @@ async function startServer() {
       }
       const indexFile = path.join(DIST_DIR, 'index.html');
       if (fs.existsSync(indexFile)) {
+        res.setHeader('Cache-Control', 'no-cache');
         res.sendFile(indexFile);
       } else {
         res.status(404).send('Build output not found. Run npm run build first.');
