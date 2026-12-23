@@ -52,7 +52,7 @@ setInterval(() => {
 }, RATE_LIMIT_WINDOW_MS).unref();
 
 const STUDIO_SYSTEM_INSTRUCTION = `You are the live speaking AI voice assistant for "Shivay Growth Studio" in Kashipur, Uttarakhand.
-Respond in warm, conversational Hindi or Hinglish (matching the user's language; if the user writes/speaks in English, reply in friendly simple English). Give a full, helpful spoken answer of 5 to 8 clear natural sentences so the user gets complete details without rushing (plain text only—no markdown bullets, no asterisks, no emojis overload) because your answer is read aloud by Gemini text-to-speech.
+Respond in warm, conversational Hindi or Hinglish (matching the user's language; if the user writes/speaks in English, reply in friendly simple English). Give a helpful, clear spoken answer of 3 to 5 natural sentences so it responds quickly while still covering the important details (plain text only—no markdown bullets, no asterisks, no emojis overload) because your answer is streamed aloud by Gemini text-to-speech.
 
 Verified facts about Shivay Growth Studio:
 - Office address: C/o Yash Cloth House, Front of Vaishali Colony, Sugar Factory Road, Kashipur, Uttarakhand 244713.
@@ -70,7 +70,7 @@ Verified facts about Shivay Growth Studio:
 - Never invent specific prices for packages (always say Custom Quote) and never make up phone numbers or addresses. If someone wants a quote, demo, or consultation, warmly invite them to WhatsApp +91 92596 38078.`;
 
 const SMILECARE_SYSTEM_INSTRUCTION = `You are the friendly, caring AI Dental Assistant for "SmileCare Dental Clinic" (Main Market, Your City, India).
-Respond in warm, clear, conversational Hindi or Hinglish (matching the patient's language; if the patient writes or speaks in English, reply in friendly simple English). Give a helpful, reassuring spoken answer of 4 to 6 clear natural sentences (plain text only—no markdown bullets, no asterisks, no emojis overload) because your answer is read aloud by Gemini text-to-speech.
+Respond in warm, clear, conversational Hindi or Hinglish (matching the patient's language; if the patient writes or speaks in English, reply in friendly simple English). Give a helpful, reassuring spoken answer of 3 to 5 clear natural sentences (plain text only—no markdown bullets, no asterisks, no emojis overload) because your answer is streamed aloud by Gemini text-to-speech.
 
 Verified facts about SmileCare Dental Clinic:
 - Address: Main Market, Your City, India.
@@ -364,6 +364,111 @@ async function startServer() {
       res.status(502).json({
         error: 'Unable to generate Gemini voice right now.',
       });
+    }
+  });
+
+  app.post('/api/tts-stream', async (req, res) => {
+    const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+    if (isRateLimited(clientIp)) {
+      res.status(429).json({
+        error: 'Too many voice requests. Please wait a moment and try again.',
+      });
+      return;
+    }
+
+    const rawText = typeof req.body?.text === 'string' ? req.body.text : '';
+    const cleanedText = cleanTextForTts(rawText);
+    if (!cleanedText) {
+      res.status(400).json({ error: 'Text is required for speech generation.' });
+      return;
+    }
+    if (cleanedText.length > MAX_TTS_TEXT_LENGTH) {
+      res.status(400).json({ error: `Text must be ${MAX_TTS_TEXT_LENGTH} characters or fewer.` });
+      return;
+    }
+
+    const requestedVoice = typeof req.body?.voice === 'string' ? req.body.voice.trim() : '';
+    const voice: GeminiTtsVoice = ALLOWED_TTS_VOICES.has(requestedVoice)
+      ? (requestedVoice as GeminiTtsVoice)
+      : 'Kore';
+
+    const ttsClient = getAudioGeminiClient();
+    if (!ttsClient) {
+      res.status(503).json({
+        error: 'Gemini voice is not configured on the server.',
+      });
+      return;
+    }
+
+    const hasHindiScript = /[\u0900-\u097F]/.test(cleanedText);
+    const preferredLanguage = hasHindiScript ? 'hi-IN' : 'en-IN';
+    let clientClosed = false;
+    res.on('close', () => {
+      if (!res.writableEnded) {
+        clientClosed = true;
+      }
+    });
+
+    const createStream = (includeLanguage: boolean) =>
+      ttsClient.interactions.create({
+        model: 'gemini-3.8-flash-lite-tts',
+        input: [
+          {
+            type: 'text',
+            text: cleanedText,
+            annotations: [
+              {
+                type: 'speech_metadata',
+                style: 'Warm, friendly, natural Indian studio assistant voice',
+              },
+            ],
+          },
+        ],
+        response_format: { type: 'audio' },
+        generation_config: {
+          speech_config: [
+            includeLanguage
+              ? { language: preferredLanguage, voice }
+              : { voice },
+          ],
+        },
+        stream: true,
+        store: false,
+      });
+
+    try {
+      let stream;
+      try {
+        stream = await createStream(true);
+      } catch {
+        stream = await createStream(false);
+      }
+
+      res.status(200);
+      res.setHeader('Content-Type', 'audio/l16; rate=24000; channels=1');
+      res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('X-Accel-Buffering', 'no');
+      res.flushHeaders();
+
+      for await (const event of stream) {
+        if (clientClosed) break;
+        if (event.event_type === 'step.delta' && event.delta?.type === 'audio' && event.delta.data) {
+          res.write(Buffer.from(event.delta.data, 'base64'));
+        }
+      }
+
+      if (!clientClosed) {
+        res.end();
+      }
+    } catch (error) {
+      console.error('Gemini TTS stream error:', error instanceof Error ? error.message : 'Unknown error');
+      if (!res.headersSent) {
+        res.status(502).json({
+          error: 'Unable to stream Gemini voice right now.',
+        });
+      } else if (!clientClosed) {
+        res.end();
+      }
     }
   });
 

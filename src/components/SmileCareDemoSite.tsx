@@ -15,6 +15,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
+import { GeminiVoice, GeminiVoiceStreamPlayer } from '../utils/geminiVoice';
 
 interface SmileCareDemoSiteProps {
   onSubmitToBot: (
@@ -56,7 +57,6 @@ interface BrowserSpeechRecognition {
 }
 
 type SpeechRecognitionConstructor = new () => BrowserSpeechRecognition;
-type GeminiVoice = 'Kore' | 'Puck';
 
 function getSpeechRecognitionCtor(): SpeechRecognitionConstructor | null {
   if (typeof window === 'undefined') return null;
@@ -65,24 +65,6 @@ function getSpeechRecognitionCtor(): SpeechRecognitionConstructor | null {
     webkitSpeechRecognition?: SpeechRecognitionConstructor;
   };
   return win.SpeechRecognition || win.webkitSpeechRecognition || null;
-}
-
-function cleanTextForSpeech(raw: string): string {
-  return raw
-    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}]/gu, ' ')
-    .replace(/[·•|*_`#]/g, ', ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function base64ToBlobUrl(base64: string, mimeType: string): string {
-  const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  const blob = new Blob([bytes], { type: mimeType || 'audio/wav' });
-  return URL.createObjectURL(blob);
 }
 
 const SERVICES_LIST = [
@@ -156,15 +138,20 @@ export function SmileCareDemoSite({ onSubmitToBot }: SmileCareDemoSiteProps) {
   ]);
 
   const aiScrollRef = useRef<HTMLDivElement | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const ttsCacheRef = useRef<Map<string, string>>(new Map());
-  const ttsReqIdRef = useRef(0);
+  const voicePlayerRef = useRef<GeminiVoiceStreamPlayer | null>(null);
   const recognitionRef = useRef<BrowserSpeechRecognition | null>(null);
   const silenceTimerRef = useRef<number | null>(null);
   const maxListenTimerRef = useRef<number | null>(null);
   const latestTranscriptRef = useRef('');
 
   const speechRecognitionSupported = getSpeechRecognitionCtor() !== null;
+
+  function getVoicePlayer(): GeminiVoiceStreamPlayer {
+    if (!voicePlayerRef.current) {
+      voicePlayerRef.current = new GeminiVoiceStreamPlayer();
+    }
+    return voicePlayerRef.current;
+  }
 
   function clearListenTimers() {
     if (silenceTimerRef.current !== null) {
@@ -178,113 +165,45 @@ export function SmileCareDemoSite({ onSubmitToBot }: SmileCareDemoSiteProps) {
   }
 
   function stopSpeaking() {
-    ttsReqIdRef.current += 1;
-    if (audioRef.current) {
-      try {
-        audioRef.current.pause();
-        audioRef.current.currentTime = 0;
-      } catch {
-        // Ignore media reset quirk
-      }
-      audioRef.current = null;
-    }
+    voicePlayerRef.current?.stop();
     setLoadingAudioMsgId(null);
     setIsSpeaking(false);
     setSpeakingMsgId(null);
   }
 
   async function speakText(rawText: string, msgId?: string, voiceOverride?: GeminiVoice) {
-    const spokenText = cleanTextForSpeech(rawText);
-    if (!spokenText) return;
-
-    stopSpeaking();
     setAiStatusNote(null);
-
-    const reqId = ttsReqIdRef.current;
     const voice = voiceOverride ?? selectedVoice;
-    const cacheKey = `${voice}:${spokenText}`;
+    const player = getVoicePlayer();
+    player.unlock();
 
-    const playUrl = async (url: string) => {
-      if (ttsReqIdRef.current !== reqId) return;
-      const audio = new Audio(url);
-      audioRef.current = audio;
-
-      audio.onended = () => {
-        if (ttsReqIdRef.current !== reqId) return;
-        audioRef.current = null;
+    await player.speak(rawText, voice, {
+      onLoading: () => {
+        setLoadingAudioMsgId(msgId ?? null);
         setIsSpeaking(false);
         setSpeakingMsgId(null);
-      };
-      audio.onerror = () => {
-        if (ttsReqIdRef.current !== reqId) return;
-        audioRef.current = null;
-        setIsSpeaking(false);
-        setSpeakingMsgId(null);
-        setAiStatusNote('ऑडियो प्ले करने में दिक्कत आई — कृपया दोबारा "सुनें" दबाएँ।');
-      };
-
-      try {
-        await audio.play();
-        if (ttsReqIdRef.current !== reqId) {
-          audio.pause();
-          return;
-        }
+      },
+      onPlaying: () => {
         setLoadingAudioMsgId(null);
         setIsSpeaking(true);
         setSpeakingMsgId(msgId ?? null);
-      } catch {
-        if (ttsReqIdRef.current !== reqId) return;
-        audioRef.current = null;
+      },
+      onEnded: () => {
         setLoadingAudioMsgId(null);
         setIsSpeaking(false);
         setSpeakingMsgId(null);
-        setAiStatusNote('आवाज़ सुनने के लिए मैसेज के नीचे "सुनें" बटन टैप करें।');
-      }
-    };
-
-    const cachedUrl = ttsCacheRef.current.get(cacheKey);
-    if (cachedUrl) {
-      await playUrl(cachedUrl);
-      return;
-    }
-
-    setLoadingAudioMsgId(msgId ?? null);
-    try {
-      const response = await fetch('/api/tts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: spokenText, voice }),
-      });
-
-      if (ttsReqIdRef.current !== reqId) return;
-
-      if (!response.ok) {
+      },
+      onError: (msg) => {
         setLoadingAudioMsgId(null);
-        setAiStatusNote('Gemini आवाज़ अभी उपलब्ध नहीं है — कृपया थोड़ी देर बाद दोबारा कोशिश करें।');
-        return;
-      }
-
-      const data = (await response.json()) as { audioBase64?: string; mimeType?: string };
-      if (!data.audioBase64) {
-        setLoadingAudioMsgId(null);
-        setAiStatusNote('Gemini ऑडियो प्राप्त नहीं हुआ — कृपया दोबारा कोशिश करें।');
-        return;
-      }
-
-      const blobUrl = base64ToBlobUrl(data.audioBase64, data.mimeType || 'audio/wav');
-      ttsCacheRef.current.set(cacheKey, blobUrl);
-      await playUrl(blobUrl);
-    } catch {
-      if (ttsReqIdRef.current !== reqId) return;
-      setLoadingAudioMsgId(null);
-      setAiStatusNote('वॉइस सर्वर से संपर्क नहीं हो पाया — इंटरनेट जाँचकर दोबारा प्रयास करें।');
-    }
+        setIsSpeaking(false);
+        setSpeakingMsgId(null);
+        setAiStatusNote(msg);
+      },
+    });
   }
 
   useEffect(() => {
-    const cache = ttsCacheRef.current;
     return () => {
-      ttsReqIdRef.current += 1;
       clearListenTimers();
       if (recognitionRef.current) {
         try {
@@ -293,18 +212,8 @@ export function SmileCareDemoSite({ onSubmitToBot }: SmileCareDemoSiteProps) {
           // Ignore
         }
       }
-      if (audioRef.current) {
-        try {
-          audioRef.current.pause();
-        } catch {
-          // Ignore
-        }
-        audioRef.current = null;
-      }
-      for (const url of cache.values()) {
-        URL.revokeObjectURL(url);
-      }
-      cache.clear();
+      voicePlayerRef.current?.dispose();
+      voicePlayerRef.current = null;
     };
   }, []);
 
@@ -317,6 +226,10 @@ export function SmileCareDemoSite({ onSubmitToBot }: SmileCareDemoSiteProps) {
   async function handleAskClinicAi(overrideText?: string, forceSpeak?: boolean) {
     const query = (overrideText ?? aiInput).trim();
     if (!query || isAiThinking) return;
+
+    if (forceSpeak ?? voiceEnabled) {
+      getVoicePlayer().unlock();
+    }
 
     setAiStatusNote(null);
     const userMsg = { id: `sc-u-${Date.now()}`, sender: 'user' as const, text: query };
@@ -422,7 +335,7 @@ export function SmileCareDemoSite({ onSubmitToBot }: SmileCareDemoSiteProps) {
           }
           silenceTimerRef.current = window.setTimeout(() => {
             finalizeVoiceCapture();
-          }, 2800);
+          }, 1500);
         }
       };
 
