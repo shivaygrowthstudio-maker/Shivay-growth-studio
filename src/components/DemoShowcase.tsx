@@ -279,16 +279,16 @@ export function DemoShowcase({ onSelectDemo, theme = 'dark' }: DemoShowcaseProps
                   setQuery(e.target.value);
                   setStageIndex(0);
                 }}
-                placeholder="Search Demo 34, home service, 29..."
+                placeholder="Search by name, demo #, or industry..."
                 aria-label="Search business demos"
-                className="h-11 w-full rounded-xl border border-[#e6d8bd] bg-white pr-9 pl-10 text-base text-[#211715] placeholder:text-[#786b5e] focus:border-[#8a6016] focus:outline-none sm:text-sm dark:border-white/10 dark:bg-[#0d1426] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-blue-500"
+                className="h-11 w-full rounded-xl border border-[#e6d8bd] bg-white pr-10 pl-10 text-base text-[#211715] placeholder:text-[#786b5e] focus:border-[#8a6016] focus:outline-none sm:text-sm dark:border-white/10 dark:bg-[#0d1426] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-blue-500"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
                   aria-label="Clear search"
-                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-1 text-[#6b5d50] hover:text-[#35100f] dark:text-slate-400 dark:hover:text-white"
+                  className="absolute top-1/2 right-1.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#6b5d50] hover:bg-[#faf5ec] hover:text-[#35100f] dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-white"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -323,7 +323,7 @@ export function DemoShowcase({ onSelectDemo, theme = 'dark' }: DemoShowcaseProps
                 <button
                   type="button"
                   onClick={() => setAutoSpin((prev) => !prev)}
-                  className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-[#d9c39b] bg-white px-3 text-xs font-semibold text-[#35100f] transition-colors hover:bg-[#faf5ec] dark:border-white/15 dark:bg-[#131d36] dark:text-slate-200 dark:hover:bg-[#1b2847]"
+                  className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-[#d9c39b] bg-white px-3 text-xs font-semibold text-[#35100f] transition-colors hover:bg-[#faf5ec] sm:h-9 dark:border-white/15 dark:bg-[#131d36] dark:text-slate-200 dark:hover:bg-[#1b2847]"
                 >
                   {autoSpin ? (
                     <>
@@ -342,7 +342,7 @@ export function DemoShowcase({ onSelectDemo, theme = 'dark' }: DemoShowcaseProps
                   onClick={() =>
                     setStageIndex((prev) => (prev > 0 ? prev - 1 : filteredDemos.length - 1))
                   }
-                  className="btn-3d-tactile flex h-9 w-9 items-center justify-center rounded-lg bg-[#35100f] text-white hover:bg-[#4d1816] dark:bg-blue-600 dark:hover:bg-blue-500"
+                  className="btn-3d-tactile flex h-10 w-10 items-center justify-center rounded-lg bg-[#35100f] text-white hover:bg-[#4d1816] dark:bg-blue-600 dark:hover:bg-blue-500"
                   aria-label="Previous demo in 3D carousel"
                 >
                   <ChevronLeft className="h-5 w-5" />
@@ -352,7 +352,7 @@ export function DemoShowcase({ onSelectDemo, theme = 'dark' }: DemoShowcaseProps
                   onClick={() =>
                     setStageIndex((prev) => (prev < filteredDemos.length - 1 ? prev + 1 : 0))
                   }
-                  className="btn-3d-tactile flex h-9 w-9 items-center justify-center rounded-lg bg-[#35100f] text-white hover:bg-[#4d1816] dark:bg-blue-600 dark:hover:bg-blue-500"
+                  className="btn-3d-tactile flex h-10 w-10 items-center justify-center rounded-lg bg-[#35100f] text-white hover:bg-[#4d1816] dark:bg-blue-600 dark:hover:bg-blue-500"
                   aria-label="Next demo in 3D carousel"
                 >
                   <ChevronRight className="h-5 w-5" />
@@ -378,7 +378,7 @@ export function DemoShowcase({ onSelectDemo, theme = 'dark' }: DemoShowcaseProps
                   );
                 }
               }}
-              className="stage-perspective-3d relative z-10 flex min-h-[480px] items-center justify-center px-4 py-10 touch-pan-y sm:min-h-[680px]"
+              className="stage-perspective-3d relative z-10 flex min-h-[450px] items-center justify-center px-4 py-8 touch-pan-y sm:min-h-[680px] sm:py-10"
             >
               {coverflowCards.map(({ offset, idx, demo }) => {
                 const isCenter = offset === 0;

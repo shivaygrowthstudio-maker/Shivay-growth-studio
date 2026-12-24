@@ -84,12 +84,12 @@ export function Footer({
             <h4 className="font-display text-sm font-bold text-[#f1d89b] dark:text-white">
               Company
             </h4>
-            <ul className="mt-3 space-y-2 text-xs text-[#d3c5b6] dark:text-slate-400">
-              <li><a href="#home" className="hover:text-white">Home</a></li>
-              <li><a href="#about" className="hover:text-white">About Us</a></li>
-              <li><a href="#process" className="hover:text-white">Our Process</a></li>
-              <li><a href="#work" className="hover:text-white">Our Work</a></li>
-              <li><a href="#demos" className="hover:text-white">Live Demos</a></li>
+            <ul className="mt-3 space-y-1 text-xs text-[#d3c5b6] dark:text-slate-400">
+              <li><a href="#home" className="inline-flex min-h-8 items-center hover:text-white">Home</a></li>
+              <li><a href="#about" className="inline-flex min-h-8 items-center hover:text-white">About Us</a></li>
+              <li><a href="#process" className="inline-flex min-h-8 items-center hover:text-white">Our Process</a></li>
+              <li><a href="#work" className="inline-flex min-h-8 items-center hover:text-white">Our Work</a></li>
+              <li><a href="#demos" className="inline-flex min-h-8 items-center hover:text-white">Live Demos</a></li>
             </ul>
           </div>
 
@@ -97,12 +97,12 @@ export function Footer({
             <h4 className="font-display text-sm font-bold text-[#f1d89b] dark:text-white">
               Services
             </h4>
-            <ul className="mt-3 space-y-2 text-xs text-[#d3c5b6] dark:text-slate-400">
-              <li><a href="#solutions" className="hover:text-white">Social Media Management</a></li>
-              <li><a href="#solutions" className="hover:text-white">Meta &amp; Google Ads</a></li>
-              <li><a href="#solutions" className="hover:text-white">Local SEO &amp; Maps</a></li>
-              <li><a href="#solutions" className="hover:text-white">Website Development</a></li>
-              <li><a href="#pricing" className="hover:text-white">Growth Packages</a></li>
+            <ul className="mt-3 space-y-1 text-xs text-[#d3c5b6] dark:text-slate-400">
+              <li><a href="#solutions" className="inline-flex min-h-8 items-center hover:text-white">Social Media Management</a></li>
+              <li><a href="#solutions" className="inline-flex min-h-8 items-center hover:text-white">Meta &amp; Google Ads</a></li>
+              <li><a href="#solutions" className="inline-flex min-h-8 items-center hover:text-white">Local SEO &amp; Maps</a></li>
+              <li><a href="#solutions" className="inline-flex min-h-8 items-center hover:text-white">Website Development</a></li>
+              <li><a href="#pricing" className="inline-flex min-h-8 items-center hover:text-white">Growth Packages</a></li>
             </ul>
           </div>
 
@@ -125,7 +125,7 @@ export function Footer({
               </li>
               <li>
                 <span className="text-[11px] text-[#a99b8d] block">Official Email:</span>
-                <a href={`mailto:${STUDIO_EMAIL}`} className="hover:text-white">
+                <a href={`mailto:${STUDIO_EMAIL}`} className="break-all hover:text-white">
                   {STUDIO_EMAIL}
                 </a>
               </li>
@@ -142,18 +142,18 @@ export function Footer({
                   <span>Google Maps Directions</span>
                 </a>
               </li>
-              <li className="flex flex-wrap gap-4 pt-1 border-t border-white/10">
+              <li className="flex flex-wrap gap-4 border-t border-white/10 pt-2">
                 <button
                   type="button"
                   onClick={() => onChangeLanguage(language === 'hi' ? 'en' : 'hi')}
-                  className="font-semibold text-[#f1d89b] hover:underline dark:text-sky-400"
+                  className="inline-flex min-h-9 items-center font-semibold text-[#f1d89b] hover:underline dark:text-sky-400"
                 >
                   {language === 'hi' ? 'Switch to English' : 'हिंदी में देखें'}
                 </button>
                 <button
                   type="button"
                   onClick={() => onChangeTheme(theme === 'dark' ? 'light' : 'dark')}
-                  className="font-semibold text-[#f1d89b] hover:underline dark:text-sky-400"
+                  className="inline-flex min-h-9 items-center font-semibold text-[#f1d89b] hover:underline dark:text-sky-400"
                 >
                   {theme === 'dark' ? 'Light Theme' : 'Dark Theme'}
                 </button>

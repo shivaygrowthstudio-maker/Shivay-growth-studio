@@ -337,7 +337,7 @@ export function DemoPreviewModal({
           <button
             type="button"
             onClick={() => setMobilePanel('web')}
-            className={`rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
+            className={`min-h-10 rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
               mobilePanel === 'web'
                 ? 'bg-[#35100f] text-[#f5dfb1] dark:bg-blue-600 dark:text-white'
                 : 'text-[#473933] dark:text-slate-300'
@@ -348,7 +348,7 @@ export function DemoPreviewModal({
           <button
             type="button"
             onClick={() => setMobilePanel('whatsapp')}
-            className={`rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
+            className={`min-h-10 rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
               mobilePanel === 'whatsapp'
                 ? 'bg-[#128c4b] text-white dark:bg-emerald-600'
                 : 'text-[#473933] dark:text-slate-300'
@@ -371,7 +371,7 @@ export function DemoPreviewModal({
             } bg-[#faf5ec] p-3 sm:p-5 dark:bg-[#070b14]`}
           >
             <div className="mb-3 flex items-center justify-between gap-2">
-              <span className="text-xs font-bold tracking-wider text-[#8a6016] dark:text-sky-400">
+              <span className="min-w-0 truncate text-xs font-bold tracking-wider text-[#8a6016] dark:text-sky-400">
                 {demo.microSite === 'homeservice'
                   ? 'Shivay HomeCare Services — Fixed Rate Card, 60-Min Slot & Booking'
                   : demo.microSite === 'realestate'

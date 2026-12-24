@@ -73,7 +73,7 @@ export function ServicesAndProcess({ language }: ServicesAndProcessProps) {
                         />
                       </div>
 
-                      <div className="card-depth-z-sm p-6 pb-0">
+                      <div className="card-depth-z-sm p-5 pb-0 sm:p-6 sm:pb-0">
                         <div className="flex items-center gap-2.5">
                           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#c9a45c]/60 bg-[#35100f] font-display text-xs font-extrabold text-[#f5dfb1] tabular-nums dark:border-blue-400/40 dark:bg-blue-950 dark:text-sky-300">
                             {String(service.number).padStart(2, '0')}
@@ -88,7 +88,7 @@ export function ServicesAndProcess({ language }: ServicesAndProcessProps) {
                       </div>
                     </div>
 
-                    <ul className="mt-5 space-y-1.5 border-t border-[#e6d8bd] p-6 pt-4 text-xs text-[#6b5d50] dark:border-white/10 dark:text-slate-400">
+                    <ul className="mt-5 space-y-1.5 border-t border-[#e6d8bd] p-5 pt-4 text-xs text-[#6b5d50] sm:p-6 sm:pt-4 dark:border-white/10 dark:text-slate-400">
                       {service.bullets.map((item) => (
                         <li key={item} className="flex items-start gap-1.5">
                           <span className="text-[#8a6016] dark:text-sky-400">·</span>
@@ -163,14 +163,11 @@ export function ServicesAndProcess({ language }: ServicesAndProcessProps) {
           <div className="stage-perspective-3d mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS_STEPS.map((step) => (
               <Tilt3D key={step.number} maxTilt={8} scale={1.03} liftZ={16} className="h-full">
-                <div className="demo-card-3d-rim preserve-3d flex h-full flex-col justify-between rounded-2xl border border-[#e6d8bd] bg-white p-6 dark:border-white/10 dark:bg-[#0d1426]">
+                <div className="demo-card-3d-rim preserve-3d flex h-full flex-col justify-between rounded-2xl border border-[#e6d8bd] bg-white p-5 sm:p-6 dark:border-white/10 dark:bg-[#0d1426]">
                   <div>
-                    <div className="card-depth-z-md flex items-center justify-between">
+                    <div className="card-depth-z-md flex items-center">
                       <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 font-display text-xl font-extrabold text-[#8a6016] shadow-inner dark:border-sky-400/30 dark:bg-sky-400/10 dark:text-sky-300">
                         {step.number}
-                      </span>
-                      <span className="text-[11px] font-bold text-[#8a6016]/80 dark:text-sky-400/80">
-                        Stage {step.number}
                       </span>
                     </div>
                     <h3 className="card-depth-z-sm mt-4 font-display text-lg font-bold text-[#35100f] dark:text-white">

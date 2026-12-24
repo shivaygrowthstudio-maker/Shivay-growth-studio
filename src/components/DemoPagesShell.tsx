@@ -52,7 +52,7 @@ export function DemoPageNav({ demo, activePage, onSelectPage }: DemoPageNavProps
             type="button"
             onClick={() => onSelectPage(page.id)}
             aria-current={active ? 'page' : undefined}
-            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-colors sm:px-3 sm:text-xs ${
+            className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-colors sm:px-3 sm:text-xs ${
               active
                 ? 'bg-white text-slate-900 shadow-xs'
                 : 'text-white/85 hover:bg-white/15 hover:text-white'

@@ -71,7 +71,7 @@ export function PitchGuideModal({
             type="button"
             onClick={onClose}
             aria-label="Close pitch guide modal"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 text-white transition-colors hover:bg-white/10"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/20 text-white transition-colors hover:bg-white/10"
           >
             <X className="h-5 w-5" />
           </button>
@@ -134,7 +134,7 @@ export function PitchGuideModal({
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#128c4b] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0f7540] dark:bg-emerald-600 dark:hover:bg-emerald-500"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#128c4b] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0f7540] dark:bg-emerald-600 dark:hover:bg-emerald-500"
           >
             <span>WhatsApp पर बात करें</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -4,7 +4,6 @@
  */
 
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { Sparkles } from 'lucide-react';
 import { BUSINESS_DEMOS, BusinessDemo, Language, PricingPlan } from './data/demos';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -120,37 +119,33 @@ export default function App() {
         />
 
         {/* 3D WebApp Interactive Studio */}
-        <section id="studio3d" className="relative scroll-mt-20 py-12 md:py-16">
+        <section id="studio3d" className="relative scroll-mt-16 py-12 sm:py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="mb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-amber-700 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-300">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <span>
-                    {language === 'hi' ? 'इंटरैक्टिव 3D वेबऐप प्लैटफ़ॉर्म' : 'Interactive 3D WebApp Experience'}
-                  </span>
-                </div>
-                <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#211715] dark:text-white sm:text-3xl lg:text-4xl">
+            <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-2xl">
+                <p className="text-xs font-semibold tracking-wider text-[#8a6016] dark:text-sky-400">
+                  {language === 'hi' ? 'इंटरैक्टिव 3D वेबऐप प्लैटफ़ॉर्म' : 'Interactive 3D WebApp Experience'}
+                </p>
+                <h2 className="mt-2 text-balance font-display text-2xl font-bold tracking-tight text-[#35100f] sm:text-3xl lg:text-4xl dark:text-white">
                   {language === 'hi' ? (
                     <>
-                      3D वेबऐप <span className="text-[#9a2b27] dark:text-amber-400">स्टूडियो हब</span>
+                      3D वेबऐप <span className="text-[#8a6016] dark:text-amber-400">स्टूडियो हब</span>
                     </>
                   ) : (
                     <>
-                      3D WebApp <span className="text-[#9a2b27] dark:text-amber-400">Studio Campus</span>
+                      3D WebApp <span className="text-[#8a6016] dark:text-amber-400">Studio Campus</span>
                     </>
                   )}
                 </h2>
-                <p className="mt-1 text-sm text-[#5d4d42] dark:text-slate-300 max-w-2xl">
+                <p className="mt-2 text-sm leading-relaxed text-[#473933] dark:text-slate-300">
                   {language === 'hi'
                     ? '3D मॉडल को घुमाएं, ज़ूम करें, 5 बिज़नेस हब्स (Food, Fashion, Education, Automation, Healthcare) एक्सप्लोर करें और सीधा लाइव डेमो खोलें।'
-                    : 'Orbit & inspect the 3D studio world, explore our 5 business hubs with real-time exploded views, camera presets, and instant demo launches.'}
+                    : 'Orbit and inspect the 3D studio world, explore 5 business hubs with camera presets, and launch live demos directly.'}
                 </p>
               </div>
-              <div className="flex items-center gap-2 text-xs text-[#6e5d50] dark:text-slate-400">
-                <span className="inline-block h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>WebGL 3D Accelerated • Real-Time Lighting & Shaders</span>
-              </div>
+              <p className="shrink-0 text-xs font-medium text-[#6e5d50] dark:text-slate-400">
+                WebGL 3D · Touch &amp; Mouse Orbit
+              </p>
             </div>
 
             <Suspense

@@ -638,29 +638,29 @@ export function HeroSection({
                 : 'Shivay Growth Studio is a digital marketing and web agency helping local businesses grow online. Social media, Meta & Google ads, local SEO, websites, and WhatsApp automation — all in one place.'}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            <div className="mt-7 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
 
               <a
                 href="#studio3d"
-                className="btn-3d-gold inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-amber-600 via-amber-500 to-[#c9a45c] px-5 py-3 text-sm font-bold text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+                className="btn-3d-gold inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 via-amber-500 to-[#c9a45c] px-3.5 py-3 text-xs font-bold text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 sm:whitespace-nowrap sm:px-5 sm:text-sm"
               >
-                <Sparkles className="h-4 w-4 animate-spin-slow" aria-hidden="true" />
-                <span>{language === 'hi' ? '3D वेबऐप एक्सप्लोर करें' : 'Explore 3D WebApp'}</span>
+                <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{language === 'hi' ? '3D वेबऐप देखें' : 'Explore 3D WebApp'}</span>
               </a>
 
               <a
                 href="#contact"
-                className="btn-3d-tactile inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-[#35100f] px-5 py-3 text-sm font-semibold text-[#f5dfb1] shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35100f] dark:bg-blue-600 dark:text-white dark:btn-3d-blue dark:focus-visible:outline-blue-400"
+                className="btn-3d-tactile inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#35100f] px-3.5 py-3 text-xs font-semibold text-[#f5dfb1] shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35100f] sm:gap-2 sm:whitespace-nowrap sm:px-5 sm:text-sm dark:bg-blue-600 dark:text-white dark:btn-3d-blue dark:focus-visible:outline-blue-400"
               >
                 <span>
                   {language === 'hi' ? 'फ्री कंसल्टेशन' : 'Book Consultation'}
                 </span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
 
               <a
                 href="#demos"
-                className="card-3d-slab inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl border border-[#d9c7a3] bg-white px-4 py-3 text-sm font-semibold text-[#35100f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35100f] dark:border-white/15 dark:bg-white/[0.03] dark:text-slate-200 dark:hover:text-white dark:focus-visible:outline-blue-400"
+                className="card-3d-slab inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#d9c7a3] bg-white px-3.5 py-3 text-xs font-semibold text-[#35100f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35100f] sm:whitespace-nowrap sm:px-4 sm:text-sm dark:border-white/15 dark:bg-white/[0.03] dark:text-slate-200 dark:hover:text-white dark:focus-visible:outline-blue-400"
               >
                 <span>{language === 'hi' ? 'लाइव डेमो' : 'Explore Demos'}</span>
               </a>
@@ -668,18 +668,18 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onOpenWhatsappBot}
-                className="btn-3d-tactile inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-[#128c4b] px-4 py-3 text-sm font-semibold text-white shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128c4b] dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                className="btn-3d-tactile inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-3.5 py-3 text-xs font-semibold text-white shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128c4b] sm:whitespace-nowrap sm:px-4 sm:text-sm dark:bg-emerald-600 dark:hover:bg-emerald-500"
               >
-                <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{language === 'hi' ? 'WhatsApp बॉट' : 'WhatsApp Bot'}</span>
               </button>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-4 text-xs font-semibold">
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2.5 text-xs font-semibold">
               <button
                 type="button"
                 onClick={onOpenPitchGuide}
-                className="inline-flex items-center gap-1.5 text-[#8a6016] hover:underline dark:text-sky-400"
+                className="inline-flex min-h-9 items-center gap-1.5 text-[#8a6016] hover:underline dark:text-sky-400"
               >
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
                 <span>{language === 'hi' ? 'क्लाइंट पिच गाइड' : 'Client Pitch Guide'}</span>
@@ -689,22 +689,22 @@ export function HeroSection({
                 href={whatsappDirect}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[#12733e] hover:underline dark:text-emerald-400"
+                className="inline-flex min-h-9 items-center gap-1 text-[#12733e] hover:underline dark:text-emerald-400"
               >
                 <span>Direct WhatsApp</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
 
-              {/* YouTube & Instagram handle chips */}
-              <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
+              {/* Unboxed YouTube & Instagram links */}
+              <div className="flex flex-wrap items-center gap-4 sm:ml-auto">
                 <a
                   href={STUDIO_YOUTUBE}
                   target="_blank"
                   rel="noopener noreferrer"
                   title={`YouTube: ${STUDIO_YOUTUBE_HANDLE}`}
-                  className="inline-flex items-center gap-1 rounded-md bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 px-2.5 py-1 text-red-700 dark:text-red-300 hover:bg-red-100 transition-colors"
+                  className="inline-flex min-h-9 items-center gap-1.5 text-[#5b4d42] transition-colors hover:text-red-600 hover:underline dark:text-slate-300 dark:hover:text-red-400"
                 >
-                  <Youtube className="h-3.5 w-3.5 text-red-600" />
+                  <Youtube className="h-3.5 w-3.5 text-red-600 dark:text-red-400" />
                   <span>{STUDIO_YOUTUBE_HANDLE}</span>
                 </a>
 
@@ -713,9 +713,9 @@ export function HeroSection({
                   target="_blank"
                   rel="noopener noreferrer"
                   title={`Instagram: ${STUDIO_INSTAGRAM_HANDLE}`}
-                  className="inline-flex items-center gap-1 rounded-md bg-pink-50 dark:bg-pink-950/40 border border-pink-200 dark:border-pink-900/50 px-2.5 py-1 text-pink-700 dark:text-pink-300 hover:bg-pink-100 transition-colors"
+                  className="inline-flex min-h-9 items-center gap-1.5 text-[#5b4d42] transition-colors hover:text-pink-600 hover:underline dark:text-slate-300 dark:hover:text-pink-400"
                 >
-                  <Instagram className="h-3.5 w-3.5 text-pink-600" />
+                  <Instagram className="h-3.5 w-3.5 text-pink-600 dark:text-pink-400" />
                   <span>{STUDIO_INSTAGRAM_HANDLE}</span>
                 </a>
               </div>
@@ -735,9 +735,8 @@ export function HeroSection({
                         Live AI Agent &amp; Digital Stack
                       </p>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                      <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 animate-pulse" />
-                      <span>Kashipur Studio</span>
+                    <span className="shrink-0 whitespace-nowrap text-xs font-medium text-[#6b5d50] dark:text-slate-400">
+                      Kashipur Studio
                     </span>
                   </div>
 
@@ -782,7 +781,7 @@ export function HeroSection({
                                   ? 'bg-red-500 animate-ping'
                                   : isSpeaking || loadingAudioMsgId !== null
                                     ? 'bg-amber-500 animate-pulse'
-                                    : 'bg-emerald-500 animate-pulse'
+                                    : 'bg-emerald-500'
                               }`}
                             />
                             <span>Shivay AI · Gemini Voice</span>
@@ -800,7 +799,7 @@ export function HeroSection({
                                 }
                               }}
                               title="Switch Gemini Voice (Kore / Puck)"
-                              className="inline-flex items-center gap-1 rounded-full border border-[#d9c39b] bg-white px-2 py-0.5 text-[10px] font-bold text-[#35100f] hover:border-amber-500 dark:border-white/15 dark:bg-[#111b33] dark:text-sky-300"
+                              className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-[#d9c39b] bg-white px-2.5 py-1 text-[11px] font-bold text-[#35100f] hover:border-amber-500 dark:border-white/15 dark:bg-[#111b33] dark:text-sky-300"
                             >
                               <span>{selectedVoice === 'Kore' ? 'Kore' : 'Puck'}</span>
                             </button>
@@ -808,7 +807,7 @@ export function HeroSection({
                               <button
                                 type="button"
                                 onClick={stopSpeaking}
-                                className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-[#8a6016] hover:bg-amber-500/25 dark:text-amber-300"
+                                className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-[#8a6016] hover:bg-amber-500/25 dark:text-amber-300"
                               >
                                 <Square className="h-2.5 w-2.5 fill-current" />
                                 <span>रोकें</span>
@@ -828,7 +827,7 @@ export function HeroSection({
                               }}
                               aria-pressed={voiceEnabled}
                               title={voiceEnabled ? 'Gemini Voice Auto-Speak On (Click to Mute)' : 'Muted (Click to Enable Gemini Voice)'}
-                              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold transition-colors ${
+                              className={`inline-flex min-h-8 items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-colors ${
                                 voiceEnabled
                                   ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300'
                                   : 'border-slate-300 bg-slate-100 text-slate-600 hover:bg-slate-200 dark:border-white/15 dark:bg-white/5 dark:text-slate-300'
@@ -836,12 +835,12 @@ export function HeroSection({
                             >
                               {voiceEnabled ? (
                                 <>
-                                  <Volume2 className="h-3 w-3" />
+                                  <Volume2 className="h-3.5 w-3.5" />
                                   <span>बोलना चालू</span>
                                 </>
                               ) : (
                                 <>
-                                  <VolumeX className="h-3 w-3" />
+                                  <VolumeX className="h-3.5 w-3.5" />
                                   <span>म्यूट</span>
                                 </>
                               )}
@@ -949,7 +948,7 @@ export function HeroSection({
                               key={chip.label}
                               type="button"
                               onClick={() => handleSendHeroAgent(chip.query, true)}
-                              className="min-h-8 shrink-0 whitespace-nowrap rounded-full border border-[#d9c39b] bg-white px-3 py-1 text-[11px] font-semibold text-[#35100f] transition-colors hover:border-amber-500 hover:bg-amber-50 dark:border-white/10 dark:bg-[#111b33] dark:text-slate-200"
+                              className="min-h-9 shrink-0 whitespace-nowrap rounded-lg border border-[#d9c39b] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#35100f] transition-colors hover:border-amber-500 hover:bg-amber-50 dark:border-white/10 dark:bg-[#111b33] dark:text-slate-200"
                             >
                               {chip.label}
                             </button>
@@ -997,9 +996,9 @@ export function HeroSection({
                             type="text"
                             value={agentInput}
                             onChange={(e) => setAgentInput(e.target.value)}
-                            placeholder={isListening ? 'बोलिए, मैं सुन रहा हूँ...' : 'बोलकर या लिखकर कुछ भी पूछें...'}
+                            placeholder={isListening ? 'बोलिए, सुन रहा हूँ...' : 'बोलें या पूछें...'}
                             aria-label="Ask Shivay Voice AI Agent"
-                            className="h-10 min-w-0 flex-1 rounded-lg border border-[#e6d8bd] bg-white px-2.5 text-base text-[#211715] placeholder:text-[#8d7d6e] focus:border-[#8a6016] focus:outline-none sm:text-xs dark:border-white/10 dark:bg-[#070b14] dark:text-white dark:focus:border-blue-500"
+                            className="h-10 min-w-0 flex-1 rounded-lg border border-[#e6d8bd] bg-white px-3 text-base text-[#211715] placeholder:text-[#8d7d6e] focus:border-[#8a6016] focus:outline-none sm:text-xs dark:border-white/10 dark:bg-[#070b14] dark:text-white dark:focus:border-blue-500"
                           />
                           <button
                             type="submit"

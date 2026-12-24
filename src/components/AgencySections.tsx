@@ -52,9 +52,140 @@ function getWorkIcon(id: string) {
   }
 }
 
+interface FeaturedPortfolioBanner {
+  id: string;
+  demoId: number;
+  category: string;
+  title: string;
+  subtitle: string;
+  imageSrc: string;
+  alt: string;
+  containImage?: boolean;
+  featured?: boolean;
+}
+
+const FEATURED_PORTFOLIO_BANNERS: FeaturedPortfolioBanner[] = [
+  {
+    id: 'yash-cloth',
+    demoId: 35,
+    category: 'Fashion & Clothing Store',
+    title: 'Yash Cloth House',
+    subtitle:
+      "Sugar Factory Road, Vaishali Colony, Kashipur · Men's Wear, Women's Wear, Kids Wear, Fabrics & Stitching",
+    imageSrc: STUDIO_IMAGES.yashClothBanner,
+    alt: 'Yash Cloth House — Fashion for Everyone Always',
+    featured: true,
+  },
+  {
+    id: 'aanchal-bridal',
+    demoId: 7,
+    category: 'Fashion & Bridal Boutique',
+    title: 'Aanchal — The Designer Bridal Gallery',
+    subtitle:
+      'Main Market, Kashipur · Designer Bridal Lehengas, Cocktail Gowns, Trousseau & VIP Bridal Trials',
+    imageSrc: STUDIO_IMAGES.aanchalStorefront,
+    alt: 'Aanchal — The Designer Bridal Gallery storefront showcasing bridal lehengas and gowns',
+  },
+  {
+    id: 'vegetable-hub',
+    demoId: 2,
+    category: 'Food & Vegetable Delivery Service',
+    title: 'Kashipur Vegetable Hub',
+    subtitle:
+      'Fresh Farm to Home · Fresh Vegetables, Fresh Fruits, Daily Essentials & Herbs on WhatsApp',
+    imageSrc: STUDIO_IMAGES.vegetableHubBanner,
+    alt: 'Kashipur Vegetable Hub — Best food and vegetable delivery service provider',
+  },
+  {
+    id: 'xyz-basket',
+    demoId: 5,
+    category: 'Food & Grocery · Online Basket',
+    title: 'XYZ Basket Shopping',
+    subtitle:
+      'Everyday Fresh Deal · Fruits, Vegetables, Grocery & Dairy · Order Now: +91-95682 74189',
+    imageSrc: STUDIO_IMAGES.xyzBasketBanner,
+    alt: 'XYZ Basket — Everyday Fresh Deal Up to 50% Off · Order Now +91-95682 74189',
+  },
+  {
+    id: 'devidass-bakers',
+    demoId: 23,
+    category: 'Bakery, Cakes & Confectionery',
+    title: 'Devidass Confectionery & Bakers',
+    subtitle:
+      'Bake the World a Better Place · Custom Celebration Cakes, Pastries, Cookies & Online Storefront',
+    imageSrc: STUDIO_IMAGES.devidassStorefront,
+    alt: 'Devidass Confectionery & Bakers storefront in Kashipur',
+  },
+  {
+    id: 'prakash-mart',
+    demoId: 3,
+    category: 'Food & Grocery · Kirana Store',
+    title: 'Prakash Mart Grocery',
+    subtitle:
+      'Quality · Variety · Value · Fresh Produce, Grains, Dairy & Monthly Saving Combos',
+    imageSrc: STUDIO_IMAGES.prakashMartBanner,
+    alt: 'Prakash Mart Grocery — Quality, Variety, Value Neighborhood Store',
+  },
+  {
+    id: 'tiwari-tiffin',
+    demoId: 4,
+    category: 'Food & Grocery · Tiffin Management',
+    title: 'Tiwari Ji Tiffin',
+    subtitle:
+      'Ghar Ka Swad, Har Din · Smart Tiffin Business Portal, Daily Menu & Kitchen Tracker',
+    imageSrc: STUDIO_IMAGES.tiwariTiffinBanner,
+    alt: 'Tiwari Ji Tiffin — Ghar Ka Swad, Har Din',
+  },
+  {
+    id: 'shivay-1964',
+    demoId: 15,
+    category: 'Food · Heritage Restaurant',
+    title: 'Shivay Since 1964',
+    subtitle:
+      'A Legacy in Every Bite · Royal Menu, Heritage Timeline (1964–2026) & Table Reservation',
+    imageSrc: STUDIO_IMAGES.shivayHeritageBanner,
+    alt: 'Shivay Since 1964 Heritage Restaurant Emblem',
+  },
+  {
+    id: 'rajendra-saree',
+    demoId: 6,
+    category: 'Fashion · Royal Saree Boutique',
+    title: 'Rajendra Saree Emporium',
+    subtitle:
+      'Since 1985 · Bridal Silk, Banarasi & Festival Sarees with Fabric Filters & WhatsApp Cart',
+    imageSrc: STUDIO_IMAGES.rajendraSareeBanner,
+    alt: 'Rajendra Saree Emporium — Tradition, Quality, Elegance Since 1985',
+  },
+  {
+    id: 'new-look',
+    demoId: 8,
+    category: 'Fashion & Lifestyle Store',
+    title: 'NEW LOOK Fashion',
+    subtitle:
+      'Be You, Be Bold, Be New · Women, Men, Ethnic, Accessories & Shop The Look',
+    imageSrc: STUDIO_IMAGES.newLookBanner,
+    alt: 'New Look Fashion — Be You, Be Bold, Be New',
+  },
+  {
+    id: 'weekend-kitchen-ivaan',
+    demoId: 1,
+    category: 'Homemade Food & Tiffin',
+    title: 'Weekend Kitchen by Ivaan',
+    subtitle:
+      'Homemade Food Made with Love · Rajma Chawal, Kadai Paneer & Combos · Order: 9873418744',
+    imageSrc: STUDIO_IMAGES.weekendKitchenIvaan,
+    alt: 'Weekend Kitchen by Ivaan — Homemade Food Made with Love Menu Flyer',
+    containImage: true,
+  },
+];
+
 export function AgencySections({ language, onSelectPlan, onOpenDemoById }: AgencySectionsProps) {
   const [aboutImgError, setAboutImgError] = useState(false);
   const [failedWorkIds, setFailedWorkIds] = useState<Record<string, boolean>>({});
+  const [failedBannerIds, setFailedBannerIds] = useState<Record<string, boolean>>({});
+
+  const spotlightBanner = FEATURED_PORTFOLIO_BANNERS[0];
+  const gridBanners = FEATURED_PORTFOLIO_BANNERS.slice(1);
 
   return (
     <>
@@ -218,15 +349,15 @@ export function AgencySections({ language, onSelectPlan, onOpenDemoById }: Agenc
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2">
+                    <div>
+                      {plan.badge && (
+                        <p className="mb-1 text-xs font-semibold tracking-wider text-[#8a6016] dark:text-sky-400">
+                          {plan.badge}
+                        </p>
+                      )}
                       <h3 className="font-display text-2xl font-bold text-[#35100f] dark:text-white">
                         {plan.name}
                       </h3>
-                      {plan.badge && (
-                        <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-bold text-[#8a6016] dark:border-sky-400/30 dark:bg-sky-400/10 dark:text-sky-300">
-                          {plan.badge}
-                        </span>
-                      )}
                     </div>
 
                     <div className="mt-4 flex items-baseline gap-1.5">
@@ -299,532 +430,129 @@ export function AgencySections({ language, onSelectPlan, onOpenDemoById }: Agenc
             </p>
           </div>
 
-          {/* Featured 16:9 Portfolio Banner: Yash Cloth House */}
-          <div className="mt-10">
-            <article className="demo-card-3d-rim overflow-hidden rounded-2xl border border-[#d9c39b] bg-white shadow-xl dark:border-white/15 dark:bg-[#0d1426]">
-              <div className="relative m-0 w-full overflow-hidden border-b border-[#e6d8bd] p-0 dark:border-white/10">
-                <img
-                  src={STUDIO_IMAGES.yashClothBanner}
-                  alt="Yash Cloth House — Fashion for Everyone Always"
-                  loading="lazy"
-                  decoding="async"
-                  className="m-0 block h-auto w-full max-w-full p-0"
-                />
-              </div>
-
-              <div className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:px-7 sm:py-6">
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold tracking-wider text-[#8a6016] dark:text-sky-400">
-                    Fashion &amp; Clothing Store
-                  </p>
-                  <h3 className="mt-1 font-display text-xl font-bold text-[#35100f] sm:text-2xl dark:text-white">
-                    Yash Cloth House
-                  </h3>
-                  <p className="mt-1 text-xs text-[#473933] sm:text-sm dark:text-slate-300">
-                    Sugar Factory Road, Vaishali Colony, Kashipur · Men&apos;s Wear, Women&apos;s Wear, Kids Wear, Fabrics &amp; Stitching
-                  </p>
+          {/* Full-Width Spotlight Portfolio Banner: Yash Cloth House */}
+          {spotlightBanner && (
+            <div className="mt-10">
+              <article className="demo-card-3d-rim overflow-hidden rounded-2xl border border-[#d9c39b] bg-white shadow-xl dark:border-white/15 dark:bg-[#0d1426]">
+                <div className="relative m-0 w-full overflow-hidden border-b border-[#e6d8bd] bg-[#faf5ec] p-0 dark:border-white/10 dark:bg-[#090f1d]">
+                  {!failedBannerIds[spotlightBanner.id] ? (
+                    <img
+                      src={spotlightBanner.imageSrc}
+                      alt={spotlightBanner.alt}
+                      loading="lazy"
+                      decoding="async"
+                      onError={() =>
+                        setFailedBannerIds((prev) => ({ ...prev, [spotlightBanner.id]: true }))
+                      }
+                      className="m-0 block h-auto w-full max-w-full p-0"
+                    />
+                  ) : (
+                    <div className="aspect-video w-full bg-gradient-to-br from-[#35100f] via-[#6b1d1a] to-[#b45309]" />
+                  )}
                 </div>
 
-                {onOpenDemoById ? (
-                  <button
-                    type="button"
-                    onClick={() => onOpenDemoById(35)}
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                ) : (
-                  <a
-                    href="#demos"
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </article>
-          </div>
+                <div className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:px-7 sm:py-6">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold tracking-wider text-[#8a6016] dark:text-sky-400">
+                      {spotlightBanner.category}
+                    </p>
+                    <h3 className="mt-1 font-display text-xl font-bold text-[#35100f] sm:text-2xl dark:text-white">
+                      {spotlightBanner.title}
+                    </h3>
+                    <p className="mt-1 text-xs text-[#473933] sm:text-sm dark:text-slate-300">
+                      {spotlightBanner.subtitle}
+                    </p>
+                  </div>
 
-          {/* Featured Storefront Banner: Aanchal — The Designer Bridal Gallery */}
-          <div className="mt-7">
-            <article className="demo-card-3d-rim overflow-hidden rounded-2xl border border-[#d9c39b] bg-white shadow-xl dark:border-white/15 dark:bg-[#0d1426]">
-              <div className="relative m-0 w-full overflow-hidden border-b border-[#e6d8bd] p-0 dark:border-white/10">
-                <img
-                  src={STUDIO_IMAGES.aanchalStorefront}
-                  alt="Aanchal — The Designer Bridal Gallery storefront showcasing bridal lehengas and gowns"
-                  loading="lazy"
-                  decoding="async"
-                  className="m-0 block h-auto w-full max-w-full p-0"
-                />
-              </div>
+                  {onOpenDemoById ? (
+                    <button
+                      type="button"
+                      onClick={() => onOpenDemoById(spotlightBanner.demoId)}
+                      className="btn-3d-gold inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg sm:w-auto dark:from-blue-600 dark:to-sky-500 dark:text-white"
+                    >
+                      <span>View Live Demo</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <a
+                      href="#demos"
+                      className="btn-3d-gold inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg sm:w-auto dark:from-blue-600 dark:to-sky-500 dark:text-white"
+                    >
+                      <span>View Live Demo</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            </div>
+          )}
 
-              <div className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:px-7 sm:py-6">
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold tracking-wider text-[#8a6016] dark:text-sky-400">
-                    Fashion &amp; Bridal Boutique
-                  </p>
-                  <h3 className="mt-1 font-display text-xl font-bold text-[#35100f] sm:text-2xl dark:text-white">
-                    Aanchal — The Designer Bridal Gallery
-                  </h3>
-                  <p className="mt-1 text-xs text-[#473933] sm:text-sm dark:text-slate-300">
-                    Main Market, Kashipur · Designer Bridal Lehengas, Cocktail Gowns, Trousseau &amp; VIP Bridal Trials
-                  </p>
+          {/* Balanced 2-Column Responsive Grid for Remaining 10 Featured Banners */}
+          <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {gridBanners.map((banner) => (
+              <article
+                key={banner.id}
+                className="demo-card-3d-rim flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#d9c39b] bg-white shadow-lg transition-colors hover:border-[#c9a45c] dark:border-white/15 dark:bg-[#0d1426] dark:hover:border-blue-500/40"
+              >
+                <div
+                  className={`relative m-0 w-full overflow-hidden border-b border-[#e6d8bd] p-0 dark:border-white/10 ${
+                    banner.containImage ? 'bg-[#121c17]' : 'bg-[#faf5ec] dark:bg-[#090f1d]'
+                  }`}
+                >
+                  {!failedBannerIds[banner.id] ? (
+                    <img
+                      src={banner.imageSrc}
+                      alt={banner.alt}
+                      loading="lazy"
+                      decoding="async"
+                      onError={() =>
+                        setFailedBannerIds((prev) => ({ ...prev, [banner.id]: true }))
+                      }
+                      className={
+                        banner.containImage
+                          ? 'm-0 block aspect-[16/10] w-full object-contain p-2'
+                          : 'm-0 block aspect-[16/10] w-full object-cover object-top p-0'
+                      }
+                    />
+                  ) : (
+                    <div className="aspect-[16/10] w-full bg-gradient-to-br from-[#35100f] via-[#6b1d1a] to-[#b45309]" />
+                  )}
                 </div>
 
-                {onOpenDemoById ? (
-                  <button
-                    type="button"
-                    onClick={() => onOpenDemoById(7)}
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                ) : (
-                  <a
-                    href="#demos"
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </article>
-          </div>
+                <div className="flex flex-1 flex-col justify-between gap-4 p-5 sm:p-6">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold tracking-wider text-[#8a6016] dark:text-sky-400">
+                      {banner.category}
+                    </p>
+                    <h3 className="mt-1 font-display text-lg font-bold text-[#35100f] sm:text-xl dark:text-white">
+                      {banner.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#473933] sm:text-sm dark:text-slate-300">
+                      {banner.subtitle}
+                    </p>
+                  </div>
 
-          {/* Featured 16:9 Brand Banner: Kashipur Vegetable Hub */}
-          <div className="mt-7">
-            <article className="demo-card-3d-rim overflow-hidden rounded-2xl border border-[#d9c39b] bg-white shadow-xl dark:border-white/15 dark:bg-[#0d1426]">
-              <div className="relative m-0 w-full overflow-hidden border-b border-[#e6d8bd] p-0 dark:border-white/10">
-                <img
-                  src={STUDIO_IMAGES.vegetableHubBanner}
-                  alt="Kashipur Vegetable Hub — Best food and vegetable delivery service provider"
-                  loading="lazy"
-                  decoding="async"
-                  className="m-0 block h-auto w-full max-w-full p-0"
-                />
-              </div>
-
-              <div className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:px-7 sm:py-6">
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold tracking-wider text-[#8a6016] dark:text-sky-400">
-                    Food &amp; Vegetable Delivery Service
-                  </p>
-                  <h3 className="mt-1 font-display text-xl font-bold text-[#35100f] sm:text-2xl dark:text-white">
-                    Kashipur Vegetable Hub
-                  </h3>
-                  <p className="mt-1 text-xs text-[#473933] sm:text-sm dark:text-slate-300">
-                    Fresh Farm to Home · Fresh Vegetables, Fresh Fruits, Daily Essentials &amp; Herbs on WhatsApp
-                  </p>
+                  {onOpenDemoById ? (
+                    <button
+                      type="button"
+                      onClick={() => onOpenDemoById(banner.demoId)}
+                      className="btn-3d-gold inline-flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-5 py-2.5 text-sm font-bold text-[#f5dfb1] shadow-md sm:w-auto sm:self-start dark:from-blue-600 dark:to-sky-500 dark:text-white"
+                    >
+                      <span>View Live Demo</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <a
+                      href="#demos"
+                      className="btn-3d-gold inline-flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-5 py-2.5 text-sm font-bold text-[#f5dfb1] shadow-md sm:w-auto sm:self-start dark:from-blue-600 dark:to-sky-500 dark:text-white"
+                    >
+                      <span>View Live Demo</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
-
-                {onOpenDemoById ? (
-                  <button
-                    type="button"
-                    onClick={() => onOpenDemoById(2)}
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                ) : (
-                  <a
-                    href="#demos"
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </article>
-          </div>
-
-          {/* Featured 16:9 Brand Banner: XYZ Basket Shopping */}
-          <div className="mt-7">
-            <article className="demo-card-3d-rim overflow-hidden rounded-2xl border border-[#d9c39b] bg-white shadow-xl dark:border-white/15 dark:bg-[#0d1426]">
-              <div className="relative m-0 w-full overflow-hidden border-b border-[#e6d8bd] p-0 dark:border-white/10">
-                <img
-                  src={STUDIO_IMAGES.xyzBasketBanner}
-                  alt="XYZ Basket — Everyday Fresh Deal Up to 50% Off · Order Now +91-95682 74189"
-                  loading="lazy"
-                  decoding="async"
-                  className="m-0 block h-auto w-full max-w-full p-0"
-                />
-              </div>
-
-              <div className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:px-7 sm:py-6">
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold tracking-wider text-[#8a6016] dark:text-sky-400">
-                    Food &amp; Grocery · Online Basket
-                  </p>
-                  <h3 className="mt-1 font-display text-xl font-bold text-[#35100f] sm:text-2xl dark:text-white">
-                    XYZ Basket Shopping
-                  </h3>
-                  <p className="mt-1 text-xs text-[#473933] sm:text-sm dark:text-slate-300">
-                    Everyday Fresh Deal · Fruits, Vegetables, Grocery &amp; Dairy · Order Now: +91-95682 74189
-                  </p>
-                </div>
-
-                {onOpenDemoById ? (
-                  <button
-                    type="button"
-                    onClick={() => onOpenDemoById(5)}
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                ) : (
-                  <a
-                    href="#demos"
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </article>
-          </div>
-
-          {/* Featured Storefront Banner: Devidass Confectionery & Bakers */}
-          <div className="mt-7">
-            <article className="demo-card-3d-rim overflow-hidden rounded-2xl border border-[#d9c39b] bg-white shadow-xl dark:border-white/15 dark:bg-[#0d1426]">
-              <div className="relative m-0 w-full overflow-hidden border-b border-[#e6d8bd] p-0 dark:border-white/10">
-                <img
-                  src={STUDIO_IMAGES.devidassStorefront}
-                  alt="Devidass Confectionery & Bakers storefront in Kashipur"
-                  loading="lazy"
-                  decoding="async"
-                  className="m-0 block h-auto w-full max-w-full p-0"
-                />
-              </div>
-
-              <div className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:px-7 sm:py-6">
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold tracking-wider text-[#8a6016] dark:text-sky-400">
-                    Bakery, Cakes &amp; Confectionery
-                  </p>
-                  <h3 className="mt-1 font-display text-xl font-bold text-[#35100f] sm:text-2xl dark:text-white">
-                    Devidass Confectionery &amp; Bakers
-                  </h3>
-                  <p className="mt-1 text-xs text-[#473933] sm:text-sm dark:text-slate-300">
-                    Bake the World a Better Place · Custom Celebration Cakes, Pastries, Cookies &amp; Online Storefront
-                  </p>
-                </div>
-
-                {onOpenDemoById ? (
-                  <button
-                    type="button"
-                    onClick={() => onOpenDemoById(23)}
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                ) : (
-                  <a
-                    href="#demos"
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </article>
-          </div>
-
-          {/* Featured Storefront Banner: Prakash Mart Grocery */}
-          <div className="mt-7">
-            <article className="demo-card-3d-rim overflow-hidden rounded-2xl border border-[#d9c39b] bg-white shadow-xl dark:border-white/15 dark:bg-[#0d1426]">
-              <div className="relative m-0 w-full overflow-hidden border-b border-[#e6d8bd] p-0 dark:border-white/10">
-                <img
-                  src={STUDIO_IMAGES.prakashMartBanner}
-                  alt="Prakash Mart Grocery — Quality, Variety, Value Neighborhood Store"
-                  loading="lazy"
-                  decoding="async"
-                  className="m-0 block h-auto w-full max-w-full p-0"
-                />
-              </div>
-
-              <div className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:px-7 sm:py-6">
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold tracking-wider text-[#8a6016] dark:text-sky-400">
-                    Food &amp; Grocery · Kirana Store
-                  </p>
-                  <h3 className="mt-1 font-display text-xl font-bold text-[#35100f] sm:text-2xl dark:text-white">
-                    Prakash Mart Grocery
-                  </h3>
-                  <p className="mt-1 text-xs text-[#473933] sm:text-sm dark:text-slate-300">
-                    Quality · Variety · Value · Fresh Produce, Grains, Dairy &amp; Monthly Saving Combos
-                  </p>
-                </div>
-
-                {onOpenDemoById ? (
-                  <button
-                    type="button"
-                    onClick={() => onOpenDemoById(3)}
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                ) : (
-                  <a
-                    href="#demos"
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </article>
-          </div>
-
-          {/* Featured Brand Banner: Tiwari Ji Tiffin */}
-          <div className="mt-7">
-            <article className="demo-card-3d-rim overflow-hidden rounded-2xl border border-[#d9c39b] bg-white shadow-xl dark:border-white/15 dark:bg-[#0d1426]">
-              <div className="relative m-0 w-full overflow-hidden border-b border-[#e6d8bd] p-0 dark:border-white/10">
-                <img
-                  src={STUDIO_IMAGES.tiwariTiffinBanner}
-                  alt="Tiwari Ji Tiffin — Ghar Ka Swad, Har Din"
-                  loading="lazy"
-                  decoding="async"
-                  className="m-0 block h-auto w-full max-w-full p-0"
-                />
-              </div>
-
-              <div className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:px-7 sm:py-6">
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold tracking-wider text-[#8a6016] dark:text-sky-400">
-                    Food &amp; Grocery · Tiffin Management
-                  </p>
-                  <h3 className="mt-1 font-display text-xl font-bold text-[#35100f] sm:text-2xl dark:text-white">
-                    Tiwari Ji Tiffin
-                  </h3>
-                  <p className="mt-1 text-xs text-[#473933] sm:text-sm dark:text-slate-300">
-                    Ghar Ka Swad, Har Din · Smart Tiffin Business Portal, Daily Menu &amp; Kitchen Tracker
-                  </p>
-                </div>
-
-                {onOpenDemoById ? (
-                  <button
-                    type="button"
-                    onClick={() => onOpenDemoById(4)}
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                ) : (
-                  <a
-                    href="#demos"
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </article>
-          </div>
-
-          {/* Featured Brand Banner: Shivay Since 1964 */}
-          <div className="mt-7">
-            <article className="demo-card-3d-rim overflow-hidden rounded-2xl border border-[#d9c39b] bg-white shadow-xl dark:border-white/15 dark:bg-[#0d1426]">
-              <div className="relative m-0 w-full overflow-hidden border-b border-[#e6d8bd] p-0 dark:border-white/10">
-                <img
-                  src={STUDIO_IMAGES.shivayHeritageBanner}
-                  alt="Shivay Since 1964 Heritage Restaurant Emblem"
-                  loading="lazy"
-                  decoding="async"
-                  className="m-0 block h-auto w-full max-w-full p-0"
-                />
-              </div>
-
-              <div className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:px-7 sm:py-6">
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold tracking-wider text-[#8a6016] dark:text-sky-400">
-                    Food · Heritage Restaurant
-                  </p>
-                  <h3 className="mt-1 font-display text-xl font-bold text-[#35100f] sm:text-2xl dark:text-white">
-                    Shivay Since 1964
-                  </h3>
-                  <p className="mt-1 text-xs text-[#473933] sm:text-sm dark:text-slate-300">
-                    A Legacy in Every Bite · Royal Menu, Heritage Timeline (1964–2026) &amp; Table Reservation
-                  </p>
-                </div>
-
-                {onOpenDemoById ? (
-                  <button
-                    type="button"
-                    onClick={() => onOpenDemoById(15)}
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                ) : (
-                  <a
-                    href="#demos"
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </article>
-          </div>
-
-          {/* Featured Storefront Banner: Rajendra Saree Emporium */}
-          <div className="mt-7">
-            <article className="demo-card-3d-rim overflow-hidden rounded-2xl border border-[#d9c39b] bg-white shadow-xl dark:border-white/15 dark:bg-[#0d1426]">
-              <div className="relative m-0 w-full overflow-hidden border-b border-[#e6d8bd] p-0 dark:border-white/10">
-                <img
-                  src={STUDIO_IMAGES.rajendraSareeBanner}
-                  alt="Rajendra Saree Emporium — Tradition, Quality, Elegance Since 1985"
-                  loading="lazy"
-                  decoding="async"
-                  className="m-0 block h-auto w-full max-w-full p-0"
-                />
-              </div>
-
-              <div className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:px-7 sm:py-6">
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold tracking-wider text-[#8a6016] dark:text-sky-400">
-                    Fashion · Royal Saree Boutique
-                  </p>
-                  <h3 className="mt-1 font-display text-xl font-bold text-[#35100f] sm:text-2xl dark:text-white">
-                    Rajendra Saree Emporium
-                  </h3>
-                  <p className="mt-1 text-xs text-[#473933] sm:text-sm dark:text-slate-300">
-                    Since 1985 · Bridal Silk, Banarasi &amp; Festival Sarees with Fabric Filters &amp; WhatsApp Cart
-                  </p>
-                </div>
-
-                {onOpenDemoById ? (
-                  <button
-                    type="button"
-                    onClick={() => onOpenDemoById(6)}
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                ) : (
-                  <a
-                    href="#demos"
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </article>
-          </div>
-
-          {/* Featured Brand Banner: NEW LOOK Fashion */}
-          <div className="mt-7">
-            <article className="demo-card-3d-rim overflow-hidden rounded-2xl border border-[#d9c39b] bg-white shadow-xl dark:border-white/15 dark:bg-[#0d1426]">
-              <div className="relative m-0 w-full overflow-hidden border-b border-[#e6d8bd] p-0 dark:border-white/10">
-                <img
-                  src={STUDIO_IMAGES.newLookBanner}
-                  alt="New Look Fashion — Be You, Be Bold, Be New"
-                  loading="lazy"
-                  decoding="async"
-                  className="m-0 block h-auto w-full max-w-full p-0"
-                />
-              </div>
-
-              <div className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:px-7 sm:py-6">
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold tracking-wider text-[#8a6016] dark:text-sky-400">
-                    Fashion &amp; Lifestyle Store
-                  </p>
-                  <h3 className="mt-1 font-display text-xl font-bold text-[#35100f] sm:text-2xl dark:text-white">
-                    NEW LOOK Fashion
-                  </h3>
-                  <p className="mt-1 text-xs text-[#473933] sm:text-sm dark:text-slate-300">
-                    Be You, Be Bold, Be New · Women, Men, Ethnic, Accessories &amp; Shop The Look
-                  </p>
-                </div>
-
-                {onOpenDemoById ? (
-                  <button
-                    type="button"
-                    onClick={() => onOpenDemoById(8)}
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                ) : (
-                  <a
-                    href="#demos"
-                    className="btn-3d-gold inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </article>
-          </div>
-
-          {/* Featured Menu Flyer: Weekend Kitchen by Ivaan */}
-          <div className="mx-auto mt-7 max-w-lg">
-            <article className="demo-card-3d-rim flex flex-col justify-between overflow-hidden rounded-2xl border border-[#d9c39b] bg-white shadow-xl dark:border-white/15 dark:bg-[#0d1426]">
-              <div className="relative m-0 w-full overflow-hidden border-b border-[#e6d8bd] p-0 dark:border-white/10">
-                <img
-                  src={STUDIO_IMAGES.weekendKitchenIvaan}
-                  alt="Weekend Kitchen by Ivaan — Homemade Food Made with Love Menu Flyer"
-                  loading="lazy"
-                  decoding="async"
-                  className="m-0 block h-auto w-full max-w-full p-0"
-                />
-              </div>
-
-              <div className="flex flex-col justify-between gap-4 p-5 sm:p-6">
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold tracking-wider text-[#8a6016] dark:text-sky-400">
-                    Homemade Food &amp; Tiffin
-                  </p>
-                  <h3 className="mt-1 font-display text-xl font-bold text-[#35100f] dark:text-white">
-                    Weekend Kitchen by Ivaan
-                  </h3>
-                  <p className="mt-1 text-xs text-[#473933] sm:text-sm dark:text-slate-300">
-                    Homemade Food Made with Love · Rajma Chawal, Kadai Paneer &amp; Combos · Order: 9873418744
-                  </p>
-                </div>
-
-                {onOpenDemoById ? (
-                  <button
-                    type="button"
-                    onClick={() => onOpenDemoById(1)}
-                    className="btn-3d-gold inline-flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                ) : (
-                  <a
-                    href="#demos"
-                    className="btn-3d-gold inline-flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#35100f] to-[#6b1d1a] px-6 py-3 text-sm font-bold text-[#f5dfb1] shadow-lg dark:from-blue-600 dark:to-sky-500 dark:text-white"
-                  >
-                    <span>View Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </article>
+              </article>
+            ))}
           </div>
 
           <div className="stage-perspective-3d mt-10 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">

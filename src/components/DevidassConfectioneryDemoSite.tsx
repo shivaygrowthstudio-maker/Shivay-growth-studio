@@ -1160,7 +1160,7 @@ export function DevidassConfectioneryDemoSite({
             <div className="mt-8 grid gap-6 md:grid-cols-2">
               <div className={`rounded-2xl border p-6 ${surfaceStyle}`}>
                 <h2 className="font-display text-xl font-bold">Contact Information</h2>
-                <p className={`mt-4 text-xs ${mutedStyle}`}>📱 WhatsApp: +91 72596 38078</p>
+                <p className={`mt-4 text-xs ${mutedStyle}`}>📱 WhatsApp: +91 92596 38078</p>
                 <p className={`mt-3 text-xs ${mutedStyle}`}>📍 Kashipur, Uttarakhand, India</p>
                 <p className={`mt-3 text-xs ${mutedStyle}`}>🎂 Custom Cake & Bakery Enquiries</p>
                 <button

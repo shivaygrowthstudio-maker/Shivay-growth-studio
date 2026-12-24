@@ -783,7 +783,7 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
           </div>
           <div className="rounded-2xl border border-white/10 bg-[#1c191f] p-5">
             <h3 className="text-sm font-bold">📞 Phone / WhatsApp</h3>
-            <p className="mt-2 text-xs text-[#cec3b4]">+91 72596 38078</p>
+            <p className="mt-2 text-xs text-[#cec3b4]">+91 92596 38078</p>
             <button
               type="button"
               onClick={() =>

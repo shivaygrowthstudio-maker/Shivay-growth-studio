@@ -78,9 +78,30 @@ const SERVICE_OPTIONS = [
 
 function mapDemoToService(demoName: string): string {
   const lower = demoName.toLowerCase();
-  if (lower.includes('bakery') || lower.includes('cake')) return 'Bakery Website';
-  if (lower.includes('restaurant') || lower.includes('cafe')) return 'Restaurant Website';
-  if (lower.includes('pharmacy') || lower.includes('medical')) return 'Pharmacy Website';
+  if (lower.includes('bakery') || lower.includes('cake') || lower.includes('crumb') || lower.includes('partypilot')) {
+    return 'Bakery Website';
+  }
+  if (
+    lower.includes('restaurant') ||
+    lower.includes('cafe') ||
+    lower.includes('kitchen') ||
+    lower.includes('food') ||
+    lower.includes('tiffin') ||
+    lower.includes('shivay since')
+  ) {
+    return 'Restaurant Website';
+  }
+  if (lower.includes('dental') || lower.includes('smilecare')) return 'Dental Clinic Website';
+  if (lower.includes('pharmacy') || lower.includes('medical') || lower.includes('medicose')) {
+    return 'Pharmacy Website';
+  }
+  if (lower.includes('hospital')) return 'Business Website';
+  if (lower.includes('gym') || lower.includes('fitness') || lower.includes('herculis')) {
+    return 'Gym Website';
+  }
+  if (lower.includes('real estate') || lower.includes('property') || lower.includes('plot')) {
+    return 'Real Estate Website';
+  }
   if (
     lower.includes('coaching') ||
     lower.includes('tuition') ||
@@ -88,17 +109,31 @@ function mapDemoToService(demoName: string): string {
     lower.includes('school') ||
     lower.includes('academy') ||
     lower.includes('computer') ||
-    lower.includes('learning')
+    lower.includes('learning') ||
+    lower.includes('ias') ||
+    lower.includes('civils') ||
+    lower.includes('education') ||
+    lower.includes('institute')
   ) {
     return 'Coaching Website';
   }
   if (
     lower.includes('grocery') ||
     lower.includes('clothing') ||
+    lower.includes('cloth') ||
     lower.includes('boutique') ||
-    lower.includes('jewellery')
+    lower.includes('jewellery') ||
+    lower.includes('saree') ||
+    lower.includes('basket') ||
+    lower.includes('mobile') ||
+    lower.includes('vegetable') ||
+    lower.includes('fashion') ||
+    lower.includes('mart')
   ) {
     return 'E-commerce Website';
+  }
+  if (lower.includes('salon') || lower.includes('hair studio') || lower.includes('home')) {
+    return 'Business Website';
   }
   return 'Business Website';
 }
@@ -286,14 +321,9 @@ export function ContactSection({
                     aria-hidden="true"
                   />
                   <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                        WhatsApp Business
-                      </p>
-                      <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 px-1.5 py-0.2 rounded font-bold">
-                        Primary
-                      </span>
-                    </div>
+                    <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                      WhatsApp Business · Primary
+                    </p>
                     <div className="flex items-center justify-between gap-2 mt-1">
                       <a
                         href={`tel:+${WHATSAPP_BUSINESS}`}
@@ -354,11 +384,11 @@ export function ContactSection({
                     className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6016] dark:text-sky-400"
                     aria-hidden="true"
                   />
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs text-[#6b5d50] dark:text-slate-400">Official Studio Email</p>
                     <a
                       href={`mailto:${STUDIO_EMAIL}`}
-                      className="font-medium text-[#211715] hover:text-[#8a6016] dark:text-white dark:hover:text-sky-400"
+                      className="break-all font-medium text-[#211715] hover:text-[#8a6016] dark:text-white dark:hover:text-sky-400"
                     >
                       {STUDIO_EMAIL}
                     </a>
@@ -661,7 +691,7 @@ export function ContactSection({
                     required
                     value={service}
                     onChange={(e) => handleServiceChange(e.target.value)}
-                    className="mt-1.5 block w-full cursor-pointer rounded-[10px] border border-[#ff6d00] bg-white p-3.5 text-base font-medium text-[#111] transition-colors focus:border-blue-500 focus:outline-none dark:border-amber-400/60 dark:bg-[#0d1426] dark:text-white"
+                    className="mt-1.5 block h-11 w-full cursor-pointer rounded-lg border border-[#dfd0b2] bg-white px-3.5 text-base font-medium text-[#211715] transition-colors focus:border-[#8a6016] focus:outline-none sm:text-sm dark:border-white/15 dark:bg-[#0d1426] dark:text-white dark:focus:border-blue-500"
                   >
                     <option value="">Select Your Service</option>
                     {SERVICE_OPTIONS.map((option) => (
