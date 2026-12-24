@@ -299,6 +299,19 @@ export class GeminiVoiceStreamPlayer {
     callbacks.onLoading?.();
     const controller = new AbortController();
     this.abortController = controller;
+    let firstChunkTimer: number | null = null;
+    let streamTimedOut = false;
+
+    const tryUnaryFallback = async () => {
+      if (this.reqId !== myReqId) return;
+      try {
+        await this.playUnaryFallback(spokenText, voice, cacheKey, myReqId, callbacks);
+      } catch {
+        if (this.reqId === myReqId) {
+          callbacks.onError?.('Gemini वॉइस सर्वर से संपर्क नहीं हो पाया — इंटरनेट जाँचकर दोबारा प्रयास करें।');
+        }
+      }
+    };
 
     try {
       if (ctx.state === 'suspended') {
@@ -306,6 +319,11 @@ export class GeminiVoiceStreamPlayer {
           // Will re-check when first chunk arrives
         });
       }
+
+      firstChunkTimer = window.setTimeout(() => {
+        streamTimedOut = true;
+        controller.abort();
+      }, 4500);
 
       const response = await fetch('/api/tts-stream', {
         method: 'POST',
@@ -316,12 +334,15 @@ export class GeminiVoiceStreamPlayer {
 
       if (this.reqId !== myReqId) return;
 
+      if (response.status === 429) {
+        if (firstChunkTimer !== null) window.clearTimeout(firstChunkTimer);
+        callbacks.onError?.('बहुत ज़्यादा रिक्वेस्ट आई हैं — कुछ सेकंड रुककर दोबारा सुनें।');
+        return;
+      }
+
       if (!response.ok || !response.body) {
-        const msg =
-          response.status === 429
-            ? 'बहुत ज़्यादा रिक्वेस्ट आई हैं — कुछ सेकंड रुककर दोबारा सुनें।'
-            : 'Gemini आवाज़ अभी उपलब्ध नहीं है — कृपया थोड़ी देर बाद दोबारा कोशिश करें।';
-        callbacks.onError?.(msg);
+        if (firstChunkTimer !== null) window.clearTimeout(firstChunkTimer);
+        await tryUnaryFallback();
         return;
       }
 
@@ -334,11 +355,17 @@ export class GeminiVoiceStreamPlayer {
       while (true) {
         const { done, value } = await reader.read();
         if (this.reqId !== myReqId) {
+          if (firstChunkTimer !== null) window.clearTimeout(firstChunkTimer);
           reader.cancel().catch(() => {});
           return;
         }
         if (done) break;
         if (!value || value.length === 0) continue;
+
+        if (firstChunkTimer !== null) {
+          window.clearTimeout(firstChunkTimer);
+          firstChunkTimer = null;
+        }
 
         let combined: Uint8Array;
         if (leftover && leftover.length > 0) {
@@ -380,9 +407,15 @@ export class GeminiVoiceStreamPlayer {
         }
       }
 
+      if (firstChunkTimer !== null) {
+        window.clearTimeout(firstChunkTimer);
+        firstChunkTimer = null;
+      }
+
       if (this.reqId !== myReqId) return;
       if (!startedPlaying) {
-        callbacks.onError?.('Gemini ऑडियो प्राप्त नहीं हुआ — कृपया दोबारा कोशिश करें।');
+        // Stream ended with 0 bytes (e.g., proxy closed early) — fall back seamlessly to WAV endpoint
+        await tryUnaryFallback();
         return;
       }
 
@@ -404,9 +437,14 @@ export class GeminiVoiceStreamPlayer {
         }
       }, remainingMs + 40);
     } catch (err) {
+      if (firstChunkTimer !== null) {
+        window.clearTimeout(firstChunkTimer);
+        firstChunkTimer = null;
+      }
       if (this.reqId !== myReqId) return;
-      if (err instanceof DOMException && err.name === 'AbortError') return;
-      callbacks.onError?.('Gemini वॉइस सर्वर से संपर्क नहीं हो पाया — इंटरनेट जाँचकर दोबारा प्रयास करें।');
+      if (streamTimedOut || !(err instanceof DOMException && err.name === 'AbortError')) {
+        await tryUnaryFallback();
+      }
     } finally {
       if (this.abortController === controller) {
         this.abortController = null;

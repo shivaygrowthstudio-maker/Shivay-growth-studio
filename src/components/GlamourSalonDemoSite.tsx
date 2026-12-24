@@ -10,6 +10,14 @@ import {
   X,
 } from 'lucide-react';
 import { STUDIO_IMAGES } from '../data/demos';
+import studioInteriorImg from '../assets/images/mens_studio_interior_clean_1798101847026.jpg';
+import haircutFadeImg from '../assets/images/mens_haircut_fade_1798101817386.jpg';
+import beardGroomingImg from '../assets/images/mens_beard_grooming_1798101817218.jpg';
+import hairSpaColorImg from '../assets/images/mens_hair_spa_color_1798101818625.jpg';
+import groomStylingImg from '../assets/images/mens_groom_styling_1798101820181.jpg';
+import dtanFacialImg from '../assets/images/mens_dtan_facial_clean_1798101846394.jpg';
+import hairWashSpaImg from '../assets/images/mens_hair_wash_spa_1798101847719.jpg';
+import masterBarberImg from '../assets/images/mens_master_barber_1798101851044.jpg';
 
 interface GlamourSalonDemoSiteProps {
   onSubmitToBot: (formattedMessage: string, customerName: string, summary: string) => void;
@@ -32,44 +40,44 @@ interface SalonBooking {
 
 const SALON_SERVICES: SalonService[] = [
   {
-    name: 'Haircut & Styling',
-    price: 299,
-    img: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?w=700',
+    name: 'Haircut & Skin Fade',
+    price: 249,
+    img: haircutFadeImg,
   },
   {
-    name: 'Hair Spa',
-    price: 699,
-    img: 'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=700',
+    name: 'Beard Trim & Line-Up',
+    price: 149,
+    img: beardGroomingImg,
   },
   {
-    name: 'Premium Facial',
-    price: 799,
-    img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=700',
-  },
-  {
-    name: 'Bridal Makeup',
-    price: 4999,
-    img: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=700',
-  },
-  {
-    name: 'Manicure & Pedicure',
+    name: 'Hair Spa & Wash',
     price: 599,
-    img: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=700',
+    img: hairWashSpaImg,
   },
   {
-    name: 'Hair Colour',
-    price: 1299,
-    img: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=700',
+    name: "D-Tan & Men's Facial",
+    price: 799,
+    img: dtanFacialImg,
   },
   {
-    name: 'Party Makeup',
-    price: 1999,
-    img: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=700',
+    name: 'Groom Wedding Package',
+    price: 3999,
+    img: groomStylingImg,
   },
   {
-    name: 'Head Massage',
-    price: 399,
-    img: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=700',
+    name: 'Hair Colour & Highlights',
+    price: 899,
+    img: hairSpaColorImg,
+  },
+  {
+    name: 'Party & Event Styling',
+    price: 499,
+    img: masterBarberImg,
+  },
+  {
+    name: 'Relaxing Head Massage',
+    price: 299,
+    img: studioInteriorImg,
   },
 ];
 
@@ -175,7 +183,7 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
     setBookingStatus('बुकिंग इस डिवाइस में सेव हुई। WhatsApp पर भेजकर पुष्टि करें।');
 
     const msg = [
-      'Hello GLAMOUR STUDIO!',
+      'Hello The Look Hair Studio!',
       'Appointment Request:',
       `Name: ${record.name}`,
       `Phone: ${record.phone}`,
@@ -218,7 +226,7 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'glamour-bookings.csv';
+    a.download = 'the-look-hair-studio-bookings.csv';
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     notify('Bookings CSV exported');
@@ -239,21 +247,21 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
   ];
 
   return (
-    <div ref={topRef} className="relative bg-[#17111d] font-sans text-[#fff7fb]">
+    <div ref={topRef} className="relative bg-[#111013] font-sans text-[#fff9ee]">
       {/* Toast */}
       {toast && (
-        <div className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#e68eb9] px-5 py-2 text-xs font-bold text-[#241421] shadow-xl">
+        <div className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#e5bd7c] px-5 py-2 text-xs font-bold text-[#19140e] shadow-xl">
           <Check className="h-3.5 w-3.5" />
           <span>{toast}</span>
         </div>
       )}
 
       {/* Header */}
-      <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-white/15 bg-[#17111d]/95 px-5 py-3 backdrop-blur-md">
+      <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-white/15 bg-[#111013]/95 px-5 py-3 backdrop-blur-md">
         <div className="leading-tight">
-          <div className="text-lg font-black text-[#e5bd7c]">GLAMOUR STUDIO</div>
-          <small className="block text-[8px] tracking-[3px] text-white">
-            BEAUTY • STYLE • CONFIDENCE
+          <div className="text-lg font-black text-[#e5bd7c]">The Look Hair Studio</div>
+          <small className="block text-[8px] tracking-[3px] text-white/90">
+            FOR MEN ONLY • HAIR • BEARD
           </small>
         </div>
 
@@ -263,7 +271,7 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
               key={item.label}
               type="button"
               onClick={() => scrollToSection(item.ref)}
-              className="text-[11px] font-medium text-white transition-colors hover:text-[#e68eb9]"
+              className="text-[11px] font-medium text-white transition-colors hover:text-[#e5bd7c]"
             >
               {item.label}
             </button>
@@ -271,7 +279,7 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
           <button
             type="button"
             onClick={() => setHindiHero((prev) => !prev)}
-            className="rounded-full bg-[#e68eb9] px-3 py-1.5 text-xs font-bold text-[#241421]"
+            className="rounded-full bg-[#e5bd7c] px-3 py-1.5 text-xs font-bold text-[#19140e]"
           >
             {hindiHero ? 'HI' : 'हिंदी'}
           </button>
@@ -281,14 +289,14 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
           <button
             type="button"
             onClick={() => setHindiHero((prev) => !prev)}
-            className="rounded-full bg-[#e68eb9] px-3 py-1.5 text-xs font-bold text-[#241421]"
+            className="rounded-full bg-[#e5bd7c] px-3 py-1.5 text-xs font-bold text-[#19140e]"
           >
             {hindiHero ? 'HI' : 'हिंदी'}
           </button>
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="rounded-full bg-[#e68eb9] p-2 text-[#241421]"
+            className="rounded-full bg-[#e5bd7c] p-2 text-[#19140e]"
             aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -298,13 +306,13 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
 
       {/* Mobile Nav Dropdown */}
       {mobileMenuOpen && (
-        <div className="flex flex-col gap-2 border-b border-white/15 bg-[#21172a] px-5 py-4 md:hidden">
+        <div className="flex flex-col gap-2 border-b border-white/15 bg-[#1b181d] px-5 py-4 md:hidden">
           {navLinks.map((item) => (
             <button
               key={item.label}
               type="button"
               onClick={() => scrollToSection(item.ref)}
-              className="py-1 text-left text-xs font-semibold text-white hover:text-[#e68eb9]"
+              className="py-1 text-left text-xs font-semibold text-white hover:text-[#e5bd7c]"
             >
               {item.label}
             </button>
@@ -312,11 +320,11 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
         </div>
       )}
 
-      {/* Official GLAMOUR STUDIO Banner */}
-      <div className="relative m-0 w-full overflow-hidden border-b border-white/15 bg-[#120d17] p-0">
+      {/* Official The Look Hair Studio Banner */}
+      <div className="relative m-0 w-full overflow-hidden border-b border-white/15 bg-[#0e0c0f] p-0">
         <img
           src={STUDIO_IMAGES.glamourStudioBanner}
-          alt="Glamour Studio — Be Bold, Be You, Be Glamorous"
+          alt="The Look Hair Studio — For Men Only — Sharp Cut, Bold Style, True Confidence"
           loading="lazy"
           decoding="async"
           className="m-0 block h-auto w-full max-w-full p-0"
@@ -327,41 +335,40 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
       <div
         className="flex min-h-[440px] items-center px-6 py-14"
         style={{
-          backgroundImage:
-            "linear-gradient(90deg, rgba(23,17,29,0.96) 10%, rgba(23,17,29,0.55)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1400')",
+          backgroundImage: `linear-gradient(90deg, rgba(17,16,19,0.96) 15%, rgba(17,16,19,0.58)), url('${studioInteriorImg}')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
       >
         <div className="max-w-xl">
           <div className="text-[11px] font-bold tracking-[3px] text-[#e5bd7c]">
-            LUXURY BEAUTY EXPERIENCE
+            LUXURY MEN&apos;S GROOMING STUDIO
           </div>
           <h1 className="mt-4 text-3xl leading-tight font-extrabold md:text-5xl">
             {hindiHero ? (
               <>
-                अपनी <span className="text-[#e68eb9]">खूबसूरती</span> पहचानें।
+                अपना <span className="text-[#e5bd7c]">परफेक्ट लुक</span> पाएं।
                 <br />
-                अपना स्टाइल बनाएं।
+                शार्प कट, बोल्ड स्टाइल।
               </>
             ) : (
               <>
-                Discover Your <span className="text-[#e68eb9]">Beauty.</span>
+                Sharp Cut. <span className="text-[#e5bd7c]">Bold Style.</span>
                 <br />
-                Define Your Style.
+                Exclusively For Men.
               </>
             )}
           </h1>
-          <p className="mt-4 text-sm text-[#c5b4c3]">
+          <p className="mt-4 text-sm text-[#cec3b4]">
             {hindiHero
-              ? 'Premium Hair, Skin, Makeup and Grooming Services — now with online booking.'
-              : 'प्रीमियम Hair, Skin, Makeup और Grooming Services — अब ऑनलाइन बुकिंग के साथ।'}
+              ? "Premium Men's Haircuts, Beard Sculpting, Hair Spa & Groom Packages — now with online booking."
+              : "प्रीमियम Men's Haircut, Beard Styling, Hair Spa, D-Tan Facial और Groom Packages — अब ऑनलाइन बुकिंग के साथ।"}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <button
               type="button"
               onClick={() => scrollToSection(bookingSectionRef)}
-              className="rounded-full bg-gradient-to-r from-[#e68eb9] to-[#e5bd7c] px-5 py-2.5 text-xs font-bold text-[#211522] shadow-lg transition-transform hover:-translate-y-0.5"
+              className="rounded-full bg-gradient-to-r from-[#e5bd7c] to-[#c89242] px-5 py-2.5 text-xs font-bold text-[#19140e] shadow-lg transition-transform hover:-translate-y-0.5"
             >
               {hindiHero ? 'अपॉइंटमेंट बुक करें' : 'BOOK APPOINTMENT'}
             </button>
@@ -379,21 +386,21 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
       {/* ABOUT */}
       <section ref={aboutSectionRef} className="grid items-center gap-7 px-6 py-12 md:grid-cols-2">
         <div>
-          <div className="text-[11px] font-bold tracking-[3px] text-[#e5bd7c]">ABOUT OUR SALON</div>
+          <div className="text-[11px] font-bold tracking-[3px] text-[#e5bd7c]">ABOUT OUR STUDIO</div>
           <h2 className="mt-2 text-2xl font-bold md:text-3xl">
-            Beauty Begins With <span className="text-[#e68eb9]">You.</span>
+            Grooming Built For <span className="text-[#e5bd7c]">Modern Men.</span>
           </h2>
-          <p className="mt-3 text-xs leading-relaxed text-[#c5b4c3]">
-            GLAMOUR STUDIO में आपका स्वागत है। यहां आपको Hair Styling, Skin Care, Bridal Makeup और
-            Grooming की शानदार सेवाएं मिलती हैं। हमारा लक्ष्य है हर ग्राहक को बेहतरीन अनुभव और
-            आत्मविश्वास देना।
+          <p className="mt-3 text-xs leading-relaxed text-[#cec3b4]">
+            The Look Hair Studio (Only For Men) में आपका स्वागत है। यहां आपको Precision Haircut,
+            Skin Fade, Beard Sculpting, Hair Spa, D-Tan Facial और Wedding Grooming की शानदार सेवाएं
+            मिलती हैं। हमारा लक्ष्य है हर ग्राहक को शार्प लुक और पूरा आत्मविश्वास देना।
           </p>
           <div className="mt-5 grid grid-cols-2 gap-2.5">
-            {['✦ Expert Stylists', '✦ Premium Products', '✦ Hygienic Space', '✦ Personal Care'].map(
+            {['✦ Master Barbers', '✦ Premium Products', '✦ Hygienic Chairs', '✦ Men Only Studio'].map(
               (feat) => (
                 <div
                   key={feat}
-                  className="rounded-xl bg-[#251b2b] p-3 text-xs font-semibold text-[#e5bd7c]"
+                  className="rounded-xl border border-white/10 bg-[#1c191f] p-3 text-xs font-semibold text-[#e5bd7c]"
                 >
                   {feat}
                 </div>
@@ -403,14 +410,16 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
           <button
             type="button"
             onClick={() => scrollToSection(bookingSectionRef)}
-            className="mt-5 rounded-full bg-gradient-to-r from-[#e68eb9] to-[#e5bd7c] px-5 py-2.5 text-xs font-bold text-[#211522]"
+            className="mt-5 rounded-full bg-gradient-to-r from-[#e5bd7c] to-[#c89242] px-5 py-2.5 text-xs font-bold text-[#19140e]"
           >
-            Visit Our Salon
+            Book Your Chair
           </button>
         </div>
         <img
-          src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=900"
-          alt="Luxury salon interior"
+          src={studioInteriorImg}
+          alt="The Look Hair Studio luxury men's salon interior"
+          loading="lazy"
+          decoding="async"
           className="h-64 w-full rounded-2xl object-cover"
         />
       </section>
@@ -418,29 +427,35 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
       {/* SERVICES */}
       <section ref={servicesSectionRef} className="px-6 py-12">
         <div className="mb-7 text-center">
-          <div className="text-[11px] font-bold tracking-[3px] text-[#e5bd7c]">WHAT WE OFFER</div>
+          <div className="text-[11px] font-bold tracking-[3px] text-[#e5bd7c]">MEN&apos;S SERVICES</div>
           <h2 className="mt-1 text-2xl font-bold md:text-3xl">
-            Our <span className="text-[#e68eb9]">Services</span>
+            Our <span className="text-[#e5bd7c]">Services</span>
           </h2>
-          <p className="mt-1 text-xs text-[#c5b4c3]">आपकी खूबसूरती के लिए पूरी देखभाल।</p>
+          <p className="mt-1 text-xs text-[#cec3b4]">सिर्फ पुरुषों के लिए प्रीमियम हेयर और ग्रूमिंग सेवाएं।</p>
         </div>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {SALON_SERVICES.map((srv) => (
             <div
               key={srv.name}
-              className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#251b2b] transition-transform hover:-translate-y-1 hover:border-[#e68eb9]"
+              className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#1c191f] transition-transform hover:-translate-y-1 hover:border-[#e5bd7c]"
             >
-              <img src={srv.img} alt={srv.name} className="h-36 w-full object-cover" />
+              <img
+                src={srv.img}
+                alt={srv.name}
+                loading="lazy"
+                decoding="async"
+                className="h-36 w-full object-cover"
+              />
               <div className="flex flex-1 flex-col p-3.5">
                 <h3 className="text-sm font-bold">{srv.name}</h3>
-                <p className="mt-1 flex-1 text-[11px] text-[#c5b4c3]">
-                  Professional salon service with premium care.
+                <p className="mt-1 flex-1 text-[11px] text-[#cec3b4]">
+                  Professional men&apos;s grooming with precision finish.
                 </p>
                 <div className="my-2 text-lg font-bold text-[#e5bd7c]">₹{srv.price}</div>
                 <button
                   type="button"
                   onClick={() => selectService(srv.name)}
-                  className="w-full rounded-full bg-gradient-to-r from-[#e68eb9] to-[#e5bd7c] py-2 text-xs font-bold text-[#211522]"
+                  className="w-full rounded-full bg-gradient-to-r from-[#e5bd7c] to-[#c89242] py-2 text-xs font-bold text-[#19140e]"
                 >
                   Book Now
                 </button>
@@ -453,39 +468,39 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
       {/* PRICING */}
       <section ref={pricingSectionRef} className="px-6 py-12">
         <div className="mb-7 text-center">
-          <div className="text-[11px] font-bold tracking-[3px] text-[#e5bd7c]">BEAUTY PACKAGES</div>
+          <div className="text-[11px] font-bold tracking-[3px] text-[#e5bd7c]">GROOMING PACKAGES</div>
           <h2 className="mt-1 text-2xl font-bold md:text-3xl">
-            Our <span className="text-[#e68eb9]">Pricing</span>
+            Our <span className="text-[#e5bd7c]">Pricing</span>
           </h2>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           {[
-            { name: 'Basic Glow', price: '₹499', desc: 'Basic Facial + Hair Wash' },
-            { name: 'Premium Style', price: '₹999', desc: 'Hair Spa + Styling + Cleanup' },
+            { name: 'Sharp Look Combo', price: '₹349', desc: 'Haircut + Beard Trim + Hair Wash' },
+            { name: 'Signature Grooming', price: '₹899', desc: 'Fade Cut + Beard Sculpt + Hair Spa + Head Massage' },
             {
-              name: 'Bridal Package',
-              price: '₹4999',
-              desc: 'Bridal Makeup + Hair Styling Consultation',
+              name: 'Wedding Groom Package',
+              price: '₹3999',
+              desc: 'Pre-Wedding D-Tan, Facial, Haircut, Beard & Event Styling',
             },
           ].map((pkg) => (
             <div
               key={pkg.name}
-              className="rounded-2xl border border-white/10 bg-[#251b2b] p-5"
+              className="rounded-2xl border border-white/10 bg-[#1c191f] p-5"
             >
               <h3 className="text-base font-bold">{pkg.name}</h3>
               <div className="my-2 text-2xl font-bold text-[#e5bd7c]">{pkg.price}</div>
-              <p className="text-xs text-[#c5b4c3]">{pkg.desc}</p>
+              <p className="text-xs text-[#cec3b4]">{pkg.desc}</p>
               <button
                 type="button"
                 onClick={() => choosePlan(pkg.name)}
-                className="mt-4 w-full rounded-full bg-gradient-to-r from-[#e68eb9] to-[#e5bd7c] py-2 text-xs font-bold text-[#211522]"
+                className="mt-4 w-full rounded-full bg-gradient-to-r from-[#e5bd7c] to-[#c89242] py-2 text-xs font-bold text-[#19140e]"
               >
                 Choose Plan
               </button>
             </div>
           ))}
         </div>
-        <p className="mt-3 text-center text-[11px] text-[#c5b4c3]">*ये सभी कीमतें डेमो हैं।</p>
+        <p className="mt-3 text-center text-[11px] text-[#cec3b4]">*ये सभी कीमतें डेमो हैं।</p>
       </section>
 
       {/* TEAM */}
@@ -493,35 +508,41 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
         <div className="mb-7 text-center">
           <div className="text-[11px] font-bold tracking-[3px] text-[#e5bd7c]">MEET OUR EXPERTS</div>
           <h2 className="mt-1 text-2xl font-bold md:text-3xl">
-            Our Beauty <span className="text-[#e68eb9]">Experts</span>
+            Our Master <span className="text-[#e5bd7c]">Stylists</span>
           </h2>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           {[
             {
-              title: 'Senior Hair Stylist',
-              sub: 'Hair Cut & Styling Expert',
-              img: 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=700',
+              title: 'Master Hair Stylist',
+              sub: 'Skin Fade & Modern Cut Expert',
+              img: masterBarberImg,
             },
             {
-              title: 'Makeup Artist',
-              sub: 'Bridal & Party Makeup',
-              img: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=700',
+              title: 'Beard Sculpting Artist',
+              sub: 'Hot Towel Shave & Razor Line-Up',
+              img: beardGroomingImg,
             },
             {
-              title: 'Skin Specialist',
-              sub: 'Facial & Skin Care',
-              img: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=700',
+              title: 'Hair & Skin Specialist',
+              sub: 'Hair Spa, Colour & D-Tan Facial',
+              img: dtanFacialImg,
             },
           ].map((member) => (
             <div
               key={member.title}
-              className="overflow-hidden rounded-2xl border border-white/10 bg-[#251b2b]"
+              className="overflow-hidden rounded-2xl border border-white/10 bg-[#1c191f]"
             >
-              <img src={member.img} alt={member.title} className="h-44 w-full object-cover" />
+              <img
+                src={member.img}
+                alt={member.title}
+                loading="lazy"
+                decoding="async"
+                className="h-44 w-full object-cover object-top"
+              />
               <div className="p-4">
                 <h3 className="text-sm font-bold">{member.title}</h3>
-                <p className="mt-1 text-xs text-[#c5b4c3]">{member.sub}</p>
+                <p className="mt-1 text-xs text-[#cec3b4]">{member.sub}</p>
               </div>
             </div>
           ))}
@@ -533,22 +554,24 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
         <div className="mb-7 text-center">
           <div className="text-[11px] font-bold tracking-[3px] text-[#e5bd7c]">OUR WORK</div>
           <h2 className="mt-1 text-2xl font-bold md:text-3xl">
-            Beauty <span className="text-[#e68eb9]">Gallery</span>
+            Style <span className="text-[#e5bd7c]">Gallery</span>
           </h2>
         </div>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
           {[
-            'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=700',
-            'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=700',
-            'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=700',
-            'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=700',
-            'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=700',
-            'https://images.unsplash.com/photo-1562322140-8baeececf3df?w=700',
-          ].map((src, idx) => (
+            { src: haircutFadeImg, alt: 'Precision skin fade haircut for men' },
+            { src: beardGroomingImg, alt: 'Luxury beard trim and razor line-up' },
+            { src: hairSpaColorImg, alt: "Men's blow-dry styling and hair colour" },
+            { src: groomStylingImg, alt: 'Indian wedding groom hair and beard styling' },
+            { src: hairWashSpaImg, alt: "Relaxing men's hair wash and scalp spa" },
+            { src: studioInteriorImg, alt: 'Dark and gold luxury barber studio interior' },
+          ].map((item, idx) => (
             <img
               key={idx}
-              src={src}
-              alt="Salon work showcase"
+              src={item.src}
+              alt={item.alt}
+              loading="lazy"
+              decoding="async"
               className="h-40 w-full rounded-xl object-cover"
             />
           ))}
@@ -558,24 +581,26 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
       {/* OFFERS */}
       <section ref={offersSectionRef} className="px-6 py-8">
         <div
-          className="rounded-3xl p-8 text-center"
+          className="rounded-3xl border border-[#e5bd7c]/30 p-8 text-center"
           style={{
-            background: 'linear-gradient(120deg, #6d315a, #30203c, #7e573d)',
+            background: 'linear-gradient(120deg, #2a2117, #171519, #4a351c)',
           }}
         >
           <div className="text-[11px] font-bold tracking-[3px] text-[#e5bd7c]">
             LIMITED TIME OFFER
           </div>
-          <h2 className="mt-2 text-2xl font-bold">Glow More, Spend Less!</h2>
-          <p className="mt-1 text-xs text-[#e8d9e8]">
-            अपने अगले Salon Visit पर विशेष पैकेज ऑफर का लाभ उठाएं।
+          <h2 className="mt-2 text-2xl font-bold">Look Sharp, Spend Smart!</h2>
+          <p className="mt-1 text-xs text-[#e6dccb]">
+            अपने अगले Studio Visit पर Men&apos;s Special Combo ऑफर का लाभ उठाएं।
           </p>
-          <h3 className="mt-3 text-xl font-extrabold text-[#e5bd7c]">SPECIAL BEAUTY COMBO</h3>
-          <p className="text-xs text-[#e8d9e8]">Facial + Hair Spa + Hair Styling</p>
+          <h3 className="mt-3 text-xl font-extrabold text-[#e5bd7c]">
+            SPECIAL MEN&apos;S GROOMING COMBO
+          </h3>
+          <p className="text-xs text-[#e6dccb]">Haircut + Beard Sculpt + D-Tan + Hair Spa</p>
           <button
             type="button"
-            onClick={() => choosePlan('Special Beauty Combo')}
-            className="mt-5 rounded-full bg-gradient-to-r from-[#e68eb9] to-[#e5bd7c] px-6 py-2.5 text-xs font-bold text-[#211522]"
+            onClick={() => choosePlan("Special Men's Grooming Combo")}
+            className="mt-5 rounded-full bg-gradient-to-r from-[#e5bd7c] to-[#c89242] px-6 py-2.5 text-xs font-bold text-[#19140e]"
           >
             BOOK YOUR OFFER
           </button>
@@ -585,18 +610,18 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
       {/* BOOKING */}
       <section ref={bookingSectionRef} className="px-6 py-12">
         <div className="mb-7 text-center">
-          <div className="text-[11px] font-bold tracking-[3px] text-[#e5bd7c]">RESERVE YOUR SLOT</div>
+          <div className="text-[11px] font-bold tracking-[3px] text-[#e5bd7c]">RESERVE YOUR CHAIR</div>
           <h2 className="mt-1 text-2xl font-bold md:text-3xl">
-            Book An <span className="text-[#e68eb9]">Appointment</span>
+            Book An <span className="text-[#e5bd7c]">Appointment</span>
           </h2>
-          <p className="mt-1 text-xs text-[#c5b4c3]">अपनी पसंद की सर्विस चुनें और बुकिंग करें।</p>
+          <p className="mt-1 text-xs text-[#cec3b4]">अपनी पसंद की सर्विस चुनें और बुकिंग करें।</p>
         </div>
 
         <form
           onSubmit={handleBookingSubmit}
-          className="mx-auto max-w-xl space-y-3 rounded-2xl border border-white/15 bg-[#251b2b] p-6"
+          className="mx-auto max-w-xl space-y-3 rounded-2xl border border-white/15 bg-[#1c191f] p-6"
         >
-          <label className="block text-xs text-[#c5b4c3]">
+          <label className="block text-xs text-[#cec3b4]">
             Your Name
             <input
               required
@@ -604,11 +629,11 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               placeholder="अपना नाम लिखें"
-              className="mt-1 w-full rounded-lg border border-white/20 bg-[#17111d] px-3 py-2.5 text-xs text-white outline-none focus:border-[#e68eb9]"
+              className="mt-1 w-full rounded-lg border border-white/20 bg-[#111013] px-3 py-2.5 text-xs text-white outline-none focus:border-[#e5bd7c]"
             />
           </label>
 
-          <label className="block text-xs text-[#c5b4c3]">
+          <label className="block text-xs text-[#cec3b4]">
             Mobile Number
             <input
               required
@@ -617,17 +642,17 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
               placeholder="10 digit mobile"
-              className="mt-1 w-full rounded-lg border border-white/20 bg-[#17111d] px-3 py-2.5 text-xs text-white outline-none focus:border-[#e68eb9]"
+              className="mt-1 w-full rounded-lg border border-white/20 bg-[#111013] px-3 py-2.5 text-xs text-white outline-none focus:border-[#e5bd7c]"
             />
           </label>
 
-          <label className="block text-xs text-[#c5b4c3]">
+          <label className="block text-xs text-[#cec3b4]">
             Select Service
             <select
               required
               value={form.service}
               onChange={(e) => setForm({ ...form, service: e.target.value })}
-              className="mt-1 w-full rounded-lg border border-white/20 bg-[#17111d] px-3 py-2.5 text-xs text-white outline-none focus:border-[#e68eb9]"
+              className="mt-1 w-full rounded-lg border border-white/20 bg-[#111013] px-3 py-2.5 text-xs text-white outline-none focus:border-[#e5bd7c]"
             >
               <option value="">Choose Service</option>
               {SALON_SERVICES.map((s) => (
@@ -639,7 +664,7 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
           </label>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="block text-xs text-[#c5b4c3]">
+            <label className="block text-xs text-[#cec3b4]">
               Appointment Date
               <input
                 required
@@ -647,16 +672,16 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
                 min={getTodayDate()}
                 value={form.date}
                 onChange={(e) => setForm({ ...form, date: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-white/20 bg-[#17111d] px-3 py-2.5 text-xs text-white outline-none focus:border-[#e68eb9]"
+                className="mt-1 w-full rounded-lg border border-white/20 bg-[#111013] px-3 py-2.5 text-xs text-white outline-none focus:border-[#e5bd7c]"
               />
             </label>
 
-            <label className="block text-xs text-[#c5b4c3]">
+            <label className="block text-xs text-[#cec3b4]">
               Preferred Time
               <select
                 value={form.time}
                 onChange={(e) => setForm({ ...form, time: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-white/20 bg-[#17111d] px-3 py-2.5 text-xs text-white outline-none focus:border-[#e68eb9]"
+                className="mt-1 w-full rounded-lg border border-white/20 bg-[#111013] px-3 py-2.5 text-xs text-white outline-none focus:border-[#e5bd7c]"
               >
                 {['10:00 AM', '12:00 PM', '02:00 PM', '04:00 PM', '06:00 PM', '07:00 PM'].map(
                   (tm) => (
@@ -667,20 +692,20 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
             </label>
           </div>
 
-          <label className="block text-xs text-[#c5b4c3]">
+          <label className="block text-xs text-[#cec3b4]">
             Message
             <textarea
               rows={2}
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
               placeholder="अपनी जरूरत बताएं"
-              className="mt-1 w-full rounded-lg border border-white/20 bg-[#17111d] px-3 py-2.5 text-xs text-white outline-none focus:border-[#e68eb9]"
+              className="mt-1 w-full rounded-lg border border-white/20 bg-[#111013] px-3 py-2.5 text-xs text-white outline-none focus:border-[#e5bd7c]"
             />
           </label>
 
           <button
             type="submit"
-            className="w-full rounded-full bg-gradient-to-r from-[#e68eb9] to-[#e5bd7c] py-3 text-xs font-bold text-[#211522]"
+            className="w-full rounded-full bg-gradient-to-r from-[#e5bd7c] to-[#c89242] py-3 text-xs font-bold text-[#19140e]"
           >
             CONFIRM ON WHATSAPP
           </button>
@@ -696,19 +721,19 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
         <div className="mb-6 text-center">
           <div className="text-[11px] font-bold tracking-[3px] text-[#e5bd7c]">CLIENT LOVE</div>
           <h2 className="mt-1 text-2xl font-bold">
-            Customer <span className="text-[#e68eb9]">Reviews</span>
+            Customer <span className="text-[#e5bd7c]">Reviews</span>
           </h2>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           {[
-            '"Amazing experience! Loved my new hairstyle."',
-            '"Beautiful salon and professional service."',
-            '"Best makeup experience. Highly recommended."',
+            '"Best skin fade and beard line-up in town!"',
+            '"Clean studio, premium vibe and skilled barbers."',
+            '"Booked my groom package here — loved the sharp finish."',
           ].map((quote, idx) => (
-            <div key={idx} className="rounded-2xl border border-white/10 bg-[#251b2b] p-5">
+            <div key={idx} className="rounded-2xl border border-white/10 bg-[#1c191f] p-5">
               <div className="text-base text-[#e5bd7c]">★★★★★</div>
-              <p className="mt-2 text-xs text-[#c5b4c3]">{quote}</p>
-              <b className="mt-2 block text-xs text-white">— Happy Customer</b>
+              <p className="mt-2 text-xs text-[#cec3b4]">{quote}</p>
+              <b className="mt-2 block text-xs text-white">— Happy Client</b>
             </div>
           ))}
         </div>
@@ -716,28 +741,28 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
         <div className="mt-10 space-y-2.5">
           {[
             {
-              q: 'क्या ऑनलाइन अपॉइंटमेंट बुक कर सकते हैं?',
-              a: 'हां, Booking Form भरकर WhatsApp पर अपॉइंटमेंट रिक्वेस्ट भेज सकते हैं।',
+              q: 'क्या यह सैलून सिर्फ पुरुषों (Men Only) के लिए है?',
+              a: 'जी हाँ, The Look Hair Studio पूरी तरह से Only For Men हेयर और ग्रूमिंग स्टूडियो है।',
             },
             {
-              q: 'क्या Bridal Makeup उपलब्ध है?',
-              a: 'हां, Bridal Makeup और Party Makeup की डेमो सेवाएं उपलब्ध हैं।',
+              q: 'क्या Groom Wedding Package उपलब्ध है?',
+              a: 'हाँ, शादी के लिए Pre-Wedding D-Tan, Facial, Haircut, Beard Sculpting और Styling पैकेज उपलब्ध है।',
             },
             {
               q: 'क्या पहले से स्लॉट बुक करना जरूरी है?',
-              a: 'बेहतर अनुभव के लिए पहले से अपॉइंटमेंट लेना अच्छा रहेगा।',
+              a: 'वीकेंड और शाम के समय बिना इंतजार के सर्विस के लिए पहले से ऑनलाइन अपॉइंटमेंट बुक करना बेहतर रहेगा।',
             },
             {
               q: 'क्या कीमतें फाइनल हैं?',
-              a: 'नहीं, यहां दी गई कीमतें डेमो हैं। वास्तविक कीमत Salon Owner से कन्फर्म करें।',
+              a: 'नहीं, यहां दी गई कीमतें डेमो हैं। वास्तविक कीमत Studio Owner से कन्फर्म करें।',
             },
           ].map((item) => (
             <details
               key={item.q}
-              className="rounded-xl border border-white/10 bg-[#251b2b] p-4 text-xs"
+              className="rounded-xl border border-white/10 bg-[#1c191f] p-4 text-xs"
             >
               <summary className="cursor-pointer font-bold">{item.q}</summary>
-              <p className="pt-2 text-[#c5b4c3]">{item.a}</p>
+              <p className="pt-2 text-[#cec3b4]">{item.a}</p>
             </details>
           ))}
         </div>
@@ -748,35 +773,35 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
         <div className="mb-6 text-center">
           <div className="text-[11px] font-bold tracking-[3px] text-[#e5bd7c]">GET IN TOUCH</div>
           <h2 className="mt-1 text-2xl font-bold">
-            Contact <span className="text-[#e68eb9]">Us</span>
+            Contact <span className="text-[#e5bd7c]">Us</span>
           </h2>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-2xl bg-[#251b2b] p-5">
+          <div className="rounded-2xl border border-white/10 bg-[#1c191f] p-5">
             <h3 className="text-sm font-bold">📍 Our Location</h3>
-            <p className="mt-2 text-xs text-[#c5b4c3]">Kashipur, Uttarakhand, India</p>
+            <p className="mt-2 text-xs text-[#cec3b4]">Kashipur, Uttarakhand, India</p>
           </div>
-          <div className="rounded-2xl bg-[#251b2b] p-5">
+          <div className="rounded-2xl border border-white/10 bg-[#1c191f] p-5">
             <h3 className="text-sm font-bold">📞 Phone / WhatsApp</h3>
-            <p className="mt-2 text-xs text-[#c5b4c3]">+91 72596 38078</p>
+            <p className="mt-2 text-xs text-[#cec3b4]">+91 72596 38078</p>
             <button
               type="button"
               onClick={() =>
                 onSubmitToBot(
-                  'Hello GLAMOUR STUDIO! I would like to book a salon appointment.',
-                  'Salon Guest',
+                  'Hello The Look Hair Studio! I would like to book a men\'s haircut / grooming appointment.',
+                  'Studio Guest',
                   'WhatsApp Chat Inquiry'
                 )
               }
-              className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#e68eb9] to-[#e5bd7c] px-4 py-1.5 text-xs font-bold text-[#211522]"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#e5bd7c] to-[#c89242] px-4 py-1.5 text-xs font-bold text-[#19140e]"
             >
               <MessageCircle className="h-3.5 w-3.5" />
               <span>Chat Now</span>
             </button>
           </div>
-          <div className="rounded-2xl bg-[#251b2b] p-5">
+          <div className="rounded-2xl border border-white/10 bg-[#1c191f] p-5">
             <h3 className="text-sm font-bold">🕒 Opening Hours</h3>
-            <p className="mt-2 text-xs text-[#c5b4c3]">Monday – Sunday · 10 AM – 8 PM</p>
+            <p className="mt-2 text-xs text-[#cec3b4]">Monday – Sunday · 10 AM – 8 PM</p>
           </div>
         </div>
       </section>
@@ -784,14 +809,14 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
       {/* ADMIN */}
       <section ref={adminSectionRef} className="px-6 py-10">
         <div className="mb-6 text-center">
-          <div className="text-[11px] font-bold tracking-[3px] text-[#e5bd7c]">SALON MANAGEMENT</div>
+          <div className="text-[11px] font-bold tracking-[3px] text-[#e5bd7c]">STUDIO MANAGEMENT</div>
           <h2 className="mt-1 text-2xl font-bold">
-            Admin <span className="text-[#e68eb9]">Dashboard</span>
+            Admin <span className="text-[#e5bd7c]">Dashboard</span>
           </h2>
-          <p className="mt-1 text-xs text-[#c5b4c3]">इस ब्राउज़र में सेव हुई डेमो बुकिंग देखें।</p>
+          <p className="mt-1 text-xs text-[#cec3b4]">इस ब्राउज़र में सेव हुई डेमो बुकिंग देखें।</p>
         </div>
 
-        <div className="mx-auto max-w-xl rounded-2xl border border-white/15 bg-[#251b2b] p-6">
+        <div className="mx-auto max-w-xl rounded-2xl border border-white/15 bg-[#1c191f] p-6">
           <div className="flex items-center justify-between">
             <h3 className="flex items-center gap-2 text-sm font-bold">
               <Sparkles className="h-4 w-4 text-[#e5bd7c]" />
@@ -804,7 +829,7 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
 
           <div className="mt-4 space-y-2.5">
             {bookings.length === 0 ? (
-              <p className="text-xs text-[#c5b4c3]">No bookings available.</p>
+              <p className="text-xs text-[#cec3b4]">No bookings available.</p>
             ) : (
               bookings.map((b, idx) => (
                 <div
@@ -815,10 +840,10 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
                     <b>
                       {idx + 1}. {b.name}
                     </b>
-                    <div className="text-[#c5b4c3]">
+                    <div className="text-[#cec3b4]">
                       {b.service} | {b.date} | {b.time}
                     </div>
-                    <div className="text-[#c5b4c3]">
+                    <div className="text-[#cec3b4]">
                       Mobile: {b.phone} · Message: {b.message || '-'}
                     </div>
                   </div>
@@ -870,14 +895,14 @@ export function GlamourSalonDemoSite({ onSubmitToBot }: GlamourSalonDemoSiteProp
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-[#100c14] px-6 py-8 text-center text-xs text-[#c5b4c3]">
+      <footer className="bg-[#0b0a0d] px-6 py-8 text-center text-xs text-[#cec3b4]">
         <div className="flex items-center justify-center gap-2 text-lg font-black text-[#e5bd7c]">
-          <Scissors className="h-4 w-4 text-[#e68eb9]" />
-          <span>GLAMOUR STUDIO</span>
+          <Scissors className="h-4 w-4 text-[#e5bd7c]" />
+          <span>The Look Hair Studio</span>
         </div>
-        <p className="mt-2">Your Beauty. Your Style. Your Confidence.</p>
+        <p className="mt-2">For Men Only · Sharp Cut. Bold Style. True Confidence.</p>
         <p className="mt-3 text-[11px] text-white/60">
-          Website Demo by Shivay Growth Studio · © 2026 GLAMOUR STUDIO
+          Website Demo by Shivay Growth Studio · © 2026 The Look Hair Studio
         </p>
       </footer>
     </div>

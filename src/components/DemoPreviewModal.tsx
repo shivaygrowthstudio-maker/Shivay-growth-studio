@@ -391,7 +391,7 @@ export function DemoPreviewModal({
                   : demo.microSite === 'devidassbot'
                   ? 'Devidass Cake Assistant — Bilingual Bakery Site & FAQ Bot'
                   : demo.microSite === 'glamourstudio'
-                  ? 'GLAMOUR STUDIO — Luxury Unisex Salon, Packages & Booking'
+                  ? "The Look Hair Studio — Men's Hair, Beard & Grooming Studio"
                   : demo.microSite === 'angelsalon'
                   ? 'Angel Salon Kashipur — Live #gallery, Services & Bridal Booking'
                   : demo.microSite === 'primehospital'
@@ -593,7 +593,7 @@ export function DemoPreviewModal({
                       setCustomPrefilledMsg(formatted);
                       appendBotExchange(
                         formatted,
-                        `नमस्ते ${cName}! GLAMOUR STUDIO में आपकी अपॉइंटमेंट बुकिंग (${summary}) सेव हो गई है। हमारे स्टाइलिंग एक्सपर्ट जल्द संपर्क करेंगे!`
+                        `नमस्ते ${cName}! The Look Hair Studio (For Men Only) में आपकी अपॉइंटमेंट बुकिंग (${summary}) सेव हो गई है। हमारे ग्रूमिंग एक्सपर्ट जल्द संपर्क करेंगे!`
                       );
                     }}
                   />

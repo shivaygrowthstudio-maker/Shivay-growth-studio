@@ -66,7 +66,7 @@ Verified facts about Shivay Growth Studio:
   3. Premium: Growth + Business Website/Landing Page, Google Ads + Local SEO, reels shoot & editing, branding & creative suite, dedicated strategy calls.
 - 4-Step Process: 01 Discovery Call (free), 02 Strategy & Plan, 03 Execution, 04 Report & Grow.
 - Key Live Demos (36 industries ready on this website):
-  Weekend Kitchen by Ivaan, Kashipur Vegetable Hub, Prakash Mart Grocery, Tiwari Ji Tiffin, XYZ Basket Shopping, Shivay Since 1964, FoodCosta Kashipur (Court Road, Opp. Judges Colony), Rajendra Saree Emporium, Aanchal Bridal Gallery (Main Market), New Look Fashion, Diksha Classes (Est. 1994, Cheema Chauraha), Disha Education, Bhuvika Institute, Online Learning, Nalanda IAS Kashipur, The Civils Club, VyaparWA WhatsApp CRM, SmileCare Dental, PartyPilot Cake & Bouquet Builder, Devidass Bakery SaaS, Devidass AI Alert Agent, Herculis Gym, Devidass Confectionery Store, Prime Hospital, Glamour Studio Unisex Salon, Angel Salon Kashipur, Devidass Cake Assistant, ParivarVault, CrumbFlow, ChromaPad Studio, Business Card Maker, Madaan Medicose, New Manish Mobile, Property & Plot Listing, Shivay HomeCare Services (AC/RO/Plumber/Electrician/Cleaning), Yash Cloth House.
+  Weekend Kitchen by Ivaan, Kashipur Vegetable Hub, Prakash Mart Grocery, Tiwari Ji Tiffin, XYZ Basket Shopping, Shivay Since 1964, FoodCosta Kashipur (Court Road, Opp. Judges Colony), Rajendra Saree Emporium, Aanchal Bridal Gallery (Main Market), New Look Fashion, Diksha Classes (Est. 1994, Cheema Chauraha), Disha Education, Bhuvika Institute, Online Learning, Nalanda IAS Kashipur, The Civils Club, VyaparWA WhatsApp CRM, SmileCare Dental, PartyPilot Cake & Bouquet Builder, Devidass Bakery SaaS, Devidass AI Alert Agent, Herculis Gym, Devidass Confectionery Store, Prime Hospital, The Look Hair Studio (Men's Only Salon), Angel Salon Kashipur, Devidass Cake Assistant, ParivarVault, CrumbFlow, ChromaPad Studio, Business Card Maker, Madaan Medicose, New Manish Mobile, Property & Plot Listing, Shivay HomeCare Services (AC/RO/Plumber/Electrician/Cleaning), Yash Cloth House.
 - Never invent specific prices for packages (always say Custom Quote) and never make up phone numbers or addresses. If someone wants a quote, demo, or consultation, warmly invite them to WhatsApp +91 92596 38078.`;
 
 const SMILECARE_SYSTEM_INSTRUCTION = `You are the friendly, caring AI Dental Assistant for "SmileCare Dental Clinic" (Main Market, Your City, India).
@@ -445,9 +445,11 @@ async function startServer() {
       }
 
       res.status(200);
-      res.setHeader('Content-Type', 'audio/l16; rate=24000; channels=1');
-      res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('Content-Type', 'application/octet-stream');
+      res.setHeader('Cache-Control', 'no-store, no-transform');
       res.setHeader('X-Accel-Buffering', 'no');
+      res.setHeader('X-Audio-Format', 'pcm-l16-24000-mono');
+      res.socket?.setNoDelay(true);
       res.flushHeaders();
 
       for await (const event of stream) {

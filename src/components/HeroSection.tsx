@@ -196,7 +196,7 @@ function buildVoiceAgentReply(textToSend: string): string {
   }
 
   if (lower.includes('salon') || lower.includes('parlour') || lower.includes('gym') || lower.includes('fitness') || lower.includes('सैलून') || lower.includes('जिम')) {
-    return 'सैलून व फिटनेस के लिए Glamour Studio Unisex Salon (डेमो 24) और Herculis Gym (डेमो 21) लाइव हैं, जहाँ से कस्टमर टाइम स्लॉट और मेंबरशिप ट्रायल सीधे WhatsApp पर बुक करते हैं।';
+    return 'सैलून व फिटनेस के लिए The Look Hair Studio (Only For Men, डेमो 25) और Herculis Gym (डेमो 21) लाइव हैं, जहाँ से कस्टमर टाइम स्लॉट और मेंबरशिप ट्रायल सीधे WhatsApp पर बुक करते हैं।';
   }
 
   if (lower.includes('restaurant') || lower.includes('food') || lower.includes('tiffin') || lower.includes('bakery') || lower.includes('cake') || lower.includes('grocery') || lower.includes('खाना') || lower.includes('टिफिन') || lower.includes('केक')) {

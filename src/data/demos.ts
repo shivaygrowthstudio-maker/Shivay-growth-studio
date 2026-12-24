@@ -35,7 +35,7 @@ import prakashMartBannerImg from '../assets/images/prakash_mart_grocery_banner.j
 import herculisGymBannerImg from '../assets/images/herculis_gym_banner.jpg';
 import civilsClubBannerImg from '../assets/images/the_civils_club_banner.jpg';
 import devidassSaasBannerImg from '../assets/images/devidass_bakery_saas_banner.jpg';
-import glamourStudioBannerImg from '../assets/images/glamour_studio_banner.jpg';
+import glamourStudioBannerImg from '../assets/images/the_look_men_banner_1798101813950.jpg';
 import primeHospitalBannerImg from '../assets/images/prime_hospital_banner.jpg';
 import devidassCakeAssistantBannerImg from '../assets/images/devidass_cake_assistant_banner.jpg';
 import dishaEducationBannerImg from '../assets/images/disha_education_banner.jpg';
@@ -925,28 +925,28 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
   {
     id: 25,
     category: 'salon',
-    categoryLabel: 'Salon & Spa · Luxury Unisex Salon',
-    name: 'GLAMOUR STUDIO',
-    business: 'GLAMOUR STUDIO Salon',
+    categoryLabel: "Salon & Grooming · Men's Only",
+    name: 'The Look Hair Studio',
+    business: "The Look Hair Studio (Men's Only)",
     location: 'Kashipur, Uttarakhand',
-    tagline: 'Luxury Beauty Experience · Hair, Skin, Bridal Makeup & Slot Booking',
-    desc: 'प्रीमियम यूनिसेक्स सैलून वेबसाइट — हिंदी/अंग्रेज़ी स्विचर, 8 सर्विस कार्ड्स, ब्यूटी पैकेजेज़ (₹499–₹4999), एक्सपर्ट टीम, अपॉइंटमेंट बुकिंग व CSV एडमिन पैनल।',
-    features: ['8 Salon Services', 'Bridal Packages', 'Booking + CSV Admin'],
-    accentColor: '#e68eb9',
+    tagline: "Luxury Men's Grooming · Haircut, Skin Fade, Beard Sculpt & Slot Booking",
+    desc: 'प्रीमियम मेन्स हेयर स्टूडियो (Only For Men) वेबसाइट — हिंदी/अंग्रेज़ी स्विचर, 8 ग्रूमिंग सर्विस कार्ड्स, मेन्स पैकेजेज़ (₹349–₹3,999), मास्टर बार्बर्स, ऑनलाइन बुकिंग व CSV एडमिन पैनल।',
+    features: ["Men's Only Studio", 'Groom Packages', 'Booking + CSV Admin'],
+    accentColor: '#e5bd7c',
     brandTheme: {
-      headerBg: '#17111d',
-      buttonBg: '#e68eb9',
+      headerBg: '#111013',
+      buttonBg: '#e5bd7c',
       accentText: '#e5bd7c',
     },
     imageSrc: STUDIO_IMAGES.glamourStudioBanner,
-    heroActionLabel: 'Book Salon Visit',
+    heroActionLabel: 'Book Your Chair',
     microSite: 'glamourstudio',
     sampleItems: [
-      { title: 'Haircut, Hair Spa & Hair Colour', subtitle: 'Professional Styling & Premium Care', priceOrMeta: '₹299 – ₹1,299' },
-      { title: 'Bridal & Party Makeup Packages', subtitle: 'Basic Glow ₹499 · Bridal Package ₹4,999', priceOrMeta: '₹499 – ₹4,999' },
-      { title: 'Online Appointment & Admin Queue', subtitle: '10-Digit Mobile Validation + CSV Export', priceOrMeta: 'Book Slot' },
+      { title: 'Haircut, Skin Fade & Beard Line-Up', subtitle: 'Precision Barber Cuts & Hot Towel Shave', priceOrMeta: '₹149 – ₹249' },
+      { title: 'Hair Spa, Colour & D-Tan Facial', subtitle: 'Sharp Look ₹349 · Groom Package ₹3,999', priceOrMeta: '₹349 – ₹3,999' },
+      { title: 'Online Chair Booking & Admin Queue', subtitle: '10-Digit Mobile Validation + CSV Export', priceOrMeta: 'Book Slot' },
     ],
-    whatsappAutoReply: 'नमस्ते! GLAMOUR STUDIO Unisex Salon में आपका स्वागत है। Hair Styling, Facial, Bridal Makeup या Special Beauty Combo बुक करने के लिए बताएं।',
+    whatsappAutoReply: "नमस्ते! The Look Hair Studio (For Men Only) में आपका स्वागत है। Haircut, Skin Fade, Beard Trim, Hair Spa या Groom Package बुक करने के लिए बताएं।",
   },
   {
     id: 26,
@@ -1459,12 +1459,12 @@ export const WORK_SHOWCASE: WorkShowcaseItem[] = [
   },
   {
     id: 'salon',
-    sector: 'Salon & Spa',
-    title: 'GLAMOUR STUDIO · Unisex Salon',
-    desc: 'Luxury service menu, bridal packages and automated WhatsApp slot booking.',
+    sector: "Men's Hair Studio",
+    title: "The Look Hair Studio · For Men Only",
+    desc: "Precision haircuts, skin fades, beard sculpting, groom packages and automated WhatsApp chair booking.",
     metric: 'Weekend slot conversions',
-    imageSrc: STUDIO_IMAGES.salon,
-    accentGradient: 'linear-gradient(135deg, #17111d 0%, #9d174d 55%, #d97706 100%)',
+    imageSrc: STUDIO_IMAGES.glamourStudioBanner,
+    accentGradient: 'linear-gradient(135deg, #111013 0%, #3d2c19 55%, #b8893a 100%)',
   },
   {
     id: 'homeservice',
